@@ -397,7 +397,17 @@ const Landing = () => {
             </div>
 
             <div className="text-center">
-              <button className="bg-asceta-blue text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+              <button
+                onClick={() => {
+                  const link = document.createElement("a");
+                  link.href = "/files/ACCADD Curriculum.pdf";
+                  link.download = "ACCADD Curriculum.pdf";
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
+                className="bg-asceta-blue text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
                 Download Curriculum
               </button>
             </div>
@@ -461,8 +471,15 @@ const Landing = () => {
             </div>
 
             <div className="bg-asceta-blue text-white p-6 rounded-lg mb-8">
-              <h3 className="text-xl font-bold mb-2">Key Dates</h3>
-              <p className="text-lg">To be updated once finalized.</p>
+              <h3 className="text-xl font-bold mb-4">Key Dates</h3>
+              <ul className="space-y-2 text-lg">
+                <li><strong>Registration:</strong> January 1 - March 5</li>
+                <li><strong>Admissions Process:</strong> February 1 - March 31</li>
+                <li><strong>Semester 1:</strong> April 5 - June 26</li>
+                <li><strong>Semester 2:</strong> July 6 - September 25</li>
+                <li><strong>Semester 3:</strong> October 5 - December 22</li>
+                <li><strong>Semester 4:</strong> January 4 - March 26</li>
+              </ul>
             </div>
 
             <div className="text-center">
