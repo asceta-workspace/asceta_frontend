@@ -114,7 +114,7 @@ const Footer = () => {
         </div>
         <div className="border-t border-gray-700 mt-8 pt-8 text-center">
           <p>
-            &copy; 2024 Abia State College of Education (Technical) Arochukwu.
+            &copy; 2026 Abia State College of Education (Technical) Arochukwu.
             All Rights Reserved.
           </p>
         </div>

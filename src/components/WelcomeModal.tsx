@@ -62,9 +62,7 @@ const WelcomeModal = ({ isOpen, onClose }: WelcomeModalProps) => {
 
                     <div className="flex-1 text-center md:text-left">
                         <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome from the Provost</h2>
-                        <h3 className="text-lg font-semibold text-asceta-blue mb-4">
-                            Professor Dr (Mrs.) Idowu Obukohwo Eluwa
-                        </h3>
+                        Professor Idowu Obukohwo Eluwa
                         <div className="prose prose-sm text-gray-600 mb-6">
                             <p>
                                 Welcome to Abia State College of Education (Technical) Arochukwu (ASCETA).

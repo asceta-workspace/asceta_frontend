@@ -314,12 +314,16 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="flex justify-center gap-6 max-w-2xl mx-auto">
             <div className="bg-asceta-blue rounded-lg w-32 h-32 flex flex-col justify-center items-center p-2 text-center text-white shadow-md transform hover:scale-105 transition-transform duration-300">
-              <h3 className="text-2xl font-bold mb-1">7</h3>
-              <p className="text-xs font-medium leading-tight">Schools of Learning</p>
+              <h3 className="text-2xl font-bold mb-1">6</h3>
+              <p className="text-xs font-medium leading-tight">Schools</p>
             </div>
             <div className="bg-white border text-asceta-blue border-asceta-blue rounded-lg w-32 h-32 flex flex-col justify-center items-center p-2 text-center shadow-md transform hover:scale-105 transition-transform duration-300">
               <h3 className="text-2xl font-bold mb-1">21+</h3>
               <p className="text-xs font-medium leading-tight">Departments</p>
+            </div>
+            <div className="bg-asceta-blue rounded-lg w-32 h-32 flex flex-col justify-center items-center p-2 text-center text-white shadow-md transform hover:scale-105 transition-transform duration-300">
+              <h3 className="text-2xl font-bold mb-1">150k+</h3>
+              <p className="text-xs font-medium leading-tight">Site Visitors</p>
             </div>
 
           </div>
