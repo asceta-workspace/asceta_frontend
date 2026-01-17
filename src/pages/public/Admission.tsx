@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const Admission = () => {
   return (
     <div className="container mx-auto px-4 py-8">
@@ -36,12 +38,12 @@ const Admission = () => {
           <li>Submit your application</li>
         </ol>
         <div className="mt-8 mb-8 text-center">
-          <a
-            href="/admission/apply"
+          <Link
+            to="/admission/apply"
             className="inline-block px-8 py-3 bg-asceta-blue text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200"
           >
             Apply Now
-          </a>
+          </Link>
         </div>
         <div className="mt-8 p-4 bg-asceta-blue text-white rounded-lg">
           <p className="font-semibold">For more information, contact:</p>
