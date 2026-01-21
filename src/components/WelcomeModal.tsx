@@ -65,7 +65,7 @@ const WelcomeModal = ({ isOpen, onClose }: WelcomeModalProps) => {
                         Professor Idowu Obukohwo Eluwa
                         <div className="prose prose-sm text-gray-600 mb-6">
                             <p>
-                                Welcome to Abia State College of Education (Technical) Arochukwu (ASCETA).
+                                Welcome to Abia State College of Education (Technical), Arochukwu (ASCETA).
                                 We are dedicated to excellence in teacher education and technical training,
                                 fostering an environment where innovation and discipline thrive.
                             </p>
