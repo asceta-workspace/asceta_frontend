@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
 import api from '../../../services/api';
 
 const Payment = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,10 +91,17 @@ const Payment = () => {
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
                 Applicant Information
               </h3>
-              <div className="bg-gray-50 p-4 rounded-md">
-                <p className="text-sm text-gray-600">
-                  Your details will be confirmed from your application.
-                </p>
+              <div className="bg-gray-50 p-4 rounded-md space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-gray-700">Name:</span>
+                  <span className="text-sm text-gray-900">
+                    {user ? `${user.firstName} ${user.lastName}` : 'Not provided'}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center border-t border-gray-200 pt-3">
+                  <span className="text-sm font-medium text-gray-700">Email:</span>
+                  <span className="text-sm text-gray-900">{user?.email || 'Not provided'}</span>
+                </div>
               </div>
             </div>
 

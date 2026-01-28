@@ -75,11 +75,11 @@ const NceForm = () => {
     ];
 
     const courses = [
-        "NCE (Computer Education) – Creative Animation and Digital Design",
-        "NCE (Computer Education) – Information Technology and System Management",
-        "NCE (Social Studies) – History, Culture and Indigenous Knowledge Systems",
-        "NCE (Social Studies) – Tourism and Trade Networks",
-        "NCE in (Vocational and Technical) Clothing and Fashion Technology"
+        "Pre-NCE (Computer Education) – Creative Animation and Digital Design",
+        "Pre-NCE (Computer Education) – Information Technology and System Management",
+        "Pre-NCE (Social Studies) – History, Culture and Indigenous Knowledge Systems",
+        "Pre-NCE (Social Studies) – Tourism and Trade Networks",
+        "Pre-NCE (Clothing and Fashion Technology)"
     ];
 
     const handleTabChange = (tab: Tab) => {
@@ -238,7 +238,7 @@ const NceForm = () => {
             const monthDiff = today.getMonth() - birthDate.getMonth();
 
             if (age < 16 || (age === 16 && monthDiff < 0)) {
-                setError('You must be at least 16 years old to apply for NCE.');
+                setError('You must be at least 16 years old to apply for Pre-NCE.');
                 setLoading(false);
                 return;
             }
@@ -314,7 +314,7 @@ const NceForm = () => {
     };
 
     const handleBack = () => {
-        navigate('/ncce-courses'); // Or home
+        navigate('/pre-nce-courses'); // Or home
     };
 
     if (viewState === 'success') {
@@ -330,7 +330,7 @@ const NceForm = () => {
                             </div>
                             <h2 className="text-4xl font-bold text-gray-900 mb-4">Application Submitted Successfully!</h2>
                             <p className="text-lg text-gray-600 mb-10">
-                                Your NCE application has been received. Please proceed to payment to complete your registration.
+                                Your Pre-NCE application has been received. Please proceed to payment to complete your registration.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <button onClick={handleBack} className="px-8 py-4 border border-gray-300 rounded-md shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50">
@@ -372,7 +372,7 @@ const NceForm = () => {
         <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-8">
-                    <h2 className="text-3xl font-bold text-gray-900">NCE Application Form</h2>
+                    <h2 className="text-3xl font-bold text-gray-900">Pre-NCE Application Form</h2>
                     <p className="mt-2 text-sm text-gray-600">Please fill out all fields accurately</p>
                 </div>
 
@@ -519,7 +519,7 @@ const NceForm = () => {
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Course Selection *</label>
                                         <select required value={courseChoice} onChange={e => setCourseChoice(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue">
-                                            <option value="">Select a Course...</option>
+                                            <option value="">Select a Pre-NCE Course...</option>
                                             {courses.map((c, i) => <option key={i} value={c}>{c}</option>)}
                                         </select>
                                     </div>

@@ -6,6 +6,9 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
   const { isAuthenticated, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isTetFundDropdownOpen, setIsTetFundDropdownOpen] = useState(false);
+  const [isLeadershipDropdownOpen, setIsLeadershipDropdownOpen] = useState(false);
+  const [isDirectoratesDropdownOpen, setIsDirectoratesDropdownOpen] = useState(false);
+  const [isCentersDropdownOpen, setIsCentersDropdownOpen] = useState(false);
   let dropdownTimeout: ReturnType<typeof setTimeout>;
 
   if (isAccaddRoute) {
@@ -65,6 +68,12 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                 className="hover:underline hidden md:inline-block"
               >
                 ASCETA News
+              </Link>
+              <Link
+                to="/ascetanews"
+                className="hover:underline hidden md:inline-block"
+              >
+                Newsletter
               </Link>
               <Link to="/contact" className="hover:underline">
                 Contact
@@ -129,9 +138,108 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
               <Link to="/academics" className="hover:text-asceta-blue">
                 Academics
               </Link>
-              <Link to="/leadership" className="hover:text-asceta-blue">
-                Leadership
-              </Link>
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  clearTimeout(dropdownTimeout);
+                  setIsCentersDropdownOpen(true);
+                }}
+                onMouseLeave={() => {
+                  dropdownTimeout = setTimeout(() => {
+                    setIsCentersDropdownOpen(false);
+                  }, 200);
+                }}
+              >
+                <button className="hover:text-asceta-blue flex items-center gap-1">
+                  Centers
+                  <svg
+                    className={`w-4 h-4 transition-transform ${isCentersDropdownOpen ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {isCentersDropdownOpen && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-md py-2 z-50"
+                    onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                    onMouseLeave={() => {
+                      dropdownTimeout = setTimeout(() => {
+                        setIsCentersDropdownOpen(false);
+                      }, 200);
+                    }}
+                  >
+                    <Link
+                      to="/accadd"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      ACCADD
+                    </Link>
+                  </div>
+                )}
+              </div>
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  clearTimeout(dropdownTimeout);
+                  setIsLeadershipDropdownOpen(true);
+                }}
+                onMouseLeave={() => {
+                  dropdownTimeout = setTimeout(() => {
+                    setIsLeadershipDropdownOpen(false);
+                  }, 200);
+                }}
+              >
+                <button className="hover:text-asceta-blue flex items-center gap-1">
+                  Leadership
+                  <svg
+                    className={`w-4 h-4 transition-transform ${isLeadershipDropdownOpen ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {isLeadershipDropdownOpen && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-md py-2 z-50"
+                    onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                    onMouseLeave={() => {
+                      dropdownTimeout = setTimeout(() => {
+                        setIsLeadershipDropdownOpen(false);
+                      }, 200);
+                    }}
+                  >
+                    <Link
+                      to="/leadership?category=Visitor"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Visitor
+                    </Link>
+                    <Link
+                      to="/leadership?category=Supervisory Ministry"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Supervisory Ministry
+                    </Link>
+                    <Link
+                      to="/leadership?category=Management"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Management
+                    </Link>
+                    <Link
+                      to="/leadership?category=Sug"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Sug
+                    </Link>
+                  </div>
+                )}
+              </div>
               <div
                 className="relative"
                 onMouseEnter={() => {
@@ -180,9 +288,48 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   </div>
                 )}
               </div>
-              <Link to="/ict-directorate" className="hover:text-asceta-blue">
-                ICT Directorate
-              </Link>
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  clearTimeout(dropdownTimeout);
+                  setIsDirectoratesDropdownOpen(true);
+                }}
+                onMouseLeave={() => {
+                  dropdownTimeout = setTimeout(() => {
+                    setIsDirectoratesDropdownOpen(false);
+                  }, 200);
+                }}
+              >
+                <button className="hover:text-asceta-blue flex items-center gap-1">
+                  Directorates
+                  <svg
+                    className={`w-4 h-4 transition-transform ${isDirectoratesDropdownOpen ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {isDirectoratesDropdownOpen && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-md py-2 z-50"
+                    onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                    onMouseLeave={() => {
+                      dropdownTimeout = setTimeout(() => {
+                        setIsDirectoratesDropdownOpen(false);
+                      }, 200);
+                    }}
+                  >
+                    <Link
+                      to="/ict-directorate"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      ICT Directorate
+                    </Link>
+                  </div>
+                )}
+              </div>
               <Link to="/news" className="hover:text-asceta-blue">
                 News
               </Link>
@@ -223,13 +370,65 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                 >
                   Academics
                 </Link>
-                <Link
-                  to="/leadership"
-                  className="text-asceta-blue hover:underline"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Leadership
-                </Link>
+                <div>
+                  <button
+                    className="text-asceta-blue hover:underline w-full text-left"
+                    onClick={() => setIsCentersDropdownOpen(!isCentersDropdownOpen)}
+                  >
+                    Centers ▼
+                  </button>
+                  {isCentersDropdownOpen && (
+                    <div className="ml-4 mt-2 flex flex-col gap-2">
+                      <Link
+                        to="/accadd"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        ACCADD
+                      </Link>
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <button
+                    className="text-asceta-blue hover:underline w-full text-left"
+                    onClick={() => setIsLeadershipDropdownOpen(!isLeadershipDropdownOpen)}
+                  >
+                    Leadership ▼
+                  </button>
+                  {isLeadershipDropdownOpen && (
+                    <div className="ml-4 mt-2 flex flex-col gap-2">
+                      <Link
+                        to="/leadership?category=Visitor"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Visitor
+                      </Link>
+                      <Link
+                        to="/leadership?category=Supervisory Ministry"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Supervisory Ministry
+                      </Link>
+                      <Link
+                        to="/leadership?category=Management"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Management
+                      </Link>
+                      <Link
+                        to="/leadership?category=Sug"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Sug
+                      </Link>
+                    </div>
+                  )}
+                </div>
                 <div>
                   <button
                     className="text-asceta-blue hover:underline w-full text-left"
@@ -256,13 +455,25 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                     </div>
                   )}
                 </div>
-                <Link
-                  to="/ict-directorate"
-                  className="text-asceta-blue hover:underline"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  ICT Directorate
-                </Link>
+                <div>
+                  <button
+                    className="text-asceta-blue hover:underline w-full text-left"
+                    onClick={() => setIsDirectoratesDropdownOpen(!isDirectoratesDropdownOpen)}
+                  >
+                    Directorates ▼
+                  </button>
+                  {isDirectoratesDropdownOpen && (
+                    <div className="ml-4 mt-2 flex flex-col gap-2">
+                      <Link
+                        to="/ict-directorate"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        ICT Directorate
+                      </Link>
+                    </div>
+                  )}
+                </div>
                 <Link
                   to="/news"
                   className="text-asceta-blue hover:underline"

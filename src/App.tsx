@@ -18,8 +18,9 @@ import Leadership from "./pages/public/Leadership";
 import AnnualIntervention from "./pages/public/AnnualIntervention";
 import SpecialIntervention from "./pages/public/SpecialIntervention";
 import ICTDirectorate from "./pages/public/ICTDirectorate";
-import NCCECourses from "./pages/public/NCCECourses";
+import PreNCECourses from "./pages/public/PreNCECourses";
 import CareerFuture from "./pages/public/CareerFuture";
+import ASCETANews from "./pages/public/ASCETANews";
 
 // Student pages
 import Login from "./pages/student/Login";
@@ -54,8 +55,9 @@ function App() {
             <Route path="/tetfund/annual-intervention" element={<AnnualIntervention />} />
             <Route path="/tetfund/special-intervention" element={<SpecialIntervention />} />
             <Route path="/ict-directorate" element={<ICTDirectorate />} />
-            <Route path="/ncce-courses" element={<NCCECourses />} />
+            <Route path="/pre-nce-courses" element={<PreNCECourses />} />
             <Route path="/career-future" element={<CareerFuture />} />
+            <Route path="/ascetanews" element={<ASCETANews />} />
             <Route path="/accadd" element={<ACCADDLanding />} />
             <Route path="/accadd/auth" element={<ACCADDAuth />} />
             <Route path="/accadd/payment" element={<ACCADDPayment />} />

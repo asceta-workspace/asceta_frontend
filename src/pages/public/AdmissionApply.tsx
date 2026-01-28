@@ -54,6 +54,7 @@ const AdmissionApply = () => {
   const [college, setCollege] = useState('');
   const [department, setDepartment] = useState('');
   const [examType, setExamType] = useState('waec');
+  const [jambRegNumber, setJambRegNumber] = useState('');
 
   // Files
   const [passportPhoto, setPassportPhoto] = useState<File | null>(null);
@@ -144,6 +145,7 @@ const AdmissionApply = () => {
     setCollege('');
     setDepartment('');
     setExamType('waec');
+    setJambRegNumber('');
     setPassportPhoto(null);
     setPassportPhotoPreview('');
     setExistingPassportUrl('');
@@ -171,6 +173,7 @@ const AdmissionApply = () => {
     setCollege(data.college || '');
     setDepartment(data.department || '');
     setExamType(data.exam_type || 'waec');
+    setJambRegNumber(data.jamb_reg_number || '');
     setExistingPassportUrl(data.passport_photo_path || '');
     setExistingResultUrl(data.result_file_path || '');
     setApplicationId(data.id || '');
@@ -277,7 +280,7 @@ const AdmissionApply = () => {
           return;
         }
         if (!resultFile) {
-          setError('Please upload your WAEC/NECO/JAMB result.');
+          setError('Please upload your exam result(s).');
           setLoading(false);
           return;
         }
@@ -288,7 +291,7 @@ const AdmissionApply = () => {
           return;
         }
         if (!resultFile && !existingResultUrl) {
-          setError('Please upload your WAEC/NECO/JAMB result.');
+          setError('Please upload your exam result(s).');
           setLoading(false);
           return;
         }
@@ -311,6 +314,7 @@ const AdmissionApply = () => {
       formData.append('college', college);
       formData.append('department', department);
       formData.append('exam_type', examType);
+      formData.append('jamb_reg_number', jambRegNumber);
 
       if (!formMode || formMode === 'create' || formMode === 'edit') {
         formData.append('email', email);
@@ -584,13 +588,20 @@ const AdmissionApply = () => {
                         <span className="ml-2">NECO</span>
                       </label>
                       <label className="inline-flex items-center">
-                        <input type="radio" value="jamb" checked={examType === 'jamb'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue" />
-                        <span className="ml-2">JAMB</span>
+                        <input type="radio" value="waec_neco" checked={examType === 'waec_neco'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue" />
+                        <span className="ml-2">WAEC & NECO</span>
                       </label>
                     </div>
+                    <p className="mt-2 text-sm text-gray-600">
+                      Select your examination type: WAEC (West African Examinations Council), NECO (National Examinations Council), or both certificates.
+                    </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">Upload Result (PDF/Image) *</label>
+                    <label className="block text-sm font-medium text-gray-700">JAMB Registration Number</label>
+                    <input type="text" value={jambRegNumber} onChange={e => setJambRegNumber(e.target.value)} placeholder="Enter your JAMB registration number" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700">Upload Result(s) (PDF/Image) *</label>
                     <input type="file" onChange={handleResultFileChange} accept=".pdf,image/*" className="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-asceta-blue file:text-white hover:file:bg-blue-700" />
                     {existingResultUrl && !resultFile && (
                       <p className="mt-2 text-sm text-green-600">Result file previously uploaded.</p>

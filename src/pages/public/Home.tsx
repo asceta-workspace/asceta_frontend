@@ -225,14 +225,14 @@ const Home = () => {
               </Link>
             </div>
 
-            {/* NCCE Square Card */}
+            {/* Pre- NCE Square Card */}
             <div className="bg-gradient-to-br from-blue-600 to-blue-900 aspect-square relative overflow-hidden group rounded-lg shadow-xl">
-              <Link to="/ncce-courses" className="block w-full h-full p-8 md:p-10 flex flex-col justify-center items-center text-center text-white">
+              <Link to="/pre-nce-courses" className="block w-full h-full p-8 md:p-10 flex flex-col justify-center items-center text-center text-white">
                 <div className="border-2 border-white/80 rounded-full px-4 py-1 mb-4 text-xs font-semibold animate-pulse">
                   JUST ANNOUNCED
                 </div>
                 <h2 className="text-2xl md:text-4xl font-extrabold mb-4 leading-tight">
-                  New NCCE Approved Courses
+                  New Pre- NCE Approved Courses
                 </h2>
                 <p className="text-base md:text-lg opacity-90 mb-6 max-w-xs">
                   Discover newly accredited programmes including Computer Science & Special Education.
@@ -314,7 +314,7 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="flex justify-center gap-6 max-w-2xl mx-auto">
             <div className="bg-asceta-blue rounded-lg w-32 h-32 flex flex-col justify-center items-center p-2 text-center text-white shadow-md transform hover:scale-105 transition-transform duration-300">
-              <h3 className="text-2xl font-bold mb-1">7</h3>
+              <h3 className="text-2xl font-bold mb-1">6</h3>
               <p className="text-xs font-medium leading-tight">Schools of Learning</p>
             </div>
             <div className="bg-white border text-asceta-blue border-asceta-blue rounded-lg w-32 h-32 flex flex-col justify-center items-center p-2 text-center shadow-md transform hover:scale-105 transition-transform duration-300">

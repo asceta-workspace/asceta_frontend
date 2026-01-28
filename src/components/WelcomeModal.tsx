@@ -47,7 +47,7 @@ const WelcomeModal = ({ isOpen, onClose }: WelcomeModalProps) => {
                 <div className="flex flex-col md:flex-row gap-8 items-center">
                     <div className="flex-shrink-0">
                         <div className="relative">
-                            <div className="w-56 h-56 rounded-full overflow-hidden border-8 border-asceta-blue shadow-xl bg-asceta-blue">
+                            <div className="w-56 h-72 overflow-hidden border-4 border-asceta-blue shadow-xl rounded-lg">
                                 <img
                                     src="/images/provost_idowu.png"
                                     alt="Provost"
@@ -63,7 +63,7 @@ const WelcomeModal = ({ isOpen, onClose }: WelcomeModalProps) => {
                     <div className="flex-1 text-center md:text-left">
                         <h2 className="text-2xl font-bold text-gray-800 mb-2">Welcome from the Provost</h2>
                         <h3 className="text-lg font-semibold text-asceta-blue mb-4">
-                            Professor Dr (Mrs.) Idowu Obukohwo Eluwa
+                            Professor Idowu Obukohwo Eluwa
                         </h3>
                         <div className="prose prose-sm text-gray-600 mb-6">
                             <p>
