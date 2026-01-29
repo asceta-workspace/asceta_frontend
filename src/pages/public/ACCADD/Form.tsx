@@ -80,7 +80,7 @@ const Form = () => {
         return;
       }
 
-      const response = await api.post('/accadd/apply', formData);
+      await api.post('/accadd/apply', formData);
 
       setSuccess('Application submitted successfully!');
       setFormData({

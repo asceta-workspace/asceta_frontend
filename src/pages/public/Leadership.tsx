@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 const Leadership = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const categories = ['All', 'Visitor', 'Supervisory Ministry', 'Management', 'Sug'];
 
@@ -15,14 +15,7 @@ const Leadership = () => {
     }
   }, [searchParams]);
 
-  const handleCategoryChange = (category: string) => {
-    setSelectedCategory(category);
-    if (category === 'All') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category });
-    }
-  };
+
 
   const leadership = [
     {
