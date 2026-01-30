@@ -227,19 +227,24 @@ const Auth = () => {
         formData.append('passportPhoto', passportPhoto);
       }
 
+      let response;
       // Submit or update application
       if (formMode === 'edit' && applicationId) {
-        await api.put(`/accadd/application/${applicationId}`, formData, {
+        response = await api.put(`/accadd/application/${applicationId}`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
         });
       } else {
-        await api.post('/accadd/application/submit', formData, {
+        response = await api.post('/accadd/application/submit', formData, {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
         });
+      }
+
+      if (response && response.data && response.data.application && response.data.application.id) {
+        setApplicationId(response.data.application.id);
       }
 
       setViewState('success');
@@ -258,8 +263,12 @@ const Auth = () => {
   };
 
   const handleProceedToPayment = () => {
-    // TODO: Navigate to payment page with application ID
-    navigate('/accadd/payment');
+    navigate('/accadd/payment', {
+      state: {
+        applicationId: applicationId,
+        email: email
+      }
+    });
   };
 
   const handleBack = () => {

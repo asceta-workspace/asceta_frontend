@@ -287,11 +287,16 @@ const NceForm = () => {
                 formData.append('result_file', resultFile);
             }
 
-            await api.post('/nce/apply', formData, {
+            const response = await api.post('/nce/apply', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
             });
+
+            // Capture the created application ID
+            if (response.data && response.data.application && response.data.application.id) {
+                setApplicationId(response.data.application.id);
+            }
 
             setViewState('success');
         } catch (err: any) {
@@ -309,8 +314,15 @@ const NceForm = () => {
     };
 
     const handleProceedToPayment = () => {
-        // Navigate to payment page (not implemented yet, assumed /nce/payment or generic payment)
-        navigate('/nce/payment');
+        // Navigate to payment page with application ID and email
+        if (__appId) {
+            navigate('/nce/payment', {
+                state: {
+                    applicationId: __appId,
+                    email: email
+                }
+            });
+        }
     };
 
     const handleBack = () => {

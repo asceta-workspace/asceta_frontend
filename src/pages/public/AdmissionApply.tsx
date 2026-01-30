@@ -328,11 +328,16 @@ const AdmissionApply = () => {
         formData.append('result_file', resultFile);
       }
 
-      await api.post('/admission/apply', formData, {
+      const response = await api.post('/admission/apply', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
       });
+
+      // Capture the created application ID
+      if (response.data && response.data.application && response.data.application.id) {
+        setApplicationId(response.data.application.id);
+      }
 
       setViewState('success');
     } catch (err: any) {
@@ -350,7 +355,14 @@ const AdmissionApply = () => {
   };
 
   const handleProceedToPayment = () => {
-    navigate('/admission/payment'); // Adjust route as needed
+    if (__appId) {
+      navigate('/admission/payment', {
+        state: {
+          applicationId: __appId,
+          email: email
+        }
+      });
+    }
   };
 
   const handleBack = () => {

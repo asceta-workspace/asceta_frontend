@@ -80,29 +80,41 @@ const Form = () => {
         return;
       }
 
-      await api.post('/accadd/apply', formData);
+      // Map to backend expected keys (camelCase)
+      const payload = {
+        surname: formData.surname,
+        fullName: formData.full_name,
+        email: formData.email,
+        sex: formData.sex,
+        maritalStatus: formData.marital_status,
+        dateOfBirth: formData.date_of_birth,
+        phoneNumber: formData.phone_number,
+        stateOfOrigin: formData.state_of_origin,
+        localGovernmentArea: formData.local_government_area,
+        permanentHomeAddress: formData.permanent_home_address,
+        nextOfKinName: formData.next_of_kin_name,
+        nextOfKinRelationship: formData.next_of_kin_relationship,
+        nextOfKinPhone: formData.next_of_kin_phone,
+        nextOfKinAddress: formData.next_of_kin_address,
+        // passportPhoto intentionally omitted if not handling file upload, backend allows null
+      };
+
+      const response = await api.post('/accadd/application/submit', payload);
 
       setSuccess('Application submitted successfully!');
-      setFormData({
-        surname: '',
-        full_name: user ? `${user.firstName} ${user.lastName}` : '',
-        email: user?.email || '',
-        sex: '',
-        marital_status: '',
-        date_of_birth: '',
-        phone_number: '',
-        state_of_origin: '',
-        local_government_area: '',
-        permanent_home_address: '',
-        next_of_kin_name: '',
-        next_of_kin_relationship: '',
-        next_of_kin_phone: '',
-        next_of_kin_address: '',
-        passport_photo_url: '',
-      });
 
-      // Redirect to success page or dashboard after 2 seconds
-      setTimeout(() => navigate('/accadd'), 2000);
+      const appId = response.data.application?.id;
+
+      // Navigate to payment with app ID
+      setTimeout(() => {
+        navigate('/accadd/payment', {
+          state: {
+            applicationId: appId,
+            email: formData.email
+          }
+        });
+      }, 1500);
+
     } catch (err: any) {
       setError(err.response?.data?.message || err.message || 'An error occurred. Please try again.');
     } finally {

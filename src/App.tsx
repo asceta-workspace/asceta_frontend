@@ -34,6 +34,7 @@ import ACCADDPayment from "./pages/public/ACCADD/Payment";
 import ACCADDForm from "./pages/public/ACCADD/Form";
 
 import NceForm from "./pages/public/NceForm";
+import PaymentPage from "./pages/public/PaymentPage";
 
 function App() {
   return (
@@ -63,6 +64,8 @@ function App() {
             <Route path="/accadd/payment" element={<ACCADDPayment />} />
             <Route path="/accadd/form" element={<ACCADDForm />} />
             <Route path="/nce-application" element={<NceForm />} />
+            <Route path="/nce/payment" element={<PaymentPage formType="nce" title="NCE Application Payment" backUrl="/nce-application" />} />
+            <Route path="/admission/payment" element={<PaymentPage formType="admission" title="Admission Application Payment" backUrl="/admission/apply" />} />
             <Route path="/student/login" element={<Login />} />
             <Route
               path="/student/dashboard"
