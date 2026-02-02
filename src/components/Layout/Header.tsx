@@ -175,7 +175,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                       to="/accadd"
                       className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
                     >
-                      ACCADD
+                      ACHC
                     </Link>
                   </div>
                 )}
@@ -384,7 +384,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                         className="text-gray-600 hover:text-asceta-blue hover:underline"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
-                        ACCADD
+                        ACHC
                       </Link>
                     </div>
                   )}

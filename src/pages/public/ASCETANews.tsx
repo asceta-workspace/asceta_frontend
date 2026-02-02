@@ -61,7 +61,7 @@ const ASCETANews = () => {
                 </div>
                 <div className="border-l-4 border-asceta-blue pl-4">
                   <h3 className="font-semibold text-gray-800 mb-2">
-                    Community Outreach Programs
+                    Community Outreach Programmes
                   </h3>
                   <p className="text-sm text-gray-600 mb-2">
                     ASCETA students engage in educational outreach initiatives.

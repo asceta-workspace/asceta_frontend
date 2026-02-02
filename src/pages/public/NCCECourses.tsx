@@ -97,7 +97,7 @@ const PreNCECourses = () => {
                     <h3 className="text-2xl font-bold text-gray-800 mb-4">Ready to Apply?</h3>
                     <p className="text-gray-600 mb-8">Start your journey with us today.</p>
                     <Link
-                        to="/nce-application"
+                        to="/admission"
                         className="inline-block bg-asceta-blue text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-asceta-dark-blue transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                     >
                         Apply Now

@@ -36,7 +36,7 @@ const SpecialIntervention = () => {
               Zonal
             </h3>
             <p className="text-sm text-gray-600 mb-4">
-              Zonal intervention programs and initiatives
+              Zonal intervention programmes and initiatives
             </p>
             <span className="inline-block bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs font-medium">
               Regional Focus
@@ -49,7 +49,7 @@ const SpecialIntervention = () => {
               National Research Fund
             </h3>
             <p className="text-sm text-gray-600 mb-4">
-              National research funding and support programs
+              National research funding and support programmes
             </p>
             <span className="inline-block bg-gray-100 text-gray-700 px-3 py-1 rounded-md text-xs font-medium">
               Research Excellence
@@ -97,7 +97,7 @@ const SpecialIntervention = () => {
                 Zonal Interventions
               </h3>
               <p className="text-sm text-gray-600 mb-4">
-                Regional collaboration and development programs within the South-East zone.
+                Regional collaboration and development programmes within the South-East zone.
               </p>
               <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                 <h4 className="font-semibold text-gray-800 mb-2">

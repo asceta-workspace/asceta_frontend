@@ -169,7 +169,7 @@ const Home = () => {
               />
               <div className="p-6">
                 <h3 className="text-lg font-bold text-asceta-blue">Academics</h3>
-                <p className="text-sm text-gray-600 mt-2">Academic programs</p>
+                <p className="text-sm text-gray-600 mt-2">Academic programmes</p>
               </div>
             </Link>
             <Link
@@ -221,27 +221,6 @@ const Home = () => {
                 />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                   {/* Optional: Add text overlay if image doesn't have it, but accad_main usually has text */}
-                </div>
-              </Link>
-            </div>
-
-            {/* Pre- NCE Square Card */}
-            <div className="bg-gradient-to-br from-blue-600 to-blue-900 aspect-square relative overflow-hidden group rounded-lg shadow-xl">
-              <Link to="/pre-nce-courses" className="block w-full h-full p-8 md:p-10 flex flex-col justify-center items-center text-center text-white">
-                <div className="border-2 border-white/80 rounded-full px-4 py-1 mb-4 text-xs font-semibold animate-pulse">
-                  JUST ANNOUNCED
-                </div>
-                <h2 className="text-2xl md:text-4xl font-extrabold mb-4 leading-tight">
-                  New Pre- NCE Approved Courses
-                </h2>
-                <p className="text-base md:text-lg opacity-90 mb-6 max-w-xs">
-                  Discover newly accredited programmes including Computer Science & Special Education.
-                </p>
-                <div className="bg-white text-blue-900 px-6 py-2 rounded-full font-bold hover:shadow-lg transition-transform hover:scale-105 inline-flex items-center gap-2 text-sm">
-                  View Courses
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
                 </div>
               </Link>
             </div>

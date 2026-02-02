@@ -18,7 +18,6 @@ import Leadership from "./pages/public/Leadership";
 import AnnualIntervention from "./pages/public/AnnualIntervention";
 import SpecialIntervention from "./pages/public/SpecialIntervention";
 import ICTDirectorate from "./pages/public/ICTDirectorate";
-import PreNCECourses from "./pages/public/PreNCECourses";
 import CareerFuture from "./pages/public/CareerFuture";
 import ASCETANews from "./pages/public/ASCETANews";
 
@@ -33,7 +32,6 @@ import ACCADDAuth from "./pages/public/ACCADD/Auth";
 import ACCADDPayment from "./pages/public/ACCADD/Payment";
 import ACCADDForm from "./pages/public/ACCADD/Form";
 
-import NceForm from "./pages/public/NceForm";
 import PaymentPage from "./pages/public/PaymentPage";
 
 function App() {
@@ -56,15 +54,12 @@ function App() {
             <Route path="/tetfund/annual-intervention" element={<AnnualIntervention />} />
             <Route path="/tetfund/special-intervention" element={<SpecialIntervention />} />
             <Route path="/ict-directorate" element={<ICTDirectorate />} />
-            <Route path="/pre-nce-courses" element={<PreNCECourses />} />
             <Route path="/career-future" element={<CareerFuture />} />
             <Route path="/ascetanews" element={<ASCETANews />} />
             <Route path="/accadd" element={<ACCADDLanding />} />
             <Route path="/accadd/auth" element={<ACCADDAuth />} />
             <Route path="/accadd/payment" element={<ACCADDPayment />} />
             <Route path="/accadd/form" element={<ACCADDForm />} />
-            <Route path="/nce-application" element={<NceForm />} />
-            <Route path="/nce/payment" element={<PaymentPage formType="nce" title="NCE Application Payment" backUrl="/nce-application" />} />
             <Route path="/admission/payment" element={<PaymentPage formType="admission" title="Admission Application Payment" backUrl="/admission/apply" />} />
             <Route path="/student/login" element={<Login />} />
             <Route

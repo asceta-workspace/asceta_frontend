@@ -18,13 +18,13 @@ const Admission = () => {
         <h2 className="text-2xl font-bold text-gray-800 mt-8 mb-4">NCE Admission</h2>
         <p className="text-lg text-gray-700 mb-4">
           Applications are invited from suitably qualified candidates for admission into various
-          NCE (Nigeria Certificate in Education) programs at Abia State College of Education
+          NCE (Nigeria Certificate in Education) programmes at Abia State College of Education
           (Technical) Arochukwu.
         </p>
         <h3 className="text-xl font-bold text-gray-800 mt-6 mb-3">Admission Requirements</h3>
         <ul className="list-disc list-inside text-lg text-gray-700 space-y-2 mb-4">
           <li>Five (5) O'Level credits including English Language and Mathematics</li>
-          <li>UTME score meeting the cut-off mark for the chosen program</li>
+          <li>UTME score meeting the cut-off mark for the chosen programme</li>
           <li>Post-UTME screening result</li>
           <li>Completed application form</li>
         </ul>

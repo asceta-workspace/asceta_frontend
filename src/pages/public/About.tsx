@@ -21,7 +21,7 @@ const About = () => {
             build their future and transform their communities.
           </p>
           <p className="text-lg text-gray-700 mb-4">
-            ASCETA offers NCE (Nigeria Certificate in Education) programs in both full-time and part-time
+            ASCETA offers NCE (Nigeria Certificate in Education) programmes in both full-time and part-time
             modes across various disciplines including Technical Education, Science Education, Arts and
             Social Sciences, and General Studies Education.
           </p>

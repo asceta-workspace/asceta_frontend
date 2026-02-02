@@ -47,7 +47,7 @@ const AnnualIntervention = () => {
               Staff Training
             </h3>
             <p className="text-sm text-gray-600 mb-4">
-              Academic staff development and training programs
+              Academic staff development and training programmes
             </p>
             <p className="text-asceta-blue font-bold text-lg">15 Staff Beneficiaries</p>
           </div>
@@ -167,7 +167,7 @@ const AnnualIntervention = () => {
                     School
                   </th>
                   <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">
-                    Program
+                    Programme
                   </th>
                   <th className="px-4 py-3 text-right text-sm font-semibold text-gray-700">
                     Amount Approved
@@ -186,7 +186,7 @@ const AnnualIntervention = () => {
                   <td className="px-4 py-3 text-sm text-gray-800">Dr. John Doe</td>
                   <td className="px-4 py-3 text-sm text-gray-800">Computer Science</td>
                   <td className="px-4 py-3 text-sm text-gray-800">SOSE</td>
-                  <td className="px-4 py-3 text-sm text-gray-800">PhD Program</td>
+                  <td className="px-4 py-3 text-sm text-gray-800">PhD Programme</td>
                   <td className="px-4 py-3 text-sm text-gray-800 text-right font-semibold">
                     ₦2,500,000
                   </td>
@@ -210,7 +210,7 @@ const AnnualIntervention = () => {
                   <td className="px-4 py-3 text-sm text-gray-800">Dr. Mike Johnson</td>
                   <td className="px-4 py-3 text-sm text-gray-800">Physics</td>
                   <td className="px-4 py-3 text-sm text-gray-800">SOSE</td>
-                  <td className="px-4 py-3 text-sm text-gray-800">Masters Program</td>
+                  <td className="px-4 py-3 text-sm text-gray-800">Masters Programme</td>
                   <td className="px-4 py-3 text-sm text-gray-800 text-right font-semibold">
                     ₦1,200,000
                   </td>

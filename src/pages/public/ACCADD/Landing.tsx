@@ -5,7 +5,7 @@ import FAQAccordion from "../../../components/FAQAccordion";
 
 const faqs = [
   {
-    question: "Who can apply for the program?",
+    question: "Who can apply for the programme?",
     answer:
       "Anyone with an SSCE or equivalent, basic computer literacy, and interest in animation or digital storytelling.",
   },
@@ -15,13 +15,13 @@ const faqs = [
       "No. Some tracks require drawing, but others like sound, music, writing, or production management do not.",
   },
   {
-    question: "Is the program full-time?",
-    answer: "Yes. The diploma is a 12-month, intensive studio-based program.",
+    question: "Is the programme full-time?",
+    answer: "Yes. The certificate is a 12-month, intensive studio-based programme.",
   },
   {
-    question: "Is this program recognized?",
+    question: "Is this programme recognized?",
     answer:
-      "Yes. ACCADD operates under ASCETA and is part of Nigeria's first government-backed animation diploma initiative.",
+      "Yes. ACCADD operates under ASCETA and is part of Nigeria's first government-backed animation certificate initiative.",
   },
   {
     question: "What equipment will students learn with?",
@@ -136,8 +136,8 @@ const credibilityBoosters = [
 
 const handleDownloadBrochure = () => {
   const link = document.createElement("a");
-  link.href = "/files/Program Brochure.pdf";
-  link.download = "Program Brochure.pdf";
+  link.href = "/files/Programme Brochure.pdf";
+  link.download = "Programme Brochure.pdf";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -209,7 +209,7 @@ const Landing = () => {
             Right Here in Abia State
           </h1>
           <p className="text-sm md:text-xl mb-10 lg:mb-20 max-w-4xl mx-auto">
-            ASCETA's Center for Creative Animation and Digital Development
+            ASCETA's Center for Creative Animation and Digital Design
             (ACCADD) trains young creators to become globally competitive
             digital storytellers and studio-ready professionals.
           </p>
@@ -273,7 +273,7 @@ const Landing = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-red-500">
                 <p className="text-gray-800 text-center font-semibold">
-                  First government-backed animation diploma program in Nigeria.
+                  First government-backed animation Certificate programme in Nigeria.
                 </p>
               </div>
               <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-red-500">
@@ -288,7 +288,7 @@ const Landing = () => {
               </div>
               <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-red-500">
                 <p className="text-gray-800 text-center font-semibold">
-                  ⁠Hands-on learning: students work on real animated productions throughout the program.
+                  ⁠Hands-on learning: students work on real animated productions throughout the programme.
                 </p>
               </div>
               <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-red-500">
@@ -356,13 +356,13 @@ const Landing = () => {
           <div className="max-w-5xl mx-auto">
             <div className="bg-asceta-blue text-white p-8 rounded-lg mb-10">
               <h3 className="text-2xl font-bold mb-4">
-                National Diploma in Animation Production
+                Certification  in Animation Production
               </h3>
               <p className="text-lg mb-2">
                 <strong>Duration:</strong> 12 Months
               </p>
               <p className="text-lg leading-relaxed">
-                A one-year, studio-driven program that trains students in
+                A one-year, studio-driven programme that trains students in
                 animation, storytelling, sound, music, editing, and production
                 management. Students begin with a 3-month foundation phase, then
                 specialize in one of eight professional tracks, producing short
@@ -566,7 +566,7 @@ const Landing = () => {
             Ready to Start Your Animation Journey?
           </h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Join Nigeria's first government-backed animation diploma program and
+            Join a government-backed animation certificate programme and
             become a world-class digital creator.
           </p>
           <Link

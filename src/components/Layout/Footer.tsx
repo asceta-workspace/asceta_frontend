@@ -37,7 +37,7 @@ const Footer = () => {
             <h3 className="text-lg font-bold mb-4">Contact Us</h3>
             <p>Abia State College of Education (Technical)</p>
             <p>Arochukwu, Abia State, Nigeria</p>
-            <p>Phone: +234 (0) 8021234567</p>
+            <p>Phone: +234 (0) 8181463664</p>
             <p>Email: provost@asceta.edu.ng</p>
 
             <div className="mt-6">
@@ -77,8 +77,8 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/accadd" className="hover:text-asceta-blue">
-                  ACCADD
+                <Link to="/achc" className="hover:text-asceta-blue">
+                  ACHC
                 </Link>
               </li>
               <li>

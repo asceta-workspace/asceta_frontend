@@ -252,7 +252,7 @@ const ICTDirectorate = () => {
               <div className="bg-asceta-blue text-white px-6 py-4">
                 <h3 className="font-bold text-center">ICDL Training</h3>
                 <p className="text-sm text-center mt-2 text-blue-100">
-                  International Computer License certification programs for students and staff
+                  International Computer License certification programmes for students and staff
                 </p>
               </div>
             </div>

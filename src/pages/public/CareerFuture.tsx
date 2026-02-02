@@ -35,7 +35,7 @@ const CareerFuture = () => {
                         </p>
                         <div className="bg-blue-50 p-8 rounded-lg border-l-4 border-asceta-blue my-8">
                             <p className="font-medium text-asceta-blue text-xl italic">
-                                "Unlock your potential and shape your future with ASCETA. Explore our diverse range of Undergraduate programs and take the first step towards a fulfilling career."
+                                "Unlock your potential and shape your future with ASCETA. Explore our diverse range of Undergraduate programmes and take the first step towards a fulfilling career."
                             </p>
                         </div>
                         <p>
@@ -47,7 +47,7 @@ const CareerFuture = () => {
                                 to="/academics"
                                 className="inline-block bg-asceta-blue text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                             >
-                                Explore Undergraduate Programs
+                                Explore Undergraduate Programmes
                             </Link>
                         </div>
                     </div>
