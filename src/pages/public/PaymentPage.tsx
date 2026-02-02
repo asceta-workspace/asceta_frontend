@@ -12,7 +12,7 @@ interface PaymentPageProps {
 const PaymentPage = ({ formType, title, backUrl }: PaymentPageProps) => {
     const location = useLocation();
     const navigate = useNavigate();
-    const { initializePayment, isScriptLoaded, loadError } = useInterswitch();
+    const { initializePayment, loadError } = useInterswitch();
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -77,12 +77,7 @@ const PaymentPage = ({ formType, title, backUrl }: PaymentPageProps) => {
 
             console.log("Payment Request", paymentRequest);
 
-            if (isScriptLoaded) {
-                initializePayment(paymentRequest);
-            } else {
-                setError('Payment system is not ready. Please refresh.');
-                setLoading(false);
-            }
+            initializePayment(paymentRequest);
 
         } catch (err: any) {
             console.error("Payment Initiation Error", err);
@@ -199,7 +194,7 @@ const PaymentPage = ({ formType, title, backUrl }: PaymentPageProps) => {
                             <div className="flex items-center gap-4 mt-4">
                                 <button
                                     onClick={handleInitiatePayment}
-                                    disabled={loading || !isScriptLoaded}
+                                    disabled={loading}
                                     className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-asceta-blue hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-asceta-blue ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
                                 >
                                     {loading ? 'Processing...' : 'Pay with Interswitch'}
