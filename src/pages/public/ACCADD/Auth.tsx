@@ -836,42 +836,6 @@ const Auth = () => {
             </form>
           )}
         </div>
-
-        {/* Footer */}
-        <div className="mt-8 bg-gray-800 text-white p-8 rounded-lg">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <h4 className="font-semibold mb-3">Contact Us</h4>
-              <p className="text-sm text-gray-300">
-                Abia State College of Education (Technical)<br />
-                Arochukwu, Abia State, Nigeria<br />
-                Phone: +234 (0) 8021234567<br />
-                Email: provost@asceta.edu.ng
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-3">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li><a href="/about" className="hover:text-white">About</a></li>
-                <li><a href="/admission" className="hover:text-white">Admission</a></li>
-                <li><a href="/academics" className="hover:text-white">Academics</a></li>
-                <li><a href="/accadd" className="hover:text-white">ACCADD</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-3">Resources</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li><a href="/student-portal" className="hover:text-white">Student Portal</a></li>
-                <li><a href="/events" className="hover:text-white">Events</a></li>
-                <li><a href="/contact" className="hover:text-white">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 text-center text-sm text-gray-600">
-          <p>&copy; 2024 Abia State College of Education (Technical) Arochukwu. All Rights Reserved.</p>
-        </div>
       </div>
     </div>
   );
