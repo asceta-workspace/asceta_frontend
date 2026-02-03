@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "Is this programme recognized?",
     answer:
-      "Yes. ACCADD operates under ASCETA and is part of Nigeria's first government-backed animation certificate initiative.",
+      "Yes. ACCADD operates under ASCETA and is part of Nigeria's  government-backed animation initiative.",
   },
   {
     question: "What equipment will students learn with?",
@@ -50,7 +50,7 @@ const faqs = [
   {
     question: "How much is the tuition?",
     answer:
-      "Final tuition is currently being decided. A range will be communicated soon.",
+      "Tuition details are available once you proceed with registration.",
   },
 ];
 
