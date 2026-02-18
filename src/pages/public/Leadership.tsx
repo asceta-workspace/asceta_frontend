@@ -47,11 +47,33 @@ In the area of academic publications, Dr. Abdulkarim, authored and co-authored n
     //   email: 'dean.technical@asceta.edu.ng',
     // },
     {
-      name: 'Registrar Name',
+      name: 'Dr. Ndidi Anyatonwu',
       position: 'Registrar',
       image: '/images/registrar.jpeg',
-      bio: `Dr. Jane A. E. Onyeachu is a distinguished Chief Lecturer and the current Dean, School of Education, at Abia State College of Education (Technical), Arochukwu. With over 30 years of experience, she has taught across primary, secondary, and tertiary levels. Her leadership roles at the institution have included Head of Department, Curriculum and Instruction, and Director of both Degree Programmes and General Studies Education. Dr. Onyeachu holds an NCE (English/Social Studies), a B.A. (Ed) (Education/English), an M. Ed, and a Ph. D, both in Curriculum Studies. She is a Fellow of the Curriculum Organization of Nigeria and a member of the World Council for Curriculum and Instruction. She is the author of several publications, including Teaching Profession: Principles and Methods.`,
-      email: 'dean.education@asceta.edu.ng',
+      bio: `Dr. Ndidi Anyatonwu is the Registrar of Abia State College of Education (Technical), Arochukwu.
+
+Academic Qualifications:
+• Ph.D Educational Administration and Planning, Abia State University Uturu (2018)
+• M.Ed Educational Administration and Planning, Abia State University Uturu (2014)
+• B.Ed Educational Management and Planning, Abia State University Uturu (2006)
+• NCE Education Computer Economics, Abia State College of Education (Technical), Arochukwu (2002)
+• Girls' Secondary School, Umuahia, Abia State (1997)
+• College of Education Demonstration Primary School Owerri, Imo State (1991)
+
+Dr. Ndidi Anyatonwu, a seasoned Administrator, has served Abia State College of Education (Technical), Arochukwu, since 2003, holding various leadership positions:
+• Registrar (2025 – Present)
+• Acting Registrar (2024 – 2025)
+• Coordinator, Demonstration School (2022 – 2025)
+• Dean, Students' Affairs (2019 – 2021)
+• Acting Registrar (2018 – 2019)
+• Director, General Studies in Education (2018 – 2019)
+• Head of Department, Primary Education/Early Childhood Education (2017 – 2021)
+
+Areas of Expertise:
+• Educational Leadership and Management
+• Strategic Planning and Implementation
+• Human Resource Development and Management`,
+      email: 'registrar@asceta.edu.ng',
       category: 'Management',
     },
     {

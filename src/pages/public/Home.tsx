@@ -224,6 +224,45 @@ const Home = () => {
                 </div>
               </Link>
             </div>
+
+            {/* CSITM Square Card */}
+            <div className="bg-black aspect-square relative overflow-hidden group rounded-lg shadow-xl">
+              <Link to="/csitm" className="block w-full h-full">
+                <img
+                  src="/images/csitm_flyer.jpg"
+                  alt="CSITM - Cyber Security & IT Management"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Application Status Check Section */}
+          <div className="max-w-2xl mx-auto text-center py-8">
+            <Link
+              to="/check-status"
+              className="block bg-white rounded-lg p-8 shadow-lg border border-gray-200 hover:shadow-xl hover:border-asceta-blue transition-all group"
+            >
+              <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-asceta-blue/10 mb-4 group-hover:bg-asceta-blue/20 transition-colors">
+                <svg className="h-8 w-8 text-asceta-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2 group-hover:text-asceta-blue transition-colors">
+                Check Your ACCADD / CSITM Status
+              </h2>
+              <p className="text-gray-600 mb-4">
+                Enter your Application ID to check your application status
+              </p>
+              <span className="inline-flex items-center text-asceta-blue font-semibold group-hover:underline">
+                Check Status
+                <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </Link>
           </div>
 
           {/* Career & Future Section */}
