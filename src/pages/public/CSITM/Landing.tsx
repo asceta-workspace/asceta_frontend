@@ -130,15 +130,6 @@ const credibilityBoosters = [
   },
 ];
 
-const handleDownloadBrochure = () => {
-  const link = document.createElement("a");
-  link.href = "/files/CSITM Programme Brochure.pdf";
-  link.download = "CSITM Programme Brochure.pdf";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-};
-
 const Landing = () => {
   const { isAuthenticated } = useAuth();
 
@@ -160,7 +151,7 @@ const Landing = () => {
       <section
         className="relative text-white py-24 xl:py-36 overflow-hidden bg-cover bg-center"
         style={{
-          backgroundImage: "url('/images/csitm_flyer.jpg')",
+          backgroundImage: "url('/images/csitm_hero.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-black/50"></div>
@@ -187,12 +178,6 @@ const Landing = () => {
             >
               {isAuthenticated ? "Continue Application" : "Apply Now"} &gt;
             </Link>
-            <button
-              onClick={handleDownloadBrochure}
-              className="text-white font-semibold hover:underline transition-colors text-xs lg:text-sm"
-            >
-              Download Brochure &gt;
-            </button>
           </div>
         </div>
       </section>
