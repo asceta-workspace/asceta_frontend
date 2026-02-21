@@ -4,7 +4,7 @@ import api from '../../services/api';
 import useInterswitch from '../../hooks/useInterswitch';
 
 interface PaymentPageProps {
-    formType: 'accad' | 'nce' | 'admission';
+    formType: 'accad' | 'nce' | 'admission' | 'csitm';
     title: string;
     backUrl: string;
 }
