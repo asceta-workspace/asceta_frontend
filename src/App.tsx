@@ -20,9 +20,23 @@ import SpecialIntervention from "./pages/public/SpecialIntervention";
 import ICTDirectorate from "./pages/public/ICTDirectorate";
 import CareerFuture from "./pages/public/CareerFuture";
 import ASCETANews from "./pages/public/ASCETANews";
+import ACHC from "./pages/public/ACHC";
 import AdmissionLetter from "./pages/public/AdmissionLetter";
 import ApplicationStatus from "./pages/public/ApplicationStatus";
 import CheckStatus from "./pages/public/CheckStatus";
+
+// Calendar pages
+import AcademicCalendar from "./pages/public/Calendars/AcademicCalendar";
+import EventCalendar from "./pages/public/Calendars/EventCalendar";
+import AdmissionCalendar from "./pages/public/Calendars/AdmissionCalendar";
+
+// Health & Safety pages
+import HealthSafety from "./pages/public/HealthSafety/index";
+import Police from "./pages/public/HealthSafety/Police";
+import InstitutionSecurity from "./pages/public/HealthSafety/InstitutionSecurity";
+import SafetyAlert from "./pages/public/HealthSafety/SafetyAlert";
+import HealthService from "./pages/public/HealthSafety/HealthService";
+import Counselling from "./pages/public/HealthSafety/Counselling";
 
 // Student pages
 import Login from "./pages/student/Login";
@@ -65,9 +79,23 @@ function App() {
             <Route path="/ict-directorate" element={<ICTDirectorate />} />
             <Route path="/career-future" element={<CareerFuture />} />
             <Route path="/ascetanews" element={<ASCETANews />} />
+            <Route path="/achc" element={<ACHC />} />
             <Route path="/admission-letter/:applicationId" element={<AdmissionLetter />} />
             <Route path="/application-status/:applicationId" element={<ApplicationStatus />} />
             <Route path="/check-status" element={<CheckStatus />} />
+
+            {/* Calendar routes */}
+            <Route path="/calendars/academic" element={<AcademicCalendar />} />
+            <Route path="/calendars/events" element={<EventCalendar />} />
+            <Route path="/calendars/admission" element={<AdmissionCalendar />} />
+
+            {/* Health & Safety routes */}
+            <Route path="/health-safety" element={<HealthSafety />} />
+            <Route path="/health-safety/police" element={<Police />} />
+            <Route path="/health-safety/security" element={<InstitutionSecurity />} />
+            <Route path="/health-safety/alert" element={<SafetyAlert />} />
+            <Route path="/health-safety/health-service" element={<HealthService />} />
+            <Route path="/health-safety/counselling" element={<Counselling />} />
             <Route path="/accadd" element={<ACCADDLanding />} />
             <Route path="/accadd/auth" element={<ACCADDAuth />} />
             <Route path="/accadd/payment" element={<ACCADDPayment />} />

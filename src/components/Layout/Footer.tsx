@@ -92,6 +92,24 @@ const Footer = () => {
                 </Link>
               </li>
             </ul>
+            <h3 className="text-lg font-bold mb-4 mt-6">Calendars</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/calendars/academic" className="hover:text-asceta-blue">
+                  Academic Calendar
+                </Link>
+              </li>
+              <li>
+                <Link to="/calendars/events" className="hover:text-asceta-blue">
+                  Event Calendar
+                </Link>
+              </li>
+              <li>
+                <Link to="/calendars/admission" className="hover:text-asceta-blue">
+                  Admission Calendar
+                </Link>
+              </li>
+            </ul>
           </div>
 
           {/* Academics & Newsletter */}
@@ -147,6 +165,39 @@ const Footer = () => {
               <li>
                 <Link to="/contact" className="hover:text-asceta-blue">
                   Contact
+                </Link>
+              </li>
+            </ul>
+            <h3 className="text-lg font-bold mb-4 mt-6">Health and Safety</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/health-safety" className="hover:text-asceta-blue">
+                  Health/Safety
+                </Link>
+              </li>
+              <li>
+                <Link to="/health-safety/police" className="hover:text-asceta-blue">
+                  Police
+                </Link>
+              </li>
+              <li>
+                <Link to="/health-safety/security" className="hover:text-asceta-blue">
+                  Institution Security
+                </Link>
+              </li>
+              <li>
+                <Link to="/health-safety/alert" className="hover:text-asceta-blue">
+                  Safety Alert
+                </Link>
+              </li>
+              <li>
+                <Link to="/health-safety/health-service" className="hover:text-asceta-blue">
+                  Health Service
+                </Link>
+              </li>
+              <li>
+                <Link to="/health-safety/counselling" className="hover:text-asceta-blue">
+                  Counselling & Psychological Services
                 </Link>
               </li>
             </ul>

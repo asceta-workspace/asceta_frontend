@@ -5,7 +5,7 @@ const About = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
         <div>
           <img
-            src="/images/about-1.PNG"
+            src="/images/slide_gate.jpg"
             alt="ASCETA Campus"
             className="w-full rounded-lg shadow-lg"
             onError={(e) => {

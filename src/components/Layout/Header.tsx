@@ -172,7 +172,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                     }}
                   >
                     <Link
-                      to="/accadd"
+                      to="/achc"
                       className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
                     >
                       ACHC
@@ -380,7 +380,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   {isCentersDropdownOpen && (
                     <div className="ml-4 mt-2 flex flex-col gap-2">
                       <Link
-                        to="/accadd"
+                        to="/achc"
                         className="text-gray-600 hover:text-asceta-blue hover:underline"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >

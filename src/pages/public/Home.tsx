@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-// import api from "../../services/api";
-// import NewsCard from "../../components/NewsCard";
-import eventsData from "../../data/events.json";
-import EventCard from "../../components/EventCard";
+import api from "../../services/api";
 import WelcomeModal from "../../components/WelcomeModal";
 
 // interface News {
@@ -15,28 +12,13 @@ import WelcomeModal from "../../components/WelcomeModal";
 //   category?: string;
 // }
 
-interface EventContent {
-  summary?: string;
-  sections?: Array<{
-    type: "text" | "image" | "list" | "quote";
-    title?: string;
-    content: string | string[];
-    imageUrl?: string;
-  }>;
-  metadata?: {
-    tags?: string[];
-    category?: string;
-    [key: string]: any;
-  };
-}
-
 interface Event {
   id: string;
   title: string;
-  content: EventContent;
-  eventDate: string;
+  description: string;
+  event_date: string;
   location?: string;
-  imageUrl?: string;
+  image_url?: string;
 }
 
 const Home = () => {
@@ -64,19 +46,13 @@ const Home = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // const [newsRes] = await Promise.all([
-        // api.get("/news?limit=4"),
-        // Commented out events API call - using JSON data instead
-        // api.get('/events?limit=3'),
-        // ]);
-        // setNews(newsRes.data.news || []);
-        // Using JSON data for events instead of API
-        // Sort events by date (most recent/upcoming first) and take first 3
-        const sortedEvents = (eventsData.events as Event[]).sort(
-          (a, b) =>
-            new Date(b.eventDate).getTime() - new Date(a.eventDate).getTime()
+        const eventsRes = await api.get('/events');
+        const allEvents: Event[] = eventsRes.data || [];
+        // Sort ascending by date and take closest 3 upcoming events
+        const sorted = [...allEvents].sort(
+          (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
         );
-        setEvents(sortedEvents.slice(0, 3));
+        setEvents(sorted.slice(0, 3));
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
@@ -275,6 +251,202 @@ const Home = () => {
             </a>
           </div>
 
+          {/* Partners and Social Section */}
+          <div className="py-8">
+            <div className="flex flex-col lg:flex-row gap-8 justify-between items-start">
+              {/* Partners/Affiliations Section - Sliding */}
+              <div className="flex-1 bg-gray-100 rounded-lg p-6 overflow-hidden">
+                <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">Our Partners & Affiliations</h3>
+                <div className="relative">
+                  <div
+                    className="flex items-center gap-8 animate-marquee"
+                    style={{
+                      animation: "marquee 20s linear infinite",
+                    }}
+                  >
+                    {/* First set of logos */}
+                    <a
+                      href="https://tetfund.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/tetfund.png"
+                        alt="TETFund"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Tertiary Education Trust Fund</span>
+                    </a>
+
+                    <a
+                      href="https://nbte.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/nbte.png"
+                        alt="NBTE"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">National Board for Technical Education</span>
+                    </a>
+
+                    <a
+                      href="https://education.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/mined.png"
+                        alt="Federal Ministry of Education"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Federal Ministry of Education</span>
+                    </a>
+
+                    <a
+                      href="https://abiastate.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/abialogo.jpeg"
+                        alt="Abia State Government"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Abia State Government</span>
+                    </a>
+
+                    {/* Duplicate set for seamless loop */}
+                    <a
+                      href="https://tetfund.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/tetfund.png"
+                        alt="TETFund"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Tertiary Education Trust Fund</span>
+                    </a>
+
+                    <a
+                      href="https://nbte.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/nbte.png"
+                        alt="NBTE"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">National Board for Technical Education</span>
+                    </a>
+
+                    <a
+                      href="https://education.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/mined.png"
+                        alt="Federal Ministry of Education"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Federal Ministry of Education</span>
+                    </a>
+
+                    <a
+                      href="https://abiastate.gov.ng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 flex flex-col items-center justify-center flex-shrink-0"
+                      style={{ width: "280px", height: "200px" }}
+                    >
+                      <img
+                        src="/images/abialogo.jpeg"
+                        alt="Abia State Government"
+                        className="w-full h-24 object-contain mb-3"
+                      />
+                      <span className="text-sm font-semibold text-gray-700 text-center">Abia State Government</span>
+                    </a>
+                  </div>
+                </div>
+                <style>{`
+                  @keyframes marquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                  }
+                `}</style>
+              </div>
+
+              {/* Facebook and Contact Section */}
+              <div className="flex flex-col gap-4">
+                {/* Facebook Page Widget */}
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <iframe
+                    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61581371700215&tabs=timeline&width=340&height=300&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                    width="340"
+                    height="300"
+                    style={{ border: "none", overflow: "hidden" }}
+                    scrolling="no"
+                    frameBorder="0"
+                    allowFullScreen={true}
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    title="ASCETA Facebook Page"
+                  ></iframe>
+                </div>
+
+                {/* Contact Our Support Team Section */}
+                <Link
+                  to="/contact"
+                  className="block relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow"
+                  style={{ width: "340px" }}
+                >
+                  <div className="relative h-24">
+                    <img
+                      src="/images/slide_gate.jpg"
+                      alt="ASCETA Campus Gate"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-green-600/80"></div>
+                    <div className="absolute inset-0 flex items-center justify-center gap-3">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      </svg>
+                      <h3 className="text-white text-sm md:text-base font-bold">Contact Our Support Team</h3>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+
           {/* Application Status Check Section */}
           <div className="bg-asceta-blue py-4 px-6 -mx-4 md:-mx-6 lg:-mx-8">
             <Link
@@ -340,7 +512,45 @@ const Home = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {events.map((event) => (
-                <EventCard key={event.id} event={event} />
+                <Link
+                  key={event.id}
+                  to={`/events/${event.id}`}
+                  className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow group"
+                >
+                  {event.image_url ? (
+                    <div className="h-44 overflow-hidden">
+                      <img
+                        src={event.image_url}
+                        alt={event.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-44 bg-asceta-blue/10 flex items-center justify-center">
+                      <svg className="w-12 h-12 text-asceta-blue/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                  )}
+                  <div className="p-4">
+                    <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-asceta-blue transition-colors">
+                      {event.title}
+                    </h3>
+                    {event.description && (
+                      <p className="text-sm text-gray-500 line-clamp-2 mb-3">{event.description}</p>
+                    )}
+                    <div className="flex items-center gap-1 text-xs text-gray-400">
+                      <span>📅</span>
+                      <span>{new Date(event.event_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                    </div>
+                    {event.location && (
+                      <div className="flex items-center gap-1 text-xs text-gray-400 mt-1">
+                        <span>📍</span>
+                        <span>{event.location}</span>
+                      </div>
+                    )}
+                  </div>
+                </Link>
               ))}
             </div>
           )}
