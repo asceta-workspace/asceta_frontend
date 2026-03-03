@@ -55,6 +55,9 @@ const Auth = () => {
   const [passportPhotoPreview, setPassportPhotoPreview] = useState<string>('');
   const [existingPhotoUrl, setExistingPhotoUrl] = useState<string>('');
 
+  // Course Selection
+  const [course, setCourse] = useState('');
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -95,6 +98,7 @@ const Auth = () => {
     setPassportPhoto(null);
     setPassportPhotoPreview('');
     setExistingPhotoUrl('');
+    setCourse('');
     setError('');
     setApplicationId('');
   };
@@ -115,6 +119,7 @@ const Auth = () => {
     setNextOfKinPhone(data.nextOfKinPhone || '');
     setNextOfKinAddress(data.nextOfKinAddress || '');
     setExistingPhotoUrl(data.passportPhotoUrl || '');
+    setCourse(data.course || '');
     setApplicationId(data.id || '');
   };
 
@@ -218,6 +223,7 @@ const Auth = () => {
       formData.append('nextOfKinRelationship', nextOfKinRelationship);
       formData.append('nextOfKinPhone', nextOfKinPhone);
       formData.append('nextOfKinAddress', nextOfKinAddress);
+      formData.append('course', course);
 
       if (!formMode || formMode === 'create') {
         formData.append('email', email);
@@ -614,6 +620,27 @@ const Auth = () => {
                       <p className="mt-1 text-xs text-gray-500">Email cannot be changed</p>
                     )}
                   </div>
+                </div>
+              </div>
+
+              {/* Course Selection */}
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Course</h3>
+                <div>
+                  <label htmlFor="course" className="block text-sm font-medium text-gray-700">
+                    Select Course <span className="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="course"
+                    required
+                    value={course}
+                    onChange={(e) => setCourse(e.target.value)}
+                    className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-900 focus:border-blue-900"
+                  >
+                    <option value="">Select a course...</option>
+                    <option value="Information Technology and Systems Management">Information Technology and Systems Management</option>
+                    <option value="Cybersecurity and Digital Safety">Cybersecurity and Digital Safety</option>
+                  </select>
                 </div>
               </div>
 

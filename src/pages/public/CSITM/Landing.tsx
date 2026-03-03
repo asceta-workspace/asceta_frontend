@@ -151,10 +151,10 @@ const Landing = () => {
       <section
         className="relative text-white py-24 xl:py-36 overflow-hidden bg-cover bg-center"
         style={{
-          backgroundImage: "url('/images/csitm_hero.jpg')",
+          backgroundImage: "url('/images/cstim_img.jpeg')",
         }}
       >
-        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-black/70"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="flex justify-center mb-8">
             <div className="bg-white/10 backdrop-blur-sm p-6 rounded-full">

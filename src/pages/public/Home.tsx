@@ -50,6 +50,7 @@ const Home = () => {
     "/images/slide_gate.jpg",
     "/images/slide_library.jpg",
     "/images/slide_block.jpg",
+    "/images/mat_slide.jpg",
     "/images/hero-1.png",
     "/images/academics_image.jpg",
     "/images/art-department.png",
@@ -245,7 +246,7 @@ const Home = () => {
               className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow text-center overflow-hidden group"
             >
               <img
-                src="/images/csitm_flyer.jpg"
+                src="/images/cstim_img.jpeg"
                 alt="CSITM - Cyber Security & IT Management"
                 className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
               />
