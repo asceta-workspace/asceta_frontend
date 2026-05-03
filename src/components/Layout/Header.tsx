@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { getColleges } from "../../services/api";
 
 const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
   const { isAuthenticated, logout } = useAuth();
@@ -9,7 +10,23 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
   const [isLeadershipDropdownOpen, setIsLeadershipDropdownOpen] = useState(false);
   const [isDirectoratesDropdownOpen, setIsDirectoratesDropdownOpen] = useState(false);
   const [isCentersDropdownOpen, setIsCentersDropdownOpen] = useState(false);
+  const [isMoreDropdownOpen, setIsMoreDropdownOpen] = useState(false);
+  const [isAcademicsDropdownOpen, setIsAcademicsDropdownOpen] = useState(false);
+  const [isSchoolsFlyoutOpen, setIsSchoolsFlyoutOpen] = useState(false);
+  const [colleges, setColleges] = useState<{ id: number; name: string; slug: string }[]>([]);
+  const [collegesLoaded, setCollegesLoaded] = useState(false);
   let dropdownTimeout: ReturnType<typeof setTimeout>;
+
+  const loadColleges = async () => {
+    if (collegesLoaded) return;
+    try {
+      const { data } = await getColleges();
+      setColleges(data);
+      setCollegesLoaded(true);
+    } catch {
+      // silently fail — colleges list just won't populate
+    }
+  };
 
   if (isAccaddRoute) {
     return (
@@ -135,9 +152,101 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
               <Link to="/admission" className="hover:text-asceta-blue">
                 Admission
               </Link>
-              <Link to="/academics" className="hover:text-asceta-blue">
-                Academics
-              </Link>
+              {/* Academics dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  clearTimeout(dropdownTimeout);
+                  setIsAcademicsDropdownOpen(true);
+                  loadColleges();
+                }}
+                onMouseLeave={() => {
+                  dropdownTimeout = setTimeout(() => {
+                    setIsAcademicsDropdownOpen(false);
+                    setIsSchoolsFlyoutOpen(false);
+                  }, 200);
+                }}
+              >
+                <button className="hover:text-asceta-blue flex items-center gap-1">
+                  Academics
+                  <svg
+                    className={`w-4 h-4 transition-transform ${isAcademicsDropdownOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {isAcademicsDropdownOpen && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-56 bg-white shadow-lg rounded-md py-2 z-50"
+                    onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                    onMouseLeave={() => {
+                      dropdownTimeout = setTimeout(() => {
+                        setIsAcademicsDropdownOpen(false);
+                        setIsSchoolsFlyoutOpen(false);
+                      }, 200);
+                    }}
+                  >
+                    {/* Schools & Departments with right fly-out */}
+                    <div
+                      className="relative"
+                      onMouseEnter={() => {
+                        clearTimeout(dropdownTimeout);
+                        setIsSchoolsFlyoutOpen(true);
+                      }}
+                      onMouseLeave={() => {
+                        dropdownTimeout = setTimeout(() => {
+                          setIsSchoolsFlyoutOpen(false);
+                        }, 200);
+                      }}
+                    >
+                      <div className="flex items-center justify-between px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue cursor-pointer">
+                        Schools & Departments
+                        <svg className="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                      {isSchoolsFlyoutOpen && (
+                        <div
+                          className="absolute left-full top-0 w-56 bg-white shadow-lg rounded-md py-2 z-50"
+                          onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                          onMouseLeave={() => {
+                            dropdownTimeout = setTimeout(() => {
+                              setIsSchoolsFlyoutOpen(false);
+                              setIsAcademicsDropdownOpen(false);
+                            }, 200);
+                          }}
+                        >
+                          {!collegesLoaded ? (
+                            <div className="px-4 py-2 text-gray-500 text-sm">Loading...</div>
+                          ) : colleges.length === 0 ? (
+                            <div className="px-4 py-2 text-gray-500 text-sm">No colleges found</div>
+                          ) : (
+                            colleges.map((college) => (
+                              <Link
+                                key={college.id}
+                                to={`/academics/colleges/${college.slug}`}
+                                className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                              >
+                                {college.name}
+                              </Link>
+                            ))
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    {/* Libraries */}
+                    <Link
+                      to="/academics"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Libraries
+                    </Link>
+                  </div>
+                )}
+              </div>
               <div
                 className="relative"
                 onMouseEnter={() => {
@@ -333,9 +442,55 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
               <Link to="/news" className="hover:text-asceta-blue">
                 News
               </Link>
-              <Link to="/events" className="hover:text-asceta-blue">
-                Events
-              </Link>
+              {/* More dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => {
+                  clearTimeout(dropdownTimeout);
+                  setIsMoreDropdownOpen(true);
+                }}
+                onMouseLeave={() => {
+                  dropdownTimeout = setTimeout(() => {
+                    setIsMoreDropdownOpen(false);
+                  }, 200);
+                }}
+              >
+                <button className="hover:text-asceta-blue flex items-center gap-1">
+                  More
+                  <svg
+                    className={`w-4 h-4 transition-transform ${isMoreDropdownOpen ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {isMoreDropdownOpen && (
+                  <div
+                    className="absolute top-full left-0 mt-2 w-44 bg-white shadow-lg rounded-md py-2 z-50"
+                    onMouseEnter={() => clearTimeout(dropdownTimeout)}
+                    onMouseLeave={() => {
+                      dropdownTimeout = setTimeout(() => {
+                        setIsMoreDropdownOpen(false);
+                      }, 200);
+                    }}
+                  >
+                    <Link
+                      to="/events"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Events
+                    </Link>
+                    <Link
+                      to="/gallery"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Gallery
+                    </Link>
+                  </div>
+                )}
+              </div>
             </nav>
             <button
               className="md:hidden text-asceta-blue text-2xl focus:outline-none"
@@ -363,13 +518,57 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                 >
                   Admission
                 </Link>
-                <Link
-                  to="/academics"
-                  className="text-asceta-blue hover:underline"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Academics
-                </Link>
+                {/* Mobile Academics */}
+                <div>
+                  <button
+                    className="text-asceta-blue hover:underline w-full text-left"
+                    onClick={() => {
+                      setIsAcademicsDropdownOpen(!isAcademicsDropdownOpen);
+                      if (!isAcademicsDropdownOpen) loadColleges();
+                    }}
+                  >
+                    Academics ▼
+                  </button>
+                  {isAcademicsDropdownOpen && (
+                    <div className="ml-4 mt-2 flex flex-col gap-2">
+                      <div>
+                        <button
+                          className="text-gray-600 hover:text-asceta-blue hover:underline w-full text-left"
+                          onClick={() => setIsSchoolsFlyoutOpen(!isSchoolsFlyoutOpen)}
+                        >
+                          Schools & Departments ▼
+                        </button>
+                        {isSchoolsFlyoutOpen && (
+                          <div className="ml-4 mt-2 flex flex-col gap-2">
+                            {!collegesLoaded ? (
+                              <span className="text-gray-500 text-sm">Loading...</span>
+                            ) : colleges.length === 0 ? (
+                              <span className="text-gray-500 text-sm">No colleges found</span>
+                            ) : (
+                              colleges.map((college) => (
+                                <Link
+                                  key={college.id}
+                                  to="/academics"
+                                  className="text-gray-600 hover:text-asceta-blue hover:underline"
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                >
+                                  {college.name}
+                                </Link>
+                              ))
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      <Link
+                        to="/academics"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Libraries
+                      </Link>
+                    </div>
+                  )}
+                </div>
                 <div>
                   <button
                     className="text-asceta-blue hover:underline w-full text-left"
@@ -481,13 +680,32 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                 >
                   News
                 </Link>
-                <Link
-                  to="/events"
-                  className="text-asceta-blue hover:underline"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Events
-                </Link>
+                <div>
+                  <button
+                    className="text-asceta-blue hover:underline w-full text-left"
+                    onClick={() => setIsMoreDropdownOpen(!isMoreDropdownOpen)}
+                  >
+                    More ▼
+                  </button>
+                  {isMoreDropdownOpen && (
+                    <div className="ml-4 mt-2 flex flex-col gap-2">
+                      <Link
+                        to="/events"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Events
+                      </Link>
+                      <Link
+                        to="/gallery"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Gallery
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </div>
             </nav>
           )}

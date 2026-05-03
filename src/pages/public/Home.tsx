@@ -84,7 +84,7 @@ const Home = () => {
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
           backgroundSize: "50%",
-          opacity: 0.10,
+          opacity: 0.03,
         }}
       ></div>
 

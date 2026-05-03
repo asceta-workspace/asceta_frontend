@@ -9,6 +9,9 @@ import About from "./pages/public/About";
 import Admission from "./pages/public/Admission";
 import AdmissionApply from "./pages/public/AdmissionApply";
 import Academics from "./pages/public/Academics";
+import CollegePage from "./pages/public/CollegePage";
+import DepartmentPage from "./pages/public/DepartmentPage";
+import Gallery from "./pages/public/Gallery";
 import NewsList from "./pages/public/NewsList";
 import NewsDetail from "./pages/public/NewsDetail";
 import EventsList from "./pages/public/EventsList";
@@ -68,6 +71,9 @@ function App() {
             <Route path="/admission" element={<Admission />} />
             <Route path="/admission/apply" element={<AdmissionApply />} />
             <Route path="/academics" element={<Academics />} />
+            <Route path="/academics/colleges/:slug" element={<CollegePage />} />
+            <Route path="/academics/departments/:slug" element={<DepartmentPage />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/news" element={<NewsList />} />
             <Route path="/news/:id" element={<NewsDetail />} />
             <Route path="/events" element={<EventsList />} />
