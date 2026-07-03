@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import BackgroundMotion from '../../components/BackgroundMotion';
 
 type Tab = 'new' | 'continue';
 type ViewState = 'form' | 'success' | 'completed';
@@ -10,6 +11,9 @@ const BACKEND_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http:/
 
 const AdmissionApply = () => {
   const navigate = useNavigate();
+  const [formStatus] = useState(() => {
+    return localStorage.getItem("asceta_application_form_status") || "open";
+  });
   const [activeTab, setActiveTab] = useState<Tab>('new');
   const [viewState, setViewState] = useState<ViewState>('form');
 
@@ -168,7 +172,7 @@ const AdmissionApply = () => {
     setPermanentHomeAddress(data.permanent_home_address || '');
     setNextOfKinName(data.next_of_kin_name || '');
     setNextOfKinRelationship(data.next_of_kin_relationship || '');
-    setNextOfKinPhone(data.next_of_kin_phone || '');
+    setNextOfKinPhone(data.phone_number || ''); // next of kin phone mapping back
     setNextOfKinAddress(data.next_of_kin_address || '');
     setCollege(data.college || '');
     setDepartment(data.department || '');
@@ -272,7 +276,7 @@ const AdmissionApply = () => {
         return;
       }
 
-      // Validate File Uploads - Strict for new, optional for existing updates if they have file
+      // Validate File Uploads
       if (!formMode || formMode === 'create') {
         if (!passportPhoto) {
           setError('Please upload your passport photograph.');
@@ -371,28 +375,25 @@ const AdmissionApply = () => {
 
   if (viewState === 'success') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl w-full">
-          <div className="bg-white shadow-2xl rounded-lg p-12">
-            <div className="text-center">
-              <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
-                <svg className="h-12 w-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">Application Submitted Successfully!</h2>
-              <p className="text-lg text-gray-600 mb-10">
-                Your admission application has been received. Please proceed to payment to complete your registration.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button onClick={handleBack} className="px-8 py-4 border border-gray-300 rounded-md shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50">
-                  ← Back to Admission Info
-                </button>
-                <button onClick={handleProceedToPayment} className="px-8 py-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-asceta-blue hover:bg-blue-700">
-                  Proceed to Payment →
-                </button>
-              </div>
-            </div>
+      <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative bg-transparent">
+        <BackgroundMotion />
+        <div className="max-w-2xl w-full bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-2xl rounded-3xl p-10 text-center relative z-10">
+          <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-emerald-50 border border-emerald-200 mb-6 text-emerald-600">
+            <svg className="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 className="text-3xl font-extrabold text-slate-800 mb-4 uppercase tracking-tight">Application Submitted!</h2>
+          <p className="text-slate-500 mb-10 text-sm leading-relaxed max-w-md mx-auto font-medium">
+            Your NCE admission application has been received successfully. Please proceed to payment to complete your registration.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onClick={handleBack} className="px-6 py-3 border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-600 bg-white/70 hover:bg-slate-50 transition-colors">
+              ← Back to Admissions
+            </button>
+            <button onClick={handleProceedToPayment} className="px-6 py-3 bg-gradient-to-r from-asceta-blue to-asceta-dark-blue hover:from-blue-700 hover:to-blue-900 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md">
+              Proceed to Payment →
+            </button>
           </div>
         </div>
       </div>
@@ -401,246 +402,376 @@ const AdmissionApply = () => {
 
   if (viewState === 'completed') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl w-full">
-          <div className="bg-white shadow-2xl rounded-lg p-12">
-            <div className="text-center">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">Application Already Completed</h2>
-              <p className="text-lg text-gray-600 mb-10">
-                You have already applied and completed the process.
-              </p>
-              <button onClick={handleBack} className="px-8 py-4 border border-gray-300 rounded-md shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-gray-50">
-                ← Back to Admission Info
-              </button>
-            </div>
+      <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative bg-transparent">
+        <BackgroundMotion />
+        <div className="max-w-2xl w-full bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-2xl rounded-3xl p-10 text-center relative z-10">
+          <div className="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-blue-50 border border-blue-200 mb-6 text-asceta-blue">
+            <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
+          <h2 className="text-3xl font-extrabold text-slate-800 mb-4 uppercase tracking-tight">Application Completed</h2>
+          <p className="text-slate-500 mb-10 text-sm leading-relaxed max-w-md mx-auto font-medium">
+            You have already successfully applied and completed the payment process for this cycle.
+          </p>
+          <button onClick={handleBack} className="px-6 py-3 border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-600 bg-white/70 hover:bg-slate-50 transition-colors">
+            ← Back to Admissions
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Admission Application Form</h2>
-          <p className="mt-2 text-sm text-gray-600">Please fill out all fields accurately</p>
-        </div>
+    <div className="min-h-screen pb-16 relative overflow-hidden bg-gradient-to-br from-slate-100 via-slate-50 to-blue-100/30">
+      {/* Background canvas */}
+      <BackgroundMotion />
 
-        {/* Tab Navigation */}
-        <div className="bg-white shadow-sm rounded-t-lg">
-          <div className="flex border-b border-gray-200">
+      {/* Page Header Banner */}
+      <div className="bg-gradient-to-r from-asceta-dark-blue to-asceta-blue text-white py-16 px-4 relative overflow-hidden shadow-lg mb-12">
+        {/* Blended Campus Image Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-15 pointer-events-none"
+          style={{ backgroundImage: `url('/images/slide_gate.jpg')` }}
+        />
+        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div className="container mx-auto px-4 max-w-4xl text-center relative z-10">
+          <span className="bg-asceta-gold text-slate-950 text-[10px] sm:text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block shadow-md">
+            Now Enrolling
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 uppercase animate-float-slow">
+            NCE Application Portal
+          </h1>
+          <div className="w-16 h-1 bg-asceta-gold rounded mx-auto my-4"></div>
+          <p className="text-blue-100/90 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed font-semibold">
+            Abia State College of Education (Technical) Arochukwu. Complete and submit the NCE application form below to begin your academic journey.
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content Form Card */}
+      <div className="container mx-auto px-4 max-w-4xl relative z-10">
+        <div className="bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-2xl rounded-3xl p-6 sm:p-10">
+          
+          {formStatus === "closed" ? (
+            <div className="text-center py-12 space-y-6 animate-[fadeIn_0.3s_ease-out]">
+              <div className="w-20 h-20 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-slate-800 uppercase tracking-tight">Admissions Closed</h2>
+              <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+                The NCE Admission Application Portal is currently closed for administrative updates. Please contact the ICT Directorate or the college admissions office for information regarding the next enrollment cycle.
+              </p>
+              <div className="pt-4">
+                <button
+                  onClick={() => navigate('/')}
+                  className="bg-[#1e326b] hover:bg-blue-900 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md"
+                >
+                  Return to Home
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Tab Switcher - Pill style */}
+          <div className="bg-slate-100/80 p-1.5 rounded-xl mb-8 flex border border-slate-200/60 max-w-md mx-auto">
             <button
               onClick={() => handleTabChange('new')}
-              className={`flex-1 py-4 px-6 text-center font-medium text-sm focus:outline-none ${activeTab === 'new' ? 'border-b-2 border-asceta-blue text-asceta-blue bg-blue-50' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'}`}
+              className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-200 ${
+                activeTab === 'new'
+                  ? 'bg-asceta-blue text-white shadow-md'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
             >
               New Application
             </button>
             <button
               onClick={() => handleTabChange('continue')}
-              className={`flex-1 py-4 px-6 text-center font-medium text-sm focus:outline-none ${activeTab === 'continue' ? 'border-b-2 border-asceta-blue text-asceta-blue bg-blue-50' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'}`}
+              className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-200 ${
+                activeTab === 'continue'
+                  ? 'bg-asceta-blue text-white shadow-md'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
             >
               Continue Application
             </button>
           </div>
-        </div>
 
-        <div className="bg-white shadow-lg rounded-b-lg p-8">
-          {/* Continue Application Search */}
-          {activeTab === 'continue' && formMode === 'create' && (
-            <div className="max-w-xl mx-auto">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Search Your Application</h3>
-              <div className="flex gap-3">
-                <input
-                  type="email"
-                  value={searchEmail}
-                  onChange={(e) => setSearchEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-asceta-blue"
-                />
-                <button
-                  onClick={handleSearchApplication}
-                  disabled={searchLoading}
-                  className="px-6 py-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-asceta-blue hover:bg-blue-700 disabled:opacity-50"
-                >
-                  {searchLoading ? 'Searching...' : 'Continue'}
-                </button>
-              </div>
-              {searchError && <p className="mt-4 text-sm text-red-600">{searchError}</p>}
-            </div>
-          )}
-
-          {/* Form */}
-          {(activeTab === 'new' || (activeTab === 'continue' && formMode === 'edit')) && (
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Personal Info */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Personal Information</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Surname *</label>
-                    <input type="text" required value={surname} onChange={e => setSurname(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Full Name *</label>
-                    <input type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Sex *</label>
-                    <select required value={sex} onChange={e => setSex(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue">
-                      <option value="">Select...</option>
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Marital Status *</label>
-                    <select required value={maritalStatus} onChange={e => setMaritalStatus(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue">
-                      <option value="">Select...</option>
-                      <option value="single">Single</option>
-                      <option value="married">Married</option>
-                      <option value="divorced">Divorced</option>
-                      <option value="widowed">Widowed</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Date of Birth *</label>
-                    <input type="date" required value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Phone Number *</label>
-                    <input type="tel" required value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">Email Address *</label>
-                    <input type="email" required value={email} onChange={e => setEmail(e.target.value)} disabled={formMode === 'edit'} className={`mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue ${formMode === 'edit' ? 'bg-gray-100' : ''}`} />
-                  </div>
+          {/* Tab Content */}
+          <div>
+            {/* Continue Application Tab Content */}
+            {activeTab === 'continue' && formMode === 'create' && (
+              <div className="max-w-xl mx-auto py-8 text-center space-y-6">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-asceta-blue flex items-center justify-center mx-auto border border-blue-100">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
                 </div>
-              </div>
-
-              {/* Origin Info */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Origin Information</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">State of Origin *</label>
-                    <select required value={stateOfOrigin} onChange={e => setStateOfOrigin(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue">
-                      <option value="">Select...</option>
-                      {nigerianStates.map(state => <option key={state} value={state}>{state}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">LGA *</label>
-                    <input type="text" required value={localGovernmentArea} onChange={e => setLocalGovernmentArea(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">Permanent Address *</label>
-                    <textarea required rows={3} value={permanentHomeAddress} onChange={e => setPermanentHomeAddress(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-800 uppercase tracking-tight">Resume Application</h3>
+                  <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Enter your registered email address below to retrieve and edit your application.</p>
                 </div>
-              </div>
-
-              {/* Next of Kin */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Next of Kin</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Name *</label>
-                    <input type="text" required value={nextOfKinName} onChange={e => setNextOfKinName(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Relationship *</label>
-                    <input type="text" required value={nextOfKinRelationship} onChange={e => setNextOfKinRelationship(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Phone *</label>
-                    <input type="tel" required value={nextOfKinPhone} onChange={e => setNextOfKinPhone(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">Address *</label>
-                    <textarea required rows={3} value={nextOfKinAddress} onChange={e => setNextOfKinAddress(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
+                
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <input
+                    type="email"
+                    value={searchEmail}
+                    onChange={(e) => setSearchEmail(e.target.value)}
+                    placeholder="e.g. student@asceta.edu.ng"
+                    className="flex-grow px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-900 text-sm font-semibold"
+                  />
+                  <button
+                    onClick={handleSearchApplication}
+                    disabled={searchLoading}
+                    className="px-6 py-2.5 bg-gradient-to-r from-asceta-blue to-asceta-dark-blue hover:from-blue-700 hover:to-blue-900 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md disabled:opacity-50"
+                  >
+                    {searchLoading ? 'Searching...' : 'Continue'}
+                  </button>
                 </div>
+                {searchError && <p className="text-xs text-asceta-red font-semibold">{searchError}</p>}
               </div>
+            )}
 
-              {/* Academic Info */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Academic Information</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">College *</label>
-                    <select required value={college} onChange={e => { setCollege(e.target.value); setDepartment(''); }} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue">
-                      <option value="">Select a College...</option>
-                      {collegeOptions.map((c, i) => <option key={i} value={c}>{c}</option>)}
-                    </select>
+            {/* Registration Forms */}
+            {(activeTab === 'new' || (activeTab === 'continue' && formMode === 'edit')) && (
+              <form onSubmit={handleSubmit} className="space-y-10">
+                {formMode === 'edit' && (
+                  <div className="p-4 bg-blue-50 border-l-4 border-asceta-blue text-blue-800 text-xs rounded-r-xl font-semibold">
+                    You are editing an existing application. Update the necessary fields and submit to save your changes.
                   </div>
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">Department *</label>
-                    <select required value={department} onChange={e => setDepartment(e.target.value)} disabled={!college} className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue disabled:bg-gray-100">
-                      <option value="">Select a Department...</option>
-                      {departmentOptions.map((d, i) => <option key={i} value={d}>{d}</option>)}
-                    </select>
-                  </div>
-                </div>
-              </div>
+                )}
 
-              {/* Exam Results */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Exam Results</h3>
-                <div className="grid grid-cols-1 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Exam Type *</label>
-                    <div className="flex gap-4">
-                      <label className="inline-flex items-center">
-                        <input type="radio" value="waec" checked={examType === 'waec'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue" />
-                        <span className="ml-2">WAEC</span>
-                      </label>
-                      <label className="inline-flex items-center">
-                        <input type="radio" value="neco" checked={examType === 'neco'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue" />
-                        <span className="ml-2">NECO</span>
-                      </label>
-                      <label className="inline-flex items-center">
-                        <input type="radio" value="waec_neco" checked={examType === 'waec_neco'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue" />
-                        <span className="ml-2">WAEC & NECO</span>
-                      </label>
+                {/* Personal Information */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Personal Information
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Surname *</label>
+                      <input type="text" required value={surname} onChange={e => setSurname(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
                     </div>
-                    <p className="mt-2 text-sm text-gray-600">
-                      Select your examination type: WAEC (West African Examinations Council), NECO (National Examinations Council), or both certificates.
-                    </p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">JAMB Registration Number</label>
-                    <input type="text" value={jambRegNumber} onChange={e => setJambRegNumber(e.target.value)} placeholder="Enter your JAMB registration number" className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-asceta-blue focus:border-asceta-blue" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Upload Result(s) (PDF/Image) *</label>
-                    <input type="file" onChange={handleResultFileChange} accept=".pdf,image/*" className="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-asceta-blue file:text-white hover:file:bg-blue-700" />
-                    {existingResultUrl && !resultFile && (
-                      <p className="mt-2 text-sm text-green-600">Result file previously uploaded.</p>
-                    )}
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Full Name *</label>
+                      <input type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Sex *</label>
+                      <select required value={sex} onChange={e => setSex(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold cursor-pointer">
+                        <option value="">Select...</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Marital Status *</label>
+                      <select required value={maritalStatus} onChange={e => setMaritalStatus(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold cursor-pointer">
+                        <option value="">Select...</option>
+                        <option value="single">Single</option>
+                        <option value="married">Married</option>
+                        <option value="divorced">Divorced</option>
+                        <option value="widowed">Widowed</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Date of Birth *</label>
+                      <input type="date" required value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number *</label>
+                      <input type="tel" required value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Email Address *</label>
+                      <input type="email" required value={email} onChange={e => setEmail(e.target.value)} disabled={formMode === 'edit'} className={`w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold ${formMode === 'edit' ? 'bg-slate-100 cursor-not-allowed text-slate-400' : ''}`} />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Passport */}
-              <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Passport Photo</h3>
-                <label className="block text-sm font-medium text-gray-700">Upload Passport *</label>
-                <input type="file" onChange={handlePassportPhotoChange} accept="image/*" className="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-asceta-blue file:text-white hover:file:bg-blue-700" />
-                {passportPhotoPreview ? (
-                  <img src={passportPhotoPreview} alt="Preview" className="mt-4 h-32 w-32 object-cover rounded-md" />
-                ) : existingPassportUrl ? (
-                  <img src={`${BACKEND_URL}/storage/${existingPassportUrl}`} alt="Existing" className="mt-4 h-32 w-32 object-cover rounded-md" />
-                ) : null}
-              </div>
+                {/* Origin Information */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Origin Information
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">State of Origin *</label>
+                      <select required value={stateOfOrigin} onChange={e => setStateOfOrigin(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold cursor-pointer">
+                        <option value="">Select...</option>
+                        {nigerianStates.map(state => <option key={state} value={state}>{state}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Local Government Area (LGA) *</label>
+                      <input type="text" required value={localGovernmentArea} onChange={e => setLocalGovernmentArea(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Permanent Home Address *</label>
+                      <textarea required rows={3} value={permanentHomeAddress} onChange={e => setPermanentHomeAddress(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                  </div>
+                </div>
 
-              {error && <div className="p-4 bg-red-50 text-red-700 rounded-md">{error}</div>}
+                {/* Next of Kin Information */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Next of Kin
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Name *</label>
+                      <input type="text" required value={nextOfKinName} onChange={e => setNextOfKinName(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Relationship *</label>
+                      <input type="text" required value={nextOfKinRelationship} onChange={e => setNextOfKinRelationship(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number *</label>
+                      <input type="tel" required value={nextOfKinPhone} onChange={e => setNextOfKinPhone(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Address *</label>
+                      <textarea required rows={3} value={nextOfKinAddress} onChange={e => setNextOfKinAddress(e.target.value)} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                  </div>
+                </div>
 
-              <button type="submit" disabled={loading} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-asceta-blue hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-asceta-blue disabled:opacity-50">
-                {loading ? 'Submitting...' : 'Submit Application'}
-              </button>
-            </form>
+                {/* Academic Information */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Academic Program Choice
+                  </div>
+                  <div className="grid grid-cols-1 gap-5">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">College / School *</label>
+                      <select required value={college} onChange={e => { setCollege(e.target.value); setDepartment(''); }} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-855 text-sm font-semibold cursor-pointer">
+                        <option value="">Select a College...</option>
+                        {collegeOptions.map((c, i) => <option key={i} value={c}>{c}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Academic Department *</label>
+                      <select required value={department} onChange={e => setDepartment(e.target.value)} disabled={!college} className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-855 text-sm font-semibold cursor-pointer disabled:opacity-50">
+                        <option value="">Select a Department...</option>
+                        {departmentOptions.map((d, i) => <option key={i} value={d}>{d}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Exam Results */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Academic Qualification / Results
+                  </div>
+                  <div className="space-y-5">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Exam Certificate Type *</label>
+                      <div className="flex flex-wrap gap-6 text-sm text-slate-700 font-semibold">
+                        <label className="inline-flex items-center cursor-pointer">
+                          <input type="radio" value="waec" checked={examType === 'waec'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue h-4.5 w-4.5 focus:ring-asceta-blue/10" />
+                          <span className="ml-2">WAEC</span>
+                        </label>
+                        <label className="inline-flex items-center cursor-pointer">
+                          <input type="radio" value="neco" checked={examType === 'neco'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue h-4.5 w-4.5 focus:ring-asceta-blue/10" />
+                          <span className="ml-2">NECO</span>
+                        </label>
+                        <label className="inline-flex items-center cursor-pointer">
+                          <input type="radio" value="waec_neco" checked={examType === 'waec_neco'} onChange={e => setExamType(e.target.value)} className="form-radio text-asceta-blue h-4.5 w-4.5 focus:ring-asceta-blue/10" />
+                          <span className="ml-2">WAEC & NECO Combined</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">JAMB Registration Number (if applicable)</label>
+                      <input type="text" value={jambRegNumber} onChange={e => setJambRegNumber(e.target.value)} placeholder="e.g., 202612345678AB" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-asceta-blue/10 focus:border-asceta-blue transition-all text-slate-850 text-sm font-semibold" />
+                    </div>
+                    
+                    {/* File Upload Results */}
+                    <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/60 space-y-3">
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Upload Exam Result Document *</label>
+                      <p className="text-[10px] text-slate-400 leading-normal">Accepted formats: PDF, PNG, JPG, JPEG (Max size: 5MB)</p>
+                      <div className="pt-2">
+                        <input type="file" onChange={handleResultFileChange} accept=".pdf,image/*" className="w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-asceta-blue file:text-white hover:file:bg-asceta-dark-blue cursor-pointer" />
+                      </div>
+                      {existingResultUrl && !resultFile && (
+                        <p className="text-xs text-emerald-600 font-bold flex items-center gap-1 mt-1">
+                          ✓ Result document previously uploaded.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Passport Photo */}
+                <div className="space-y-6">
+                  <div className="border-l-4 border-asceta-gold pl-3 font-extrabold uppercase text-slate-800 tracking-wider text-[10px] sm:text-xs">
+                    Passport Photograph
+                  </div>
+                  
+                  <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/60 space-y-4">
+                    <div>
+                      <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Upload Passport Photograph *</label>
+                      <p className="text-[10px] text-slate-400 leading-normal">Accepted formats: PNG, JPG, JPEG (Max size: 5MB)</p>
+                    </div>
+                    
+                    <div className="pt-2">
+                      <input type="file" onChange={handlePassportPhotoChange} accept="image/*" className="w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-asceta-blue file:text-white hover:file:bg-asceta-dark-blue cursor-pointer" />
+                    </div>
+                    
+                    {passportPhotoPreview ? (
+                      <div className="mt-4">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Passport Preview:</p>
+                        <img src={passportPhotoPreview} alt="Preview" className="h-32 w-32 object-cover rounded-xl border border-slate-200 shadow-md" />
+                      </div>
+                    ) : existingPassportUrl ? (
+                      <div className="mt-4">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Existing Passport:</p>
+                        <img src={`${BACKEND_URL}/storage/${existingPassportUrl}`} alt="Existing" className="h-32 w-32 object-cover rounded-xl border border-slate-200 shadow-md" />
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+
+                {error && <div className="p-4 bg-red-50 border-l-4 border-asceta-red text-asceta-red text-xs rounded-r-xl font-semibold">{error}</div>}
+
+                <div className="pt-4 flex gap-4">
+                  <button
+                    type="button"
+                    onClick={handleBack}
+                    className="px-6 py-3.5 border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-600 bg-white/70 hover:bg-slate-50 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-grow py-3.5 bg-gradient-to-r from-asceta-blue to-asceta-dark-blue hover:from-blue-700 hover:to-blue-900 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                  >
+                    {loading ? (
+                      <>
+                        <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                        </svg>
+                        <span>Submitting Application...</span>
+                      </>
+                    ) : (
+                      <span>Submit Application Form</span>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+            </div>
+            </>
           )}
+
         </div>
       </div>
     </div>

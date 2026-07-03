@@ -9,6 +9,8 @@ import About from "./pages/public/About";
 import Admission from "./pages/public/Admission";
 import AdmissionApply from "./pages/public/AdmissionApply";
 import Academics from "./pages/public/Academics";
+// Decoupled Library page
+import Library from "./pages/public/Library";
 import CollegePage from "./pages/public/CollegePage";
 import DepartmentPage from "./pages/public/DepartmentPage";
 import Gallery from "./pages/public/Gallery";
@@ -45,6 +47,7 @@ import Counselling from "./pages/public/HealthSafety/Counselling";
 import Login from "./pages/student/Login";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
+import AdControl from "./pages/admin/AdControl";
 
 // ACCADD pages
 import ACCADDLanding from "./pages/public/ACCADD/Landing";
@@ -71,6 +74,7 @@ function App() {
             <Route path="/admission" element={<Admission />} />
             <Route path="/admission/apply" element={<AdmissionApply />} />
             <Route path="/academics" element={<Academics />} />
+            <Route path="/library" element={<Library />} />
             <Route path="/academics/colleges/:slug" element={<CollegePage />} />
             <Route path="/academics/departments/:slug" element={<DepartmentPage />} />
             <Route path="/gallery" element={<Gallery />} />
@@ -112,6 +116,7 @@ function App() {
             <Route path="/csitm/form" element={<CSITMForm />} />
             <Route path="/admission/payment" element={<PaymentPage formType="admission" title="Admission Application Payment" backUrl="/admission/apply" />} />
             <Route path="/student/login" element={<Login />} />
+            <Route path="/admin/ad-control" element={<AdControl />} />
             <Route
               path="/student/dashboard"
               element={

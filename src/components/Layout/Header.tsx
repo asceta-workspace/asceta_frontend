@@ -40,7 +40,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   <img
                     src="/images/logo.png"
                     alt="ASCETA Logo"
-                    className="h-16 w-16 rounded-full border-4 border-red-500 bg-white p-1"
+                    className="h-16 w-16 rounded-full border-4 border-red-500 bg-white p-1 animate-[spin_20s_linear_infinite]"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = "none";
                       const fallback = document.createElement("div");
@@ -58,7 +58,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
               <div className="flex items-center gap-4">
                 <Link
                   to={isAuthenticated ? "/accadd/payment" : "/accadd/auth"}
-                  className="bg-white/10 text-white px-4 py-2 lg:px-6 lg:py-3 text-xs lg:text-sm transition-all hover:bg-white/20 transition-colors rounded-full"
+                  className="bg-white/10 text-white px-4 py-2 lg:px-6 lg:py-3 text-xs lg:text-sm transition-all hover:bg-white/20 rounded-full"
                 >
                   Apply Now &gt;
                 </Link>
@@ -72,42 +72,34 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
 
   return (
     <>
-      {/* Top Blue Bar */}
-      <div className="bg-asceta-blue text-white py-2">
+      {/* Top Bar */}
+      <div className="bg-[#1e326b] text-white/80 py-2 border-b border-white/10">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-between items-center text-sm">
             <div className="flex gap-4">
-              <Link to="/" className="hover:underlin">
-                ASCETA Home
-              </Link>
-              <Link
-                to="/news"
-                className="hover:underline hidden md:inline-block"
-              >
-                ASCETA News
-              </Link>
+
               <Link
                 to="/ascetanews"
-                className="hover:underline hidden md:inline-block"
+                className="hover:underline hover:text-asceta-gold transition-colors hidden md:inline-block"
               >
                 Newsletter
               </Link>
-              <Link to="/contact" className="hover:underline">
+              <Link to="/contact" className="hover:underline hover:text-asceta-gold transition-colors">
                 Contact
               </Link>
             </div>
             <div className="flex gap-4">
               {isAuthenticated ? (
                 <>
-                  <Link to="/student/dashboard" className="hover:underline">
+                  <Link to="/student/dashboard" className="hover:underline hover:text-asceta-gold transition-colors">
                     My Portal
                   </Link>
-                  <button onClick={logout} className="hover:underline">
+                  <button onClick={logout} className="hover:underline hover:text-asceta-gold transition-colors">
                     Logout
                   </button>
                 </>
               ) : (
-                <Link to="/student/login" className="hover:underline">
+                <Link to="/student/login" className="hover:underline hover:text-asceta-gold transition-colors">
                   My Portal
                 </Link>
               )}
@@ -117,19 +109,19 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
       </div>
 
       {/* Main Header */}
-      <header className="bg-white shadow-md">
+      <header className="bg-asceta-dark-blue text-white shadow-lg">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-4">
               <img
                 src="/images/logo.png"
                 alt="ASCETA Logo"
-                className="h-16 w-auto"
+                className="h-16 w-auto animate-[spin_20s_linear_infinite]"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = "none";
                   const fallback = document.createElement("div");
                   fallback.className =
-                    "w-16 h-16 bg-asceta-blue rounded-full flex items-center justify-center text-white font-bold";
+                    "w-16 h-16 bg-white rounded-full flex items-center justify-center text-asceta-blue font-bold";
                   fallback.textContent = "ASCETA";
                   (e.target as HTMLImageElement).parentElement?.appendChild(
                     fallback
@@ -137,19 +129,19 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                 }}
               />
               <div className="hidden md:block">
-                <h1 className="text-xl font-bold text-asceta-blue">
+                <h1 className="text-xl font-bold text-white">
                   ABIA STATE COLLEGE OF EDUCATION
-                  <span className="block text-sm">
+                  <span className="block text-sm text-asceta-gold">
                     (TECHNICAL) AROCHUKWU
                   </span>
                 </h1>
               </div>
             </Link>
             <nav className="hidden md:flex gap-6 items-center">
-              <Link to="/about" className="hover:text-asceta-blue">
+              <Link to="/about" className="text-white/90 hover:text-asceta-gold transition-colors font-medium">
                 About
               </Link>
-              <Link to="/admission" className="hover:text-asceta-blue">
+              <Link to="/admission" className="text-white/90 hover:text-asceta-gold transition-colors font-medium">
                 Admission
               </Link>
               {/* Academics dropdown */}
@@ -167,7 +159,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   Academics
                   <svg
                     className={`w-4 h-4 transition-transform ${isAcademicsDropdownOpen ? "rotate-180" : ""}`}
@@ -237,16 +229,12 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                         </div>
                       )}
                     </div>
-                    {/* Libraries */}
-                    <Link
-                      to="/academics"
-                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
-                    >
-                      Libraries
-                    </Link>
                   </div>
                 )}
               </div>
+              <Link to="/library" className="text-white/90 hover:text-asceta-gold transition-colors font-medium">
+                Library
+              </Link>
               <div
                 className="relative"
                 onMouseEnter={() => {
@@ -259,7 +247,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   Centers
                   <svg
                     className={`w-4 h-4 transition-transform ${isCentersDropdownOpen ? 'rotate-180' : ''}`}
@@ -301,7 +289,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   Leadership
                   <svg
                     className={`w-4 h-4 transition-transform ${isLeadershipDropdownOpen ? 'rotate-180' : ''}`}
@@ -361,7 +349,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   TetFund
                   <svg
                     className={`w-4 h-4 transition-transform ${isTetFundDropdownOpen ? 'rotate-180' : ''}`}
@@ -409,7 +397,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   Directorates
                   <svg
                     className={`w-4 h-4 transition-transform ${isDirectoratesDropdownOpen ? 'rotate-180' : ''}`}
@@ -439,9 +427,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   </div>
                 )}
               </div>
-              <Link to="/news" className="hover:text-asceta-blue">
-                News
-              </Link>
+
               {/* More dropdown */}
               <div
                 className="relative"
@@ -455,7 +441,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   }, 200);
                 }}
               >
-                <button className="hover:text-asceta-blue flex items-center gap-1">
+                <button className="text-white/90 hover:text-asceta-gold transition-colors flex items-center gap-1 font-medium">
                   More
                   <svg
                     className={`w-4 h-4 transition-transform ${isMoreDropdownOpen ? 'rotate-180' : ''}`}
@@ -493,7 +479,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
               </div>
             </nav>
             <button
-              className="md:hidden text-asceta-blue text-2xl focus:outline-none"
+              className="md:hidden text-white hover:text-asceta-gold transition-colors text-2xl focus:outline-none"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle mobile menu"
             >
@@ -502,7 +488,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
           </div>
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
-            <nav className="md:hidden mt-4 pb-4 border-t border-gray-200">
+            <nav className="md:hidden mt-4 p-6 bg-slate-50 text-slate-800 rounded-2xl shadow-xl border border-slate-200/50">
               <div className="flex flex-col gap-4 pt-4">
                 <Link
                   to="/about"
@@ -559,16 +545,16 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                           </div>
                         )}
                       </div>
-                      <Link
-                        to="/academics"
-                        className="text-gray-600 hover:text-asceta-blue hover:underline"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Libraries
-                      </Link>
                     </div>
                   )}
                 </div>
+                <Link
+                  to="/library"
+                  className="text-asceta-blue hover:underline"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Library
+                </Link>
                 <div>
                   <button
                     className="text-asceta-blue hover:underline w-full text-left"
@@ -673,13 +659,7 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                     </div>
                   )}
                 </div>
-                <Link
-                  to="/news"
-                  className="text-asceta-blue hover:underline"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  News
-                </Link>
+
                 <div>
                   <button
                     className="text-asceta-blue hover:underline w-full text-left"

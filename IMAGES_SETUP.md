@@ -23,3 +23,4 @@ The images folder should be copied to the `public` directory so that images can 
 - **Admission Poster**: `/images/admission_poster.jpg` - Used in Admission page
 - **About Image**: `/images/about-1.PNG` - Used in About page
 
+![alt text](provost.jpg)

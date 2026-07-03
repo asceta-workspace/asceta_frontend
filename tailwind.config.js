@@ -11,6 +11,8 @@ export default {
         'asceta-dark-blue': '#1e3a8a',
         'asceta-red': '#dc2626',
         'asceta-dark-red': '#b91c1c',
+        'asceta-gold': '#aa8018',
+        'asceta-gold-dark': '#8a6610',
       },
     },
   },
