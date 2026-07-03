@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import BackgroundMotion from '../../components/BackgroundMotion';
 
 const AdControl = () => {
   // Authentication States
@@ -504,8 +503,6 @@ const AdControl = () => {
 
   return (
     <div className="min-h-screen pb-16 relative overflow-hidden bg-gradient-to-br from-slate-100 via-slate-50 to-blue-100/30 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      {/* Background canvas */}
-      <BackgroundMotion />
 
       <div className={`sm:mx-auto sm:w-full relative z-10 transition-all ${isAdAuthenticated ? 'max-w-6xl' : 'max-w-md'}`}>
         <div className="bg-white/90 backdrop-blur-md border border-slate-200/50 rounded-3xl p-6 sm:p-10 shadow-2xl">
