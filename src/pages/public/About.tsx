@@ -109,7 +109,7 @@ const About = () => {
 
         <div className="container mx-auto px-4 max-w-5xl text-center relative z-10">
           <span className="bg-asceta-gold text-slate-950 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block mb-4 shadow-md animate-pulse-subtle">
-            ESTABLISHED 1995
+            ESTABLISHED 1993
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mt-2 uppercase animate-float-slow">
             About ASCETA
@@ -136,7 +136,7 @@ const About = () => {
               A Legacy of Technical Teacher Excellence
             </h2>
             <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
-              Abia State College of Education (Technical) Arochukwu (ASCETA) is a leading institution of higher learning, chartered in 1995 with the core mandate of producing top-tier educators, technical specialists, and innovators. Located in the historic town of Arochukwu, the college bridges the educational and industrial gap by preparing technical and vocational teachers who power primary, secondary, and tertiary schools across the nation.
+              Abia State College of Education (Technical) Arochukwu (ASCETA) is a leading institution of higher learning, chartered in 1993 with the core mandate of producing top-tier educators, technical specialists, and innovators. Located in the historic town of Arochukwu, the college bridges the educational and industrial gap by preparing technical and vocational teachers who power primary, secondary, and tertiary schools across the nation.
             </p>
             <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
               Through our specialized Nigeria Certificate in Education (NCE) and professional programmes, ASCETA blends rigorous pedagogical training with hands-on workshop practices. Our students develop the technical competencies, problem-solving skills, and academic foundations required to thrive in a dynamically changing global landscape.

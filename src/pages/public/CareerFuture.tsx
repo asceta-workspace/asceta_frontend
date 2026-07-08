@@ -37,7 +37,7 @@ const CareerFuture = () => {
 
         <div className="container mx-auto px-4 max-w-6xl text-center relative z-10">
           <span className="bg-asceta-gold text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block shadow-md animate-pulse-subtle">
-            Established 1995
+            Established 1993
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 uppercase animate-float-slow">
             Career & Future

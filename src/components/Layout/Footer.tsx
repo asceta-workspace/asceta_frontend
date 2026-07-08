@@ -83,7 +83,7 @@ const Footer = () => {
                 }}
               />
               <div>
-                <span className="text-asceta-gold text-[10px] font-bold uppercase tracking-wider block">Established 1995</span>
+                <span className="text-asceta-gold text-[10px] font-bold uppercase tracking-wider block">Established 1993</span>
                 <h3 className="font-extrabold text-white text-base leading-snug tracking-tight">
                   ASCETA
                 </h3>

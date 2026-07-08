@@ -71,13 +71,15 @@ const Home = () => {
     fetchData();
   }, []);
 
-  // Auto-scroll carousel
+  // Auto-scroll carousel with configurable speed from AD Control panel
   useEffect(() => {
+    const savedSpeed = localStorage.getItem("asceta_carousel_speed");
+    const speedMs = savedSpeed ? parseInt(savedSpeed, 10) * 1000 : 6000;
     const interval = setInterval(() => {
       setCurrentImageIndex(
         (prevIndex) => (prevIndex + 1) % carouselImages.length
       );
-    }, 6000); // Change image every 6 seconds
+    }, speedMs);
 
     return () => clearInterval(interval);
   }, [carouselImages.length]);
@@ -120,7 +122,7 @@ const Home = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="bg-asceta-gold text-slate-950 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block mb-4 shadow-md">
-              Established 1995
+              Established 1993
             </span>
             <div className="w-12 h-1 bg-asceta-gold rounded mb-4"></div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
@@ -491,7 +493,7 @@ const Home = () => {
               Explore your career & bright future with us
             </h2>
             <p className="text-slate-500 text-sm leading-relaxed mb-8 max-w-3xl mx-auto">
-              Join the Abia State College of Education Arochukwu (ASCETA) and embark on an extraordinary journey towards success and innovation. Established in 1995, ASCETA stands as a beacon of excellence in Africa's educational landscape, committed to training professional educators, technical instructors, and future leaders in science and arts.
+              Join the Abia State College of Education Arochukwu (ASCETA) and embark on an extraordinary journey towards success and innovation. Established in 1993, ASCETA stands as a beacon of excellence in Africa's educational landscape, committed to training professional educators, technical instructors, and future leaders in science and arts.
             </p>
             <Link
               to="/career-future"
