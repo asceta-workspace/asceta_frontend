@@ -1,5 +1,46 @@
 import React, { useState, useEffect } from 'react';
 
+const compressImage = (base64Str: string, maxWidth = 1000, maxHeight = 1000, quality = 0.75): Promise<string> => {
+  return new Promise((resolve) => {
+    if (!base64Str.startsWith('data:image/')) {
+      resolve(base64Str);
+      return;
+    }
+    const img = new Image();
+    img.src = base64Str;
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      let width = img.width;
+      let height = img.height;
+
+      if (width > height) {
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+      } else {
+        if (height > maxHeight) {
+          width = Math.round((width * maxHeight) / height);
+          height = maxHeight;
+        }
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } else {
+        resolve(base64Str);
+      }
+    };
+    img.onerror = () => {
+      resolve(base64Str);
+    };
+  });
+};
+
 const AdControl = () => {
   // Authentication States
   const [adEmail, setAdEmail] = useState("");
@@ -281,12 +322,18 @@ const AdControl = () => {
     }
 
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       const base64 = reader.result as string;
-      const updated = [...uploadedImages, base64];
-      setUploadedImages(updated);
-      localStorage.setItem("asceta_uploaded_images", JSON.stringify(updated));
-      alert("Image uploaded successfully! You can now select it for the Hero Slides or Admissions Flyer.");
+      try {
+        const compressed = await compressImage(base64);
+        const updated = [...uploadedImages, compressed];
+        setUploadedImages(updated);
+        localStorage.setItem("asceta_uploaded_images", JSON.stringify(updated));
+        alert("Image uploaded successfully! You can now select it for the Hero Slides or Admissions Flyer.");
+      } catch (err) {
+        console.error("Local storage error:", err);
+        alert("Failed to save the image. Local storage is full. Please delete some old uploaded images in the Media Manager tab first.");
+      }
     };
     reader.readAsDataURL(file);
   };
@@ -307,10 +354,15 @@ const AdControl = () => {
   };
 
   const handleUseUploadedAsFlyer = (base64: string) => {
-    setAdAdmissionImage(base64);
-    setAdmissionFlyerDraft(base64);
-    localStorage.setItem("asceta_admission_image", base64);
-    alert("Image successfully set as the main Admissions Flyer!");
+    try {
+      localStorage.setItem("asceta_admission_image", base64);
+      setAdAdmissionImage(base64);
+      setAdmissionFlyerDraft(base64);
+      alert("Image successfully set as the main Admissions Flyer!");
+    } catch (err) {
+      console.error("Local storage error:", err);
+      alert("Failed to set the flyer. Local storage is full. Please delete some old uploaded images in the Media Manager tab first to free up space.");
+    }
   };
 
   // AD Login & Lock Handlers
@@ -397,8 +449,14 @@ const AdControl = () => {
     }
 
     const reader = new FileReader();
-    reader.onload = () => {
-      setNewNewsCover(reader.result as string);
+    reader.onload = async () => {
+      const base64 = reader.result as string;
+      try {
+        const compressed = await compressImage(base64);
+        setNewNewsCover(compressed);
+      } catch (err) {
+        setNewNewsCover(base64);
+      }
     };
     reader.readAsDataURL(file);
   };
@@ -855,12 +913,18 @@ const AdControl = () => {
                                   return;
                                 }
                                 const reader = new FileReader();
-                                reader.onload = () => {
+                                reader.onload = async () => {
                                   const base64 = reader.result as string;
-                                  const updated = [...adSlides, base64];
-                                  setAdSlides(updated);
-                                  localStorage.setItem("asceta_carousel_images", JSON.stringify(updated));
-                                  alert("New slide uploaded and added to the home page banner slideshow successfully!");
+                                  try {
+                                    const compressed = await compressImage(base64);
+                                    const updated = [...adSlides, compressed];
+                                    setAdSlides(updated);
+                                    localStorage.setItem("asceta_carousel_images", JSON.stringify(updated));
+                                    alert("New slide uploaded and added to the home page banner slideshow successfully!");
+                                  } catch (err) {
+                                    console.error("Local storage error:", err);
+                                    alert("Failed to save the new slide. Local storage is full. Please delete some old uploaded images in the Media Manager tab first.");
+                                  }
                                 };
                                 reader.readAsDataURL(file);
                               }}
@@ -1228,9 +1292,14 @@ const AdControl = () => {
                                           return;
                                         }
                                         const reader = new FileReader();
-                                        reader.onload = () => {
+                                        reader.onload = async () => {
                                           const base64 = reader.result as string;
-                                          setAdmissionFlyerDraft(base64);
+                                          try {
+                                            const compressed = await compressImage(base64);
+                                            setAdmissionFlyerDraft(compressed);
+                                          } catch (err) {
+                                            setAdmissionFlyerDraft(base64);
+                                          }
                                         };
                                         reader.readAsDataURL(file);
                                       }}
@@ -1243,25 +1312,25 @@ const AdControl = () => {
 
                               {/* Uploaded Media Selection Gallery */}
                               {uploadedImages.length > 0 && (
-                                <div className="space-y-2 pt-2 border-t border-slate-100">
-                                  <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider pl-1">
-                                    Select from Media Gallery ({uploadedImages.length})
-                                  </label>
-                                  <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-200">
-                                    {uploadedImages.map((base64, index) => (
-                                      <button
-                                        key={index}
-                                        onClick={() => setAdmissionFlyerDraft(base64)}
-                                        className={`w-16 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                                          admissionFlyerDraft === base64 ? 'border-asceta-blue scale-95 shadow-sm' : 'border-slate-200 hover:border-slate-400'
-                                        }`}
-                                        title="Select image"
-                                      >
-                                        <img src={base64} alt={`Uploaded ${index}`} className="w-full h-full object-cover" />
-                                      </button>
-                                    ))}
+                                  <div className="space-y-2 pt-2 border-t border-slate-100">
+                                    <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider pl-1">
+                                      Select from Media Gallery ({uploadedImages.length})
+                                    </label>
+                                    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-200">
+                                      {uploadedImages.map((base64, index) => (
+                                        <button
+                                          key={index}
+                                          onClick={() => setAdmissionFlyerDraft(base64)}
+                                          className={`w-16 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                                            admissionFlyerDraft === base64 ? 'border-asceta-blue scale-95 shadow-sm' : 'border-slate-200 hover:border-slate-400'
+                                          }`}
+                                          title="Select image"
+                                        >
+                                          <img src={base64} alt={`Uploaded ${index}`} className="w-full h-full object-cover" />
+                                        </button>
+                                      ))}
+                                    </div>
                                   </div>
-                                </div>
                               )}
 
                               {/* Submit / Save Changes Button */}
@@ -1277,9 +1346,14 @@ const AdControl = () => {
                                 )}
                                 <button
                                   onClick={() => {
-                                    setAdAdmissionImage(admissionFlyerDraft);
-                                    localStorage.setItem("asceta_admission_image", admissionFlyerDraft);
-                                    alert("Admission flyer updated and published successfully!");
+                                    try {
+                                      localStorage.setItem("asceta_admission_image", admissionFlyerDraft);
+                                      setAdAdmissionImage(admissionFlyerDraft);
+                                      alert("Admission flyer updated and published successfully!");
+                                    } catch (err) {
+                                      console.error("Local storage error:", err);
+                                      alert("Failed to publish the flyer. The image is too large for your browser's local storage. Please try a smaller file, or delete old uploaded images in the Media Manager tab first to free up space.");
+                                    }
                                   }}
                                   disabled={admissionFlyerDraft === adAdmissionImage}
                                   className={`w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md text-white ${
@@ -1429,9 +1503,14 @@ const AdControl = () => {
                                       return;
                                     }
                                     const reader = new FileReader();
-                                    reader.onload = () => {
+                                    reader.onload = async () => {
                                       const base64 = reader.result as string;
-                                      setNewSugImage(base64);
+                                      try {
+                                        const compressed = await compressImage(base64);
+                                        setNewSugImage(compressed);
+                                      } catch (err) {
+                                        setNewSugImage(base64);
+                                      }
                                     };
                                     reader.readAsDataURL(file);
                                   }}
