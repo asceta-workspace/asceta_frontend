@@ -24,12 +24,8 @@ const AdControl = () => {
     return saved ? parseInt(saved, 10) : 6;
   });
   const [adAdmissionImage, setAdAdmissionImage] = useState("");
+  const [admissionFlyerDraft, setAdmissionFlyerDraft] = useState("");
   const [adFormStatus, setAdFormStatus] = useState("open");
-  const [subscribers, setSubscribers] = useState<string[]>([]);
-  const [newSubEmail, setNewSubEmail] = useState("");
-  const [broadcastTitle, setBroadcastTitle] = useState("");
-  const [broadcastMessage, setBroadcastMessage] = useState("");
-  const [broadcastSuccess, setBroadcastSuccess] = useState(false);
 
   // Newsletter Publications States
   const [newsletters, setNewsletters] = useState<any[]>([]);
@@ -77,25 +73,11 @@ const AdControl = () => {
     // 2. Admission Image
     const savedAdmImage = localStorage.getItem("asceta_admission_image") || "/images/new_admission.png";
     setAdAdmissionImage(savedAdmImage);
+    setAdmissionFlyerDraft(savedAdmImage);
 
     // 3. Form Status
     const savedFormStatus = localStorage.getItem("asceta_application_form_status") || "open";
     setAdFormStatus(savedFormStatus);
-
-    // 4. Newsletter Subscribers
-    const savedSubs = localStorage.getItem("asceta_newsletter_subscribers");
-    if (savedSubs) {
-      setSubscribers(JSON.parse(savedSubs));
-    } else {
-      const defaultSubs = [
-        "provost@asceta.edu.ng",
-        "registrar@asceta.edu.ng",
-        "dean.edu@asceta.edu.ng",
-        "student@test.com",
-      ];
-      setSubscribers(defaultSubs);
-      localStorage.setItem("asceta_newsletter_subscribers", JSON.stringify(defaultSubs));
-    }
 
     // 5. SUG Executives Registry
     const savedSug = localStorage.getItem("asceta_sug_members");
@@ -227,47 +209,7 @@ const AdControl = () => {
     alert(`Application portal is now ${status.toUpperCase()}!`);
   };
 
-  // Subscriber Handlers
-  const handleAddSubscriber = () => {
-    if (!newSubEmail.trim() || !newSubEmail.includes("@")) {
-      alert("Please enter a valid email address.");
-      return;
-    }
-    const email = newSubEmail.trim().toLowerCase();
-    if (subscribers.includes(email)) {
-      alert("This email is already subscribed.");
-      return;
-    }
-    const updated = [...subscribers, email];
-    setSubscribers(updated);
-    localStorage.setItem("asceta_newsletter_subscribers", JSON.stringify(updated));
-    setNewSubEmail("");
-    alert("Subscriber added successfully!");
-  };
 
-  const handleDeleteSubscriber = (email: string) => {
-    if (window.confirm(`Unsubscribe ${email}?`)) {
-      const updated = subscribers.filter(s => s !== email);
-      setSubscribers(updated);
-      localStorage.setItem("asceta_newsletter_subscribers", JSON.stringify(updated));
-    }
-  };
-
-  // Broadcast Handler
-  const handleBroadcast = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!broadcastTitle || !broadcastMessage) {
-      alert("Please fill in all broadcast fields.");
-      return;
-    }
-    setBroadcastSuccess(true);
-    setTimeout(() => {
-      setBroadcastSuccess(false);
-      setBroadcastTitle("");
-      setBroadcastMessage("");
-    }, 4000);
-    alert(`Newsletter broadcasted successfully to all ${subscribers.length} subscribers!`);
-  };
 
   // SUG Executive Handlers
   const handleAddSugMember = (e: React.FormEvent) => {
@@ -366,6 +308,7 @@ const AdControl = () => {
 
   const handleUseUploadedAsFlyer = (base64: string) => {
     setAdAdmissionImage(base64);
+    setAdmissionFlyerDraft(base64);
     localStorage.setItem("asceta_admission_image", base64);
     alert("Image successfully set as the main Admissions Flyer!");
   };
@@ -524,7 +467,7 @@ const AdControl = () => {
 
       <div className={`sm:mx-auto sm:w-full relative z-10 transition-all ${isAdAuthenticated ? 'max-w-6xl' : 'max-w-md'}`}>
         <div className="bg-white/90 backdrop-blur-md border border-slate-200/50 rounded-3xl p-6 sm:p-10 shadow-2xl">
-          
+
           {!isAdAuthenticated ? (
             <div className="max-w-md mx-auto py-6">
               {/* Brand Header */}
@@ -620,25 +563,25 @@ const AdControl = () => {
                     Real-time configuration for the home page slideshow, student newsletters, admission flyers, and SUG executives.
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-3">
-                   <span className="bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-black uppercase tracking-wider px-3 py-2 rounded-xl">
-                     👤 Role: {getRoleDisplayName(adRole)}
-                   </span>
-                   <button
-                     onClick={handleAdLock}
-                     className="bg-slate-100 hover:bg-slate-200 text-slate-650 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl transition-colors border border-slate-300/40 flex items-center gap-1.5 shrink-0"
-                   >
-                     <svg className="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                     </svg>
-                     Lock Controls
-                   </button>
-                 </div>
+                    <span className="bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-black uppercase tracking-wider px-3 py-2 rounded-xl">
+                      👤 Role: {getRoleDisplayName(adRole)}
+                    </span>
+                    <button
+                      onClick={handleAdLock}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-650 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl transition-colors border border-slate-300/40 flex items-center gap-1.5 shrink-0"
+                    >
+                      <svg className="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      Lock Controls
+                    </button>
+                  </div>
                 </div>
               </div>
 
               {/* Grid Layout: Sidebar Left, Content Right */}
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                
+
                 {/* LEFT COLUMN: SIDEBAR NAVIGATION PANEL (col-span-1) */}
                 <div className="lg:col-span-1 space-y-4">
                   <div className="bg-slate-50/80 border border-slate-200/50 rounded-2xl p-4 sticky top-6">
@@ -646,16 +589,15 @@ const AdControl = () => {
                       Control Panels
                     </span>
                     <nav className="space-y-1.5">
-                      
+
                       {/* Slideshow Button */}
                       {hasPermission('slideshow') && (
                         <button
                           onClick={() => setActiveAdminTab('slideshow')}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${
-                            activeAdminTab === 'slideshow'
+                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${activeAdminTab === 'slideshow'
                               ? 'bg-asceta-blue text-white shadow-md'
                               : 'text-slate-650 hover:bg-slate-100 hover:text-asceta-blue'
-                          }`}
+                            }`}
                         >
                           <svg className="w-4 h-4 text-asceta-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -668,11 +610,10 @@ const AdControl = () => {
                       {hasPermission('media') && (
                         <button
                           onClick={() => setActiveAdminTab('media')}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${
-                            activeAdminTab === 'media'
+                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${activeAdminTab === 'media'
                               ? 'bg-asceta-blue text-white shadow-md'
                               : 'text-slate-650 hover:bg-slate-100 hover:text-asceta-blue'
-                          }`}
+                            }`}
                         >
                           <svg className="w-4 h-4 text-asceta-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -685,11 +626,10 @@ const AdControl = () => {
                       {hasPermission('newsletter') && (
                         <button
                           onClick={() => setActiveAdminTab('newsletter')}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${
-                            activeAdminTab === 'newsletter'
+                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${activeAdminTab === 'newsletter'
                               ? 'bg-asceta-blue text-white shadow-md'
                               : 'text-slate-655 hover:bg-slate-100 hover:text-asceta-blue'
-                          }`}
+                            }`}
                         >
                           <svg className="w-4 h-4 text-asceta-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002-2v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -702,11 +642,10 @@ const AdControl = () => {
                       {hasPermission('admission') && (
                         <button
                           onClick={() => setActiveAdminTab('admission')}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${
-                            activeAdminTab === 'admission'
+                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${activeAdminTab === 'admission'
                               ? 'bg-asceta-blue text-white shadow-md'
                               : 'text-slate-655 hover:bg-slate-100 hover:text-asceta-blue'
-                          }`}
+                            }`}
                         >
                           <svg className="w-4 h-4 text-asceta-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -719,11 +658,10 @@ const AdControl = () => {
                       {hasPermission('sug') && (
                         <button
                           onClick={() => setActiveAdminTab('sug')}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${
-                            activeAdminTab === 'sug'
+                          className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-3 ${activeAdminTab === 'sug'
                               ? 'bg-asceta-blue text-white shadow-md'
                               : 'text-slate-655 hover:bg-slate-100 hover:text-asceta-blue'
-                          }`}
+                            }`}
                         >
                           <svg className="w-4 h-4 text-asceta-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -738,7 +676,7 @@ const AdControl = () => {
 
                 {/* RIGHT COLUMN: ACTIVE CONTROL COMPONENT (col-span-3) */}
                 <div className="lg:col-span-3 space-y-6">
-                  
+
                   {/* TAB 1: SLIDESHOW */}
                   {activeAdminTab === 'slideshow' && hasPermission('slideshow') && (
                     <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
@@ -777,13 +715,12 @@ const AdControl = () => {
                           <span className="text-[10px] text-slate-400 font-bold w-7 text-center">15s</span>
                         </div>
                         <div className="flex justify-between mt-2 px-6">
-                          {[2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(v => (
+                          {[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(v => (
                             <button
                               key={v}
                               onClick={() => handleSlideSpeedChange(v)}
-                              className={`text-[9px] font-bold rounded px-0.5 transition-colors ${
-                                adSlideSpeed === v ? 'text-asceta-blue' : 'text-slate-300 hover:text-slate-500'
-                              }`}
+                              className={`text-[9px] font-bold rounded px-0.5 transition-colors ${adSlideSpeed === v ? 'text-asceta-blue' : 'text-slate-300 hover:text-slate-500'
+                                }`}
                             >
                               {v}
                             </button>
@@ -791,15 +728,14 @@ const AdControl = () => {
                         </div>
                         {/* Preset quick buttons */}
                         <div className="flex gap-2 mt-4 flex-wrap">
-                          {[{label:'Fast (3s)', val:3},{label:'Normal (6s)', val:6},{label:'Slow (10s)', val:10},{label:'Very Slow (15s)', val:15}].map(({label, val}) => (
+                          {[{ label: 'Fast (3s)', val: 3 }, { label: 'Normal (6s)', val: 6 }, { label: 'Slow (10s)', val: 10 }, { label: 'Very Slow (15s)', val: 15 }].map(({ label, val }) => (
                             <button
                               key={val}
                               onClick={() => handleSlideSpeedChange(val)}
-                              className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border transition-all ${
-                                adSlideSpeed === val
+                              className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border transition-all ${adSlideSpeed === val
                                   ? 'bg-asceta-blue text-white border-asceta-blue shadow-sm'
                                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-asceta-blue/40 hover:text-asceta-blue'
-                              }`}
+                                }`}
                             >
                               {label}
                             </button>
@@ -843,11 +779,10 @@ const AdControl = () => {
                                   onClick={() => handleMoveSlide(index, 'up')}
                                   disabled={index === 0}
                                   title="Move up"
-                                  className={`w-6 h-5 rounded flex items-center justify-center transition-colors ${
-                                    index === 0
+                                  className={`w-6 h-5 rounded flex items-center justify-center transition-colors ${index === 0
                                       ? 'text-slate-200 cursor-not-allowed'
                                       : 'text-slate-400 hover:text-asceta-blue hover:bg-blue-100'
-                                  }`}
+                                    }`}
                                 >
                                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
@@ -860,11 +795,10 @@ const AdControl = () => {
                                   onClick={() => handleMoveSlide(index, 'down')}
                                   disabled={index === adSlides.length - 1}
                                   title="Move down"
-                                  className={`w-6 h-5 rounded flex items-center justify-center transition-colors ${
-                                    index === adSlides.length - 1
+                                  className={`w-6 h-5 rounded flex items-center justify-center transition-colors ${index === adSlides.length - 1
                                       ? 'text-slate-200 cursor-not-allowed'
                                       : 'text-slate-400 hover:text-asceta-blue hover:bg-blue-100'
-                                  }`}
+                                    }`}
                                 >
                                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
@@ -977,7 +911,7 @@ const AdControl = () => {
                         <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider pl-1">
                           Uploaded Sandboxed Gallery ({uploadedImages.length} images)
                         </label>
-                        
+
                         {uploadedImages.length === 0 ? (
                           <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-400 italic">
                             No uploaded images yet. Upload your first image above!
@@ -1028,103 +962,6 @@ const AdControl = () => {
                   {/* TAB 3: NEWSLETTER */}
                   {activeAdminTab === 'newsletter' && hasPermission('newsletter') && (
                     <div className="space-y-8 animate-[fadeIn_0.3s_ease-out]">
-                      {/* Segment 1: Newsletter Subscribers & Broadcasting */}
-                      <div className="bg-slate-50 border border-slate-200/40 p-6 rounded-2xl space-y-6">
-                        <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                          <svg className="w-4 h-4 text-asceta-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                          </svg>
-                          Newsletter Subscribers & Broadcasting
-                        </h3>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          {/* Subscriber List */}
-                          <div className="space-y-3">
-                            <div className="flex justify-between items-center">
-                              <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
-                                Active Subscribers ({subscribers.length})
-                              </label>
-                            </div>
-                            
-                            <div className="bg-white border border-slate-200 rounded-2xl max-h-56 overflow-y-auto divide-y divide-slate-100 p-2">
-                              {subscribers.length === 0 ? (
-                                <p className="text-slate-400 text-center py-8 text-xs italic">No active subscribers found.</p>
-                              ) : (
-                                subscribers.map((email) => (
-                                  <div key={email} className="flex justify-between items-center px-3 py-2 text-xs text-slate-650 hover:bg-slate-50 rounded-lg">
-                                    <span className="font-medium truncate max-w-[180px] text-slate-900">{email}</span>
-                                    <button
-                                      onClick={() => handleDeleteSubscriber(email)}
-                                      className="text-asceta-red hover:text-red-700 text-[10px] font-bold uppercase transition-colors px-2 py-0.5"
-                                    >
-                                      Unsub
-                                    </button>
-                                  </div>
-                                ))
-                              )}
-                            </div>
-
-                            {/* Add subscriber */}
-                            <div className="flex gap-2">
-                              <input
-                                type="email"
-                                placeholder="Add email address manually"
-                                value={newSubEmail}
-                                onChange={(e) => setNewSubEmail(e.target.value)}
-                                className="flex-grow px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-asceta-blue text-slate-900"
-                              />
-                              <button
-                                onClick={handleAddSubscriber}
-                                className="bg-slate-200 hover:bg-slate-250 text-slate-850 text-[11px] font-bold uppercase px-3 py-1.5 rounded-xl transition-colors border border-slate-300/40 shrink-0"
-                              >
-                                Add
-                              </button>
-                            </div>
-                          </div>
-
-                          {/* Broadcast Form */}
-                          <form onSubmit={handleBroadcast} className="space-y-3">
-                            <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
-                              Broadcast Newsletter to Subscribers
-                            </label>
-                            <div className="space-y-2.5">
-                              <input
-                                type="text"
-                                placeholder="Email Subject Title"
-                                value={broadcastTitle}
-                                onChange={(e) => setBroadcastTitle(e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-asceta-blue text-slate-900"
-                                required
-                              />
-                              <textarea
-                                placeholder="Broadcast message body content..."
-                                rows={4}
-                                value={broadcastMessage}
-                                onChange={(e) => setBroadcastMessage(e.target.value)}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-asceta-blue resize-none text-slate-900"
-                                required
-                              ></textarea>
-                              
-                              {broadcastSuccess && (
-                                <div className="bg-emerald-50 border border-emerald-250 text-emerald-700 p-2.5 rounded-xl text-[11px] font-semibold">
-                                  ✓ Mail queue dispatching successfully to {subscribers.length} recipients.
-                                </div>
-                              )}
-
-                              <button
-                                type="submit"
-                                className="w-full bg-gradient-to-r from-asceta-blue to-asceta-dark-blue hover:from-blue-700 hover:to-blue-900 text-white text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2"
-                              >
-                                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                                </svg>
-                                Dispatch Broadcast Mailer
-                              </button>
-                            </div>
-                          </form>
-                        </div>
-                      </div>
-
                       {/* Segment 2: Newsletter publications uploader */}
                       <div className="bg-slate-50 border border-slate-200/40 p-6 rounded-2xl space-y-6">
                         <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
@@ -1143,7 +980,7 @@ const AdControl = () => {
                             <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-2">
                               Add New Publication
                             </h4>
-                            
+
                             <div className="space-y-1">
                               <label className="block text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">
                                 Title
@@ -1354,39 +1191,106 @@ const AdControl = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                          <div className="w-full sm:w-1/3 aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center">
-                            <img src={adAdmissionImage} alt="Admissions Poster Preview" className="w-full h-full object-cover animate-[fadeIn_0.3s_ease-out]" onError={(e) => { (e.target as HTMLImageElement).src = '/images/school_image.png'; }} />
+                          <div className="w-full sm:w-1/3 aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center p-1">
+                            <img src={admissionFlyerDraft || '/images/school_image.png'} alt="Admissions Poster Preview" className="w-full h-full object-contain animate-[fadeIn_0.3s_ease-out]" onError={(e) => { (e.target as HTMLImageElement).src = '/images/school_image.png'; }} />
                           </div>
                           <div className="flex-grow flex flex-col justify-between gap-3">
-                            <div className="space-y-2">
-                              <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
-                                Upload Flyer Image
-                              </label>
-                              <label className="bg-asceta-blue hover:bg-asceta-dark-blue text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm text-center inline-block w-full sm:w-auto">
-                                Select Image from Gallery
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1.5">
+                                  Flyer Image URL / Path
+                                </label>
                                 <input
-                                  type="file"
-                                  accept="image/*"
-                                  onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (!file) return;
-                                    if (file.size > 2.5 * 1024 * 1024) {
-                                      alert("Image is too large. Please select an image under 2.5MB.");
-                                      return;
-                                    }
-                                    const reader = new FileReader();
-                                    reader.onload = () => {
-                                      const base64 = reader.result as string;
-                                      setAdAdmissionImage(base64);
-                                      localStorage.setItem("asceta_admission_image", base64);
-                                      alert("Admission flyer uploaded and updated successfully!");
-                                    };
-                                    reader.readAsDataURL(file);
-                                  }}
-                                  className="hidden"
+                                  type="text"
+                                  placeholder="/images/new_admission.png"
+                                  value={admissionFlyerDraft}
+                                  onChange={(e) => setAdmissionFlyerDraft(e.target.value)}
+                                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-asceta-blue text-slate-900 font-mono"
                                 />
-                              </label>
-                              <span className="text-[10px] text-slate-400 block">Accepts PNG, JPG, JPEG, WEBP (Max size: 2.5MB)</span>
+                              </div>
+
+                              {/* Upload from Computer */}
+                              <div className="space-y-2">
+                                <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                                  Upload Flyer Image from Device
+                                </label>
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                  <label className="bg-asceta-blue hover:bg-asceta-dark-blue text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm text-center inline-block w-full sm:w-auto">
+                                    Upload Image File
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      onChange={(e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+                                        if (file.size > 2.5 * 1024 * 1024) {
+                                          alert("Image is too large. Please select an image under 2.5MB.");
+                                          return;
+                                        }
+                                        const reader = new FileReader();
+                                        reader.onload = () => {
+                                          const base64 = reader.result as string;
+                                          setAdmissionFlyerDraft(base64);
+                                        };
+                                        reader.readAsDataURL(file);
+                                      }}
+                                      className="hidden"
+                                    />
+                                  </label>
+                                  <span className="text-[10px] text-slate-400 block">Accepts PNG, JPG, JPEG, WEBP (Max size: 2.5MB)</span>
+                                </div>
+                              </div>
+
+                              {/* Uploaded Media Selection Gallery */}
+                              {uploadedImages.length > 0 && (
+                                <div className="space-y-2 pt-2 border-t border-slate-100">
+                                  <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider pl-1">
+                                    Select from Media Gallery ({uploadedImages.length})
+                                  </label>
+                                  <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-slate-200">
+                                    {uploadedImages.map((base64, index) => (
+                                      <button
+                                        key={index}
+                                        onClick={() => setAdmissionFlyerDraft(base64)}
+                                        className={`w-16 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                                          admissionFlyerDraft === base64 ? 'border-asceta-blue scale-95 shadow-sm' : 'border-slate-200 hover:border-slate-400'
+                                        }`}
+                                        title="Select image"
+                                      >
+                                        <img src={base64} alt={`Uploaded ${index}`} className="w-full h-full object-cover" />
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Submit / Save Changes Button */}
+                              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                {admissionFlyerDraft !== adAdmissionImage ? (
+                                  <span className="text-[11px] text-amber-600 font-semibold animate-pulse">
+                                    ⚠️ You have unsaved flyer changes!
+                                  </span>
+                                ) : (
+                                  <span className="text-[11px] text-slate-400 font-medium">
+                                    ✓ Flyer is up to date and live.
+                                  </span>
+                                )}
+                                <button
+                                  onClick={() => {
+                                    setAdAdmissionImage(admissionFlyerDraft);
+                                    localStorage.setItem("asceta_admission_image", admissionFlyerDraft);
+                                    alert("Admission flyer updated and published successfully!");
+                                  }}
+                                  disabled={admissionFlyerDraft === adAdmissionImage}
+                                  className={`w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md text-white ${
+                                    admissionFlyerDraft === adAdmissionImage
+                                      ? 'bg-slate-350 cursor-not-allowed opacity-50'
+                                      : 'bg-[#1e326b] hover:bg-blue-900'
+                                  }`}
+                                >
+                                  Submit Admission Flyer
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -1407,22 +1311,20 @@ const AdControl = () => {
                         <div className="flex items-center gap-4 pt-2">
                           <button
                             onClick={() => handleToggleFormStatus('open')}
-                            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
-                              adFormStatus === 'open'
+                            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${adFormStatus === 'open'
                                 ? 'bg-emerald-600 text-white shadow-md'
                                 : 'bg-white border border-slate-200 text-slate-650 hover:bg-slate-50'
-                            }`}
+                              }`}
                           >
                             <span className="w-2.5 h-2.5 bg-current rounded-full inline-block"></span>
                             Portal Open / Enabled
                           </button>
                           <button
                             onClick={() => handleToggleFormStatus('closed')}
-                            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
-                              adFormStatus === 'closed'
+                            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${adFormStatus === 'closed'
                                 ? 'bg-rose-600 text-white shadow-md'
                                 : 'bg-white border border-slate-200 text-slate-650 hover:bg-slate-50'
-                            }`}
+                              }`}
                           >
                             <span className="w-2.5 h-2.5 bg-current rounded-full inline-block animate-pulse"></span>
                             Portal Closed / Disabled

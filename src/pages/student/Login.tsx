@@ -235,6 +235,32 @@ const Login = () => {
           {/* Sign In Form */}
           {activeTab === 'login' && (
             <>
+              {/* Demo Credentials Notice */}
+              <div className="bg-blue-50/50 border border-blue-200/60 rounded-2xl p-4 mb-6 space-y-2 text-xs">
+                <span className="text-[10px] font-extrabold text-asceta-blue uppercase tracking-wider block border-b border-blue-100 pb-1">
+                  💡 Demo Access Credentials
+                </span>
+                <p className="text-slate-650 text-[11px] leading-relaxed">
+                  Use the following credentials to login and explore the student portal in offline/demo mode:
+                </p>
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-white/80 p-2.5 rounded-xl border border-blue-100/50">
+                  <div className="font-mono text-[11px] text-slate-700">
+                    <span className="font-bold text-slate-800">Email:</span> student@test.com <br/>
+                    <span className="font-bold text-slate-800">Password:</span> password
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoginEmail('student@test.com');
+                      setLoginPassword('password');
+                    }}
+                    className="text-[10px] font-bold uppercase text-asceta-blue hover:text-blue-900 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100/70 transition-all cursor-pointer"
+                  >
+                    Quick Autofill
+                  </button>
+                </div>
+              </div>
+
               <form onSubmit={handleLoginSubmit} className="space-y-5">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">

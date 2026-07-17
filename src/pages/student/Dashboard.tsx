@@ -583,23 +583,37 @@ const Dashboard = () => {
             <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
 
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
-              <div>
-                <span className="bg-asceta-gold/25 text-asceta-gold border border-asceta-gold/30 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block">
-                  Student Portal • Active Session
-                </span>
-                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">
-                  Welcome, {user?.firstName} {user?.lastName}
-                </h1>
-                <p className="text-blue-100/90 text-sm mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-medium">
-                  {user?.studentId && (
-                    <span className="bg-white/15 px-3 py-1 rounded-lg">Matric: {user.studentId}</span>
+            <div className="flex flex-col lg:flex-row justify-between items-center lg:items-center gap-6 relative z-10">
+              <div className="flex flex-col sm:flex-row items-center gap-5 w-full lg:w-auto">
+                {/* Student Avatar Image */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-asceta-gold shadow-lg shrink-0 bg-white/10 flex items-center justify-center">
+                  {idPhoto ? (
+                    <img src={idPhoto} alt="Student Avatar" className="w-full h-full object-cover" />
+                  ) : (
+                    <svg className="w-14 h-14 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                      <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clipRule="evenodd" />
+                    </svg>
                   )}
-                  <span>•</span>
-                  <span>{studentDept}</span>
-                  <span>•</span>
-                  <span>{studentLevel}</span>
-                </p>
+                </div>
+
+                {/* Welcome text block */}
+                <div className="text-center sm:text-left">
+                  <span className="bg-asceta-gold/25 text-asceta-gold border border-asceta-gold/30 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block">
+                    Student Portal • Active Session
+                  </span>
+                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2.5">
+                    Welcome, {user?.firstName} {user?.lastName}
+                  </h1>
+                  <p className="text-blue-100/90 text-sm mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-x-3 gap-y-1 font-medium">
+                    {user?.studentId && (
+                      <span className="bg-white/15 px-3 py-1 rounded-lg">Matric: {user.studentId}</span>
+                    )}
+                    <span>•</span>
+                    <span>{studentDept}</span>
+                    <span>•</span>
+                    <span>{studentLevel}</span>
+                  </p>
+                </div>
               </div>
               
               <div className="flex flex-wrap gap-3">

@@ -107,14 +107,19 @@ const Admission = () => {
 
         {/* Admission Flyer Image Section */}
         <div className="mb-12 rounded-3xl overflow-hidden shadow-xl border border-slate-200/50 bg-white p-2">
-          <img
-            src={admissionImage}
-            alt="Admission Information Flyer"
-            className="w-full rounded-2xl object-cover hover:scale-[1.01] transition-transform duration-300"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = '/images/abia_state_admission.jpg';
-            }}
-          />
+          <a href={admissionImage} target="_blank" rel="noopener noreferrer" title="Click to view full-size flyer" id="flyer-link">
+            <img
+              src={admissionImage}
+              alt="Admission Information Flyer"
+              className="w-full rounded-2xl object-cover hover:scale-[1.01] transition-transform duration-300 cursor-zoom-in"
+              onError={(e) => {
+                const img = e.target as HTMLImageElement;
+                img.src = '/images/abia_state_admission.jpg';
+                const link = document.getElementById('flyer-link') as HTMLAnchorElement;
+                if (link) link.href = '/images/abia_state_admission.jpg';
+              }}
+            />
+          </a>
         </div>
 
         {/* Dynamic Detailed Requirements Section */}

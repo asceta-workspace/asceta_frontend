@@ -38,9 +38,15 @@ api.interceptors.response.use(
     
     // Handle 401 errors
     if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/student/login';
+      const token = localStorage.getItem('token');
+      const isMockToken = token === 'mock-jwt-token';
+      const isLoginRequest = error.config?.url?.includes('/auth/login');
+
+      if (!isMockToken && !isLoginRequest) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/student/login';
+      }
     }
     
     return Promise.reject(error);
