@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { notifyAdControlUpdate } from '../../utils/adControlSync';
 
 const compressImage = (base64Str: string, maxWidth = 1000, maxHeight = 1000, quality = 0.75): Promise<string> => {
   return new Promise((resolve) => {
@@ -204,6 +205,7 @@ const AdControl = () => {
       const updated = adSlides.filter((_, i) => i !== index);
       setAdSlides(updated);
       localStorage.setItem("asceta_carousel_images", JSON.stringify(updated));
+      notifyAdControlUpdate("asceta_carousel_images");
     }
   };
 
@@ -214,11 +216,13 @@ const AdControl = () => {
     [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
     setAdSlides(updated);
     localStorage.setItem("asceta_carousel_images", JSON.stringify(updated));
+    notifyAdControlUpdate("asceta_carousel_images");
   };
 
   const handleSlideSpeedChange = (newSpeed: number) => {
     setAdSlideSpeed(newSpeed);
     localStorage.setItem("asceta_carousel_speed", String(newSpeed));
+    notifyAdControlUpdate("asceta_carousel_speed");
   };
 
   const handleResetSlides = () => {
@@ -238,6 +242,7 @@ const AdControl = () => {
       ];
       setAdSlides(defaultSlides);
       localStorage.setItem("asceta_carousel_images", JSON.stringify(defaultSlides));
+      notifyAdControlUpdate("asceta_carousel_images");
     }
   };
 
@@ -247,6 +252,7 @@ const AdControl = () => {
   const handleToggleFormStatus = (status: "open" | "closed") => {
     setAdFormStatus(status);
     localStorage.setItem("asceta_application_form_status", status);
+    notifyAdControlUpdate("asceta_application_form_status");
     alert(`Application portal is now ${status.toUpperCase()}!`);
   };
 
@@ -270,6 +276,7 @@ const AdControl = () => {
     const updated = [...sugMembers, newMember];
     setSugMembers(updated);
     localStorage.setItem("asceta_sug_members", JSON.stringify(updated));
+    notifyAdControlUpdate("asceta_sug_members");
     // Reset forms
     setNewSugName("");
     setNewSugPosition("");
@@ -282,6 +289,7 @@ const AdControl = () => {
       const updated = sugMembers.filter((_, i) => i !== index);
       setSugMembers(updated);
       localStorage.setItem("asceta_sug_members", JSON.stringify(updated));
+      notifyAdControlUpdate("asceta_sug_members");
     }
   };
 
@@ -307,6 +315,7 @@ const AdControl = () => {
       ];
       setSugMembers(defaultSug);
       localStorage.setItem("asceta_sug_members", JSON.stringify(defaultSug));
+      notifyAdControlUpdate("asceta_sug_members");
     }
   };
 
@@ -350,6 +359,7 @@ const AdControl = () => {
     const updated = [...adSlides, base64];
     setAdSlides(updated);
     localStorage.setItem("asceta_carousel_images", JSON.stringify(updated));
+    notifyAdControlUpdate("asceta_carousel_images");
     alert("Image successfully added to the Hero Slideshow list!");
   };
 
@@ -358,6 +368,7 @@ const AdControl = () => {
       localStorage.setItem("asceta_admission_image", base64);
       setAdAdmissionImage(base64);
       setAdmissionFlyerDraft(base64);
+      notifyAdControlUpdate("asceta_admission_image");
       alert("Image successfully set as the main Admissions Flyer!");
     } catch (err) {
       console.error("Local storage error:", err);
@@ -499,6 +510,7 @@ const AdControl = () => {
     const updated = [newPublication, ...newsletters];
     setNewsletters(updated);
     localStorage.setItem("asceta_newsletters", JSON.stringify(updated));
+    notifyAdControlUpdate("asceta_newsletters");
 
     // Reset fields
     setNewNewsTitle("");
@@ -517,6 +529,7 @@ const AdControl = () => {
       const updated = newsletters.filter(item => item.id !== id);
       setNewsletters(updated);
       localStorage.setItem("asceta_newsletters", JSON.stringify(updated));
+      notifyAdControlUpdate("asceta_newsletters");
     }
   };
 

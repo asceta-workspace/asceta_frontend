@@ -1,30 +1,31 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { useAdControlSync } from '../../utils/adControlSync';
 
 const Admission = () => {
   const [admissionImage, setAdmissionImage] = useState(() => {
     return localStorage.getItem("asceta_admission_image") || "/images/new_admission.png";
   });
 
-  useEffect(() => {
-    const updateImage = () => {
+  const updateImage = useCallback((key?: string) => {
+    if (!key || key === 'asceta_admission_image') {
       const saved = localStorage.getItem("asceta_admission_image") || "/images/new_admission.png";
       setAdmissionImage(saved);
-      // Reset the link href in case it was set to fallback previously
       const link = document.getElementById('flyer-link') as HTMLAnchorElement;
       if (link) {
         link.href = saved;
       }
-    };
-
-    window.addEventListener("focus", updateImage);
-    window.addEventListener("storage", updateImage);
-
-    return () => {
-      window.removeEventListener("focus", updateImage);
-      window.removeEventListener("storage", updateImage);
-    };
+    }
   }, []);
+
+  useAdControlSync(updateImage);
+
+  useEffect(() => {
+    window.addEventListener("focus", () => updateImage());
+    return () => {
+      window.removeEventListener("focus", () => updateImage());
+    };
+  }, [updateImage]);
 
   const steps = [
     { 

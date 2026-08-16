@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import BackgroundMotion from '../../components/BackgroundMotion';
+import { useAdControlSync } from '../../utils/adControlSync';
 
 type Tab = 'new' | 'continue';
 type ViewState = 'form' | 'success' | 'completed';
@@ -11,9 +12,18 @@ const BACKEND_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http:/
 
 const AdmissionApply = () => {
   const navigate = useNavigate();
-  const [formStatus] = useState(() => {
+  const [formStatus, setFormStatus] = useState(() => {
     return localStorage.getItem("asceta_application_form_status") || "open";
   });
+
+  const syncFormStatus = useCallback((key?: string) => {
+    if (!key || key === 'asceta_application_form_status') {
+      const status = localStorage.getItem("asceta_application_form_status") || "open";
+      setFormStatus(status);
+    }
+  }, []);
+
+  useAdControlSync(syncFormStatus);
   const [activeTab, setActiveTab] = useState<Tab>('new');
   const [viewState, setViewState] = useState<ViewState>('form');
 

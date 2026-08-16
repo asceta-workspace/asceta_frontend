@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
+import { useAdControlSync } from "../../utils/adControlSync";
 
 // A tiny valid 1-page PDF fallback to ensure mock newsletters download a real PDF file
 const MOCK_PDF_BASE64 = "data:application/pdf;base64,JVBERi0xLjQKJcFSX2VvZiAKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nIC9QYWdlcyAyIDAgUiA+PiBlbmRvYgoyIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFsgMyAwIFIgXSAvQ291bnQgMSA+PiBlbmRvYgozIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1IDg0MiBdIC9SZXNvdXJjZXMgPDwgPj4gL0NvbnRlbnRzIDQgMCBSID4+IGVuZG9iCjQgMCBvYmoKICA8PCAvTGVuZ3RoIDU4ID4+IHN0cmVhbQogIDkgMCAwIDkgNTAgNzAwIFRtCiAgL0YxIDEyIFRmCiAgKGFzY2V0YSBuZXdzbGV0dGVyIGRvY3VtZW50KSBUagogIEVUCmVuZHN0cmVhbQplbmRvYgp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTkgMDAwMDAgbiAKMDAwMDAwMDA2OSAwMDAwMCBuIAowMDAwMDAwMTI3IDAwMDAwIGYgCjAwMDAwMDAyMzEgMDAwMDAgbiAKdHJhaWxlcgogIDw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjM0MAolJUVPRg==";
@@ -25,47 +26,55 @@ const ASCETANews = () => {
   const [status, setStatus] = useState<string | null>(null);
 
   // Load newsletters from localStorage or initialize defaults
-  useEffect(() => {
-    const savedNewsletters = localStorage.getItem("asceta_newsletters");
-    if (savedNewsletters) {
-      setNewsletters(JSON.parse(savedNewsletters));
-    } else {
-      const defaultNewsletters: Publication[] = [
-        {
-          id: "mock-news-1",
-          title: "ASCETA Academic Bulletin Vol. 4",
-          category: "Newsletter",
-          publishDate: "2026-06-15",
-          summary: "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
-          coverImage: "/images/News Image 20.png",
-          pdfUrl: "",
-          pdfFileName: "academic_bulletin_vol4.pdf"
-        },
-        {
-          id: "mock-news-2",
-          title: "Governor Alex Otti Inspects Digital Laboratory Facility",
-          category: "Campus News",
-          publishDate: "2026-05-20",
-          summary: "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
-          coverImage: "/images/News Image 22.png",
-          pdfUrl: "",
-          pdfFileName: "governor_visit.pdf"
-        },
-        {
-          id: "mock-news-3",
-          title: "Matriculation Ceremony Guidelines & Parking Rules",
-          category: "Announcement",
-          publishDate: "2026-06-01",
-          summary: "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
-          coverImage: "/images/News Image 25.png",
-          pdfUrl: "",
-          pdfFileName: "matriculation_guidelines.pdf"
-        }
-      ];
-      setNewsletters(defaultNewsletters);
-      localStorage.setItem("asceta_newsletters", JSON.stringify(defaultNewsletters));
+  const loadNewsletters = useCallback((key?: string) => {
+    if (!key || key === 'asceta_newsletters') {
+      const savedNewsletters = localStorage.getItem("asceta_newsletters");
+      if (savedNewsletters) {
+        setNewsletters(JSON.parse(savedNewsletters));
+      } else {
+        const defaultNewsletters: Publication[] = [
+          {
+            id: "mock-news-1",
+            title: "ASCETA Academic Bulletin Vol. 4",
+            category: "Newsletter",
+            publishDate: "2026-06-15",
+            summary: "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
+            coverImage: "/images/News Image 20.png",
+            pdfUrl: "",
+            pdfFileName: "academic_bulletin_vol4.pdf"
+          },
+          {
+            id: "mock-news-2",
+            title: "Governor Alex Otti Inspects Digital Laboratory Facility",
+            category: "Campus News",
+            publishDate: "2026-05-20",
+            summary: "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
+            coverImage: "/images/News Image 22.png",
+            pdfUrl: "",
+            pdfFileName: "governor_visit.pdf"
+          },
+          {
+            id: "mock-news-3",
+            title: "Matriculation Ceremony Guidelines & Parking Rules",
+            category: "Announcement",
+            publishDate: "2026-06-01",
+            summary: "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
+            coverImage: "/images/News Image 25.png",
+            pdfUrl: "",
+            pdfFileName: "matriculation_guidelines.pdf"
+          }
+        ];
+        setNewsletters(defaultNewsletters);
+        localStorage.setItem("asceta_newsletters", JSON.stringify(defaultNewsletters));
+      }
     }
   }, []);
+
+  useAdControlSync(loadNewsletters);
+
+  useEffect(() => {
+    loadNewsletters();
+  }, [loadNewsletters]);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();

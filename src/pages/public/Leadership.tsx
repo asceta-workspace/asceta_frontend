@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import api from '../../services/api';
 import BackgroundMotion from '../../components/BackgroundMotion';
+import { useAdControlSync } from '../../utils/adControlSync';
 
 interface Leader {
   id?: number;
@@ -83,33 +84,42 @@ const Leadership = () => {
 
   // Load SUG members dynamically from localStorage
   const [sugMembers, setSugMembers] = useState<Leader[]>([]);
-  useEffect(() => {
-    const savedSug = localStorage.getItem("asceta_sug_members");
-    if (savedSug) {
-      setSugMembers(JSON.parse(savedSug));
-    } else {
-      const defaultSug = [
-        {
-          name: 'Comrade Nelson Chijioke',
-          position: 'SUG President',
-          image: '/images/provost_image.png',
-          bio: 'Nelson is the active Student Union Government President representing all students.',
-          email: 'sug.president@asceta.edu.ng',
-          category: 'Sug'
-        },
-        {
-          name: 'Comrade Anita Benson',
-          position: 'SUG Vice President',
-          image: '/images/director_library.png',
-          bio: 'Anita oversees student affairs and academic coordination on the SUG council.',
-          email: 'sug.vp@asceta.edu.ng',
-          category: 'Sug'
-        }
-      ];
-      setSugMembers(defaultSug);
-      localStorage.setItem("asceta_sug_members", JSON.stringify(defaultSug));
+
+  const loadSugMembers = useCallback((key?: string) => {
+    if (!key || key === 'asceta_sug_members') {
+      const savedSug = localStorage.getItem("asceta_sug_members");
+      if (savedSug) {
+        setSugMembers(JSON.parse(savedSug));
+      } else {
+        const defaultSug = [
+          {
+            name: 'Comrade Nelson Chijioke',
+            position: 'SUG President',
+            image: '/images/provost_image.png',
+            bio: 'Nelson is the active Student Union Government President representing all students.',
+            email: 'sug.president@asceta.edu.ng',
+            category: 'Sug'
+          },
+          {
+            name: 'Comrade Anita Benson',
+            position: 'SUG Vice President',
+            image: '/images/director_library.png',
+            bio: 'Anita oversees student affairs and academic coordination on the SUG council.',
+            email: 'sug.vp@asceta.edu.ng',
+            category: 'Sug'
+          }
+        ];
+        setSugMembers(defaultSug);
+        localStorage.setItem("asceta_sug_members", JSON.stringify(defaultSug));
+      }
     }
   }, []);
+
+  useAdControlSync(loadSugMembers);
+
+  useEffect(() => {
+    loadSugMembers();
+  }, [loadSugMembers]);
 
   // Combine static + dynamic + SUG
   const allLeadership = [...staticLeadership, ...managementMembers, ...sugMembers];

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import api from "../../services/api";
 import WelcomeModal from "../../components/WelcomeModal";
+import { useAdControlSync } from "../../utils/adControlSync";
 
 interface Event {
   id: string;
@@ -29,7 +30,7 @@ const Home = () => {
   });
 
   // Carousel images loaded dynamically from localStorage to support AD control panel updates
-  const [carouselImages] = useState<string[]>(() => {
+  const [carouselImages, setCarouselImages] = useState<string[]>(() => {
     const saved = localStorage.getItem("asceta_carousel_images");
     return saved ? JSON.parse(saved) : [
       "/images/slide_gate.jpg",
@@ -45,7 +46,28 @@ const Home = () => {
       "/images/hero-2.png",
     ];
   });
+  const [carouselSpeed, setCarouselSpeed] = useState<number>(() => {
+    const savedSpeed = localStorage.getItem("asceta_carousel_speed");
+    return savedSpeed ? parseInt(savedSpeed, 10) : 6;
+  });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const syncAdControlData = useCallback((key?: string) => {
+    if (!key || key === 'asceta_carousel_images') {
+      const saved = localStorage.getItem("asceta_carousel_images");
+      if (saved) {
+        setCarouselImages(JSON.parse(saved));
+      }
+    }
+    if (!key || key === 'asceta_carousel_speed') {
+      const savedSpeed = localStorage.getItem("asceta_carousel_speed");
+      if (savedSpeed) {
+        setCarouselSpeed(parseInt(savedSpeed, 10));
+      }
+    }
+  }, []);
+
+  useAdControlSync(syncAdControlData);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -73,8 +95,7 @@ const Home = () => {
 
   // Auto-scroll carousel with configurable speed from AD Control panel
   useEffect(() => {
-    const savedSpeed = localStorage.getItem("asceta_carousel_speed");
-    const speedMs = savedSpeed ? parseInt(savedSpeed, 10) * 1000 : 6000;
+    const speedMs = (carouselSpeed || 6) * 1000;
     const interval = setInterval(() => {
       setCurrentImageIndex(
         (prevIndex) => (prevIndex + 1) % carouselImages.length
@@ -82,7 +103,7 @@ const Home = () => {
     }, speedMs);
 
     return () => clearInterval(interval);
-  }, [carouselImages.length]);
+  }, [carouselImages.length, carouselSpeed]);
 
   return (
     <div className="relative min-h-screen">
