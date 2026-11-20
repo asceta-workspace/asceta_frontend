@@ -31,6 +31,7 @@ import {
   ClipboardCheck,
   RefreshCw,
   Search,
+  Menu,
   X,
   Shield,
   FileBadge,
@@ -395,6 +396,7 @@ const POLICY_SECTIONS_INDEX = [
 ];
 
 export default function QualityAssurance() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeAreaCategory, setActiveAreaCategory] = useState<"all" | "academic" | "administrative" | "student" | "infrastructure">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCycleStep, setActiveCycleStep] = useState(1);
@@ -456,42 +458,187 @@ export default function QualityAssurance() {
         </div>
       </header>
 
+      {/* ---------------- 2. STICKY INSTITUTIONAL NAVIGATION ---------------- */}
       {/* ---------------- 2. STICKY INSTITUTIONAL HEADER BAR ---------------- */}
       <nav className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo and Identity */}
-            <a href="/" className="flex items-center gap-3.5 group">
-              <img
-                src="/images/asceta-policy-logo.jpeg"
-                alt="ASCETA Official Seal"
-                className="w-12 h-12 rounded border border-slate-300 bg-white p-0.5 object-cover"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/logo.png";
-                }}
-              />
-              <div className="flex flex-col">
-                <span className="text-[#0B2545] font-bold text-sm sm:text-base leading-tight tracking-tight">
-                  ASCETA Arochukwu
-                </span>
-                <span className="text-slate-600 font-medium text-xs tracking-wide">
-                  Directorate of Quality Assurance
-                </span>
-              </div>
-            </a>
-
-            {/* Clean Return Link */}
-            <div className="flex items-center gap-2">
-              <a
-                href="/"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#0B2545] px-3.5 py-2 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
-              >
-                <span>Main Website</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+            <a href="#hero" className="flex items-center gap-3.5 group">
+              <a href="/" className="flex items-center gap-3.5 group">
+                <img
+                  src="/images/asceta-policy-logo.jpeg"
+                  alt="ASCETA Official Seal"
+                  className="w-12 h-12 rounded border border-slate-300 bg-white p-0.5 object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "/images/logo.png";
+                  }}
+                />
+                <div className="flex flex-col">
+                  <span className="text-[#0B2545] font-bold text-sm sm:text-base leading-tight tracking-tight">
+                    ASCETA Arochukwu
+                  </span>
+                  <span className="text-slate-600 font-medium text-xs tracking-wide">
+                    Directorate of Quality Assurance
+                  </span>
+                </div>
               </a>
-            </div>
+
+              {/* Desktop Navigation Links */}
+              <div className="hidden lg:flex items-center space-x-1">
+                {/* Clean Return Link */}
+                <div className="flex items-center gap-2">
+                  <a
+                    href="#hero"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                    href="/"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#0B2545] px-3.5 py-2 rounded border border-slate-200 hover:bg-slate-50 transition-colors"
+                  >
+                    Home
+                    <span>Main Website</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="#about"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    About Policy
+                  </a>
+                  <a
+                    href="#framework"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    QA Framework
+                  </a>
+                  <a
+                    href="#values"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    Core Values
+                  </a>
+                  <a
+                    href="#key-areas"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    Key Areas
+                  </a>
+                  <a
+                    href="#monitoring"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    Monitoring & Evaluation
+                  </a>
+                  <a
+                    href="#download"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    Policy Document
+                  </a>
+                  <a
+                    href="#contact"
+                    className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded transition-colors"
+                  >
+                    Contact
+                  </a>
+                </div>
+
+                {/* Download CTA Button */}
+                <div className="hidden lg:flex items-center">
+                  <a
+                    href={pdfUrl}
+                    download="ASCETA-Institutional-Quality-Assurance-Policy-2026.pdf"
+                    className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#133763] text-white font-semibold px-4 py-2 rounded text-xs tracking-wider uppercase border border-[#0B2545] transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#C29B38]" />
+                    <span>Download Policy</span>
+                  </a>
+                </div>
+
+                {/* Mobile Hamburger Trigger */}
+                <div className="lg:hidden flex items-center">
+                  <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="p-2 text-slate-700 hover:text-[#0B2545] hover:bg-slate-100 rounded focus:outline-none"
+                    aria-label="Toggle navigation"
+                  >
+                    {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                  </button>
+                </div>
+              </div>
           </div>
-        </div>
+
+          {/* Mobile Slide-down Menu */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-1">
+              <a
+                href="#hero"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Home
+              </a>
+              <a
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                About the Policy
+              </a>
+              <a
+                href="#framework"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Quality Assurance Framework
+              </a>
+              <a
+                href="#values"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Core Values
+              </a>
+              <a
+                href="#key-areas"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Key Areas of Assurance
+              </a>
+              <a
+                href="#monitoring"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Monitoring & Evaluation
+              </a>
+              <a
+                href="#download"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Policy Document
+              </a>
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B2545] rounded"
+              >
+                Contact
+              </a>
+              <div className="pt-3 border-t border-slate-200">
+                <a
+                  href={pdfUrl}
+                  download="ASCETA-Institutional-Quality-Assurance-Policy-2026.pdf"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 bg-[#0B2545] text-white font-semibold px-4 py-2.5 rounded text-xs tracking-wider uppercase"
+                >
+                  <Download className="w-4 h-4 text-[#C29B38]" />
+                  <span>Download Policy Document (PDF)</span>
+                </a>
+              </div>
+            </div>
+          )}
       </nav>
 
       {/* ---------------- 3. HERO SECTION (AUTHORITATIVE & EDITORIAL) ---------------- */}
@@ -799,25 +946,22 @@ export default function QualityAssurance() {
               <div className="inline-flex rounded border border-slate-200 p-0.5 bg-slate-50 text-xs">
                 <button
                   onClick={() => setActiveLevelTab(1)}
-                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${
-                    activeLevelTab === 1 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${activeLevelTab === 1 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   Institutional Level
                 </button>
                 <button
                   onClick={() => setActiveLevelTab(2)}
-                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${
-                    activeLevelTab === 2 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${activeLevelTab === 2 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   School & Dept Level
                 </button>
                 <button
                   onClick={() => setActiveLevelTab(3)}
-                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${
-                    activeLevelTab === 3 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`px-3 py-1.5 font-semibold rounded-sm transition-colors ${activeLevelTab === 3 ? "bg-[#0B2545] text-white" : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   Activity Level
                 </button>
@@ -963,11 +1107,10 @@ export default function QualityAssurance() {
                   <div
                     key={stage.step}
                     onClick={() => setActiveCycleStep(stage.step)}
-                    className={`cursor-pointer border p-4 rounded transition-all ${
-                      isSelected
+                    className={`cursor-pointer border p-4 rounded transition-all ${isSelected
                         ? "border-[#0B2545] bg-[#F8F9FA] shadow-sm ring-1 ring-[#0B2545]"
                         : "border-slate-200 bg-white hover:border-slate-400"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="w-6 h-6 rounded bg-[#0B2545] text-white flex items-center justify-center text-xs font-bold">
@@ -1033,11 +1176,10 @@ export default function QualityAssurance() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveAreaCategory(tab.id as any)}
-                  className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
-                    activeAreaCategory === tab.id
+                  className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${activeAreaCategory === tab.id
                       ? "bg-[#0B2545] text-white"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
+                    }`}
                 >
                   {tab.label}
                 </button>
