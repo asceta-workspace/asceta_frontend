@@ -383,7 +383,6 @@ const Home = () => {
         </div>
       </section>
 
-
       {/* Admission Status Checker Banner */}
       <section className="py-4">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -702,6 +701,52 @@ const Home = () => {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Institutional Quality Assurance Policy Spotlight Banner (Above Footer) */}
+      <section className="py-8 bg-gradient-to-r from-[#0B2240] via-[#0F294A] to-[#1E3A8A] text-white mt-12 mb-0 shadow-lg border-y-2 border-amber-500">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 py-2">
+            <div className="flex items-center gap-4 text-center lg:text-left">
+              <img
+                src="/images/asceta-policy-logo.jpeg"
+                alt="ASCETA Quality Assurance Seal"
+                className="w-16 h-16 rounded border-2 border-amber-400 bg-white p-0.5 object-cover hidden sm:block shadow-md flex-shrink-0"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/images/logo.png";
+                }}
+              />
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-400 block mb-1">
+                  Official Institutional Document • 2026 Edition
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                  ASCETA Institutional Quality Assurance Policy
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                  Committed to academic and administrative excellence through a structured quality assurance framework.
+                  Explore the 7-part policy or download the complete approved document.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto justify-center">
+              <Link
+                to="/quality-assurance"
+                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded text-xs uppercase tracking-wider shadow-md transition-all whitespace-nowrap"
+              >
+                Explore QA Policy
+              </Link>
+              <a
+                href="/files/ASCETA-Institutional-Quality-Assurance-Policy-2026.pdf"
+                download="ASCETA-Institutional-Quality-Assurance-Policy-2026.pdf"
+                className="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider backdrop-blur-sm transition-all whitespace-nowrap"
+              >
+                Download PDF
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

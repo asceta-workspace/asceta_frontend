@@ -182,12 +182,12 @@ const AdmissionApply = () => {
     setPermanentHomeAddress(data.permanent_home_address || '');
     setNextOfKinName(data.next_of_kin_name || '');
     setNextOfKinRelationship(data.next_of_kin_relationship || '');
-    setNextOfKinPhone(data.phone_number || ''); // next of kin phone mapping back
+    setNextOfKinPhone(data.next_of_kin_phone || data.phone_number || '');
     setNextOfKinAddress(data.next_of_kin_address || '');
     setCollege(data.college || '');
     setDepartment(data.department || '');
     setExamType(data.exam_type || 'waec');
-    setJambRegNumber(data.jamb_reg_number || '');
+    setJambRegNumber(data.jamb_regno || data.jamb_reg_number || '');
     setExistingPassportUrl(data.passport_photo_path || '');
     setExistingResultUrl(data.result_file_path || '');
     setApplicationId(data.id || '');
@@ -328,6 +328,7 @@ const AdmissionApply = () => {
       formData.append('college', college);
       formData.append('department', department);
       formData.append('exam_type', examType);
+      formData.append('jamb_regno', jambRegNumber);
       formData.append('jamb_reg_number', jambRegNumber);
 
       if (!formMode || formMode === 'create' || formMode === 'edit') {
@@ -342,11 +343,7 @@ const AdmissionApply = () => {
         formData.append('result_file', resultFile);
       }
 
-      const response = await api.post('/admission/apply', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
+      const response = await api.post('/admission/apply', formData);
 
       // Capture the created application ID
       if (response.data && response.data.application && response.data.application.id) {
@@ -356,7 +353,10 @@ const AdmissionApply = () => {
       setViewState('success');
     } catch (err: any) {
       console.error('Application submission error:', err);
-      if (err.response?.data?.message) {
+      if (err.response?.data?.errors) {
+        const errorList = Object.values(err.response.data.errors).flat();
+        setError(typeof errorList[0] === 'string' ? errorList[0] : (err.response.data.message || 'Validation failed.'));
+      } else if (err.response?.data?.message) {
         setError(err.response.data.message);
       } else if (err.message?.includes('Network Error')) {
         setError('Cannot connect to server. Please make sure the backend server is running.');

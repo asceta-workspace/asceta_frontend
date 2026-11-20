@@ -64,6 +64,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const isAccaddRoute = location.pathname.startsWith("/accadd");
   const isPortalRoute = location.pathname.startsWith("/student") || location.pathname.startsWith("/admin");
+  const isQaRoute =
+    location.pathname.startsWith("/quality-assurance") ||
+    location.pathname.startsWith("/qa") ||
+    location.pathname.startsWith("/institutional-quality-assurance");
+
+  if (isQaRoute) {
+    return (
+      <>
+        <ScrollToTop />
+        <main className="min-h-screen">{children}</main>
+      </>
+    );
+  }
 
   return (
     <>

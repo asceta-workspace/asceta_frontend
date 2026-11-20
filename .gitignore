@@ -23,5 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
+powershell.cmd
+git_output.txt
+git_push_output.txt
+
 
 

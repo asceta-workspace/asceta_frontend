@@ -411,6 +411,13 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                   >
                     <div className="bg-white shadow-xl rounded-md py-2 border border-slate-100">
                       <Link
+                        to="/quality-assurance"
+                        onClick={closeAllDropdowns}
+                        className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue text-sm font-semibold text-amber-700"
+                      >
+                        Quality Assurance (QA) Policy
+                      </Link>
+                      <Link
                         to="/ict-directorate"
                         onClick={closeAllDropdowns}
                         className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue text-sm"

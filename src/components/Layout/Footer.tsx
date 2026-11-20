@@ -167,6 +167,11 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
+                <Link to="/quality-assurance" className="text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+                  Quality Assurance Policy (2026)
+                </Link>
+              </li>
+              <li>
                 <Link to="/academics" className="text-slate-400 hover:text-asceta-gold transition-colors">
                   Academic Schools
                 </Link>
