@@ -23,15 +23,12 @@ import {
   ShieldAlert,
   Download,
   ExternalLink,
-  FileText,
   ChevronRight,
   ChevronDown,
   Compass,
   Target,
   ClipboardCheck,
-  RefreshCw,
   Search,
-  Menu,
   X,
   Shield,
   FileBadge,
@@ -396,7 +393,6 @@ const POLICY_SECTIONS_INDEX = [
 ];
 
 export default function QualityAssurance() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeAreaCategory, setActiveAreaCategory] = useState<"all" | "academic" | "administrative" | "student" | "infrastructure">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCycleStep, setActiveCycleStep] = useState(1);
