@@ -23,7 +23,6 @@ import {
   ShieldAlert,
   Download,
   ExternalLink,
-  ChevronRight,
   ChevronDown,
   Compass,
   Target,
@@ -478,58 +477,51 @@ export default function QualityAssurance() {
       </nav>
 
       {/* ---------------- 3. HERO SECTION (AUTHORITATIVE & EDITORIAL) ---------------- */}
-      <section id="hero" className="relative bg-[#0B2545] text-white border-b-4 border-[#C29B38] overflow-hidden">
-        {/* Authentic vibrant campus background */}
+      <section id="hero" className="relative bg-slate-900 text-white border-b-4 border-[#C29B38] overflow-hidden">
+        {/* Authentic vibrant school building background (true colors, no blue tint) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img
-            src="/images/slide_gate.jpg"
-            alt="ASCETA College Campus"
-            className="w-full h-full object-cover object-center saturate-125 contrast-105 brightness-95 scale-105 transition-transform duration-700"
+            src="/images/slide_block.jpg"
+            alt="ASCETA College Academic Building"
+            className="w-full h-full object-cover object-center brightness-105 saturate-135 contrast-105 scale-105 transition-transform duration-700"
             onError={(e) => {
               (e.target as HTMLImageElement).src = "/images/citadel-building.png";
             }}
           />
-          {/* Rich institutional gradient overlay allowing vivid campus colors to shine through with crisp typography */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545] via-[#0B2545]/85 to-[#0B2545]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545] via-transparent to-[#0B2545]/30" />
+          {/* Subtle neutral scrim on left for text readability, preserving true building colors across the hero */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
           <div className="max-w-4xl">
             {/* Document Designation Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 text-[#C29B38] text-xs font-bold tracking-wider uppercase mb-5 rounded-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 text-[#C29B38] text-xs font-bold tracking-wider uppercase mb-5 rounded-sm backdrop-blur-sm">
               <Shield className="w-3.5 h-3.5" />
               <span>INSTITUTIONAL QUALITY ASSURANCE POLICY – 2026</span>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-5 drop-shadow-sm">
               COMMITMENT TO QUALITY, EXCELLENCE AND INSTITUTIONAL DEVELOPMENT
             </h1>
 
             {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed mb-8 max-w-3xl">
+            <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed mb-8 max-w-3xl drop-shadow-sm">
               Abia State College of Education (Technical), Arochukwu, is committed to maintaining high standards in
               teaching, learning, research, professional development and institutional service delivery through a
               structured quality assurance framework.
             </p>
 
-            {/* Call-to-action Buttons */}
+            {/* Call-to-action Button */}
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="#about"
-                className="inline-flex items-center gap-2 bg-[#C29B38] hover:bg-[#A9842C] text-[#0B2545] font-bold px-6 py-3 rounded text-xs tracking-wider uppercase transition-colors"
+                href={pdfUrl}
+                download="ASCETA-Institutional-Quality-Assurance-Policy-2026.pdf"
+                className="inline-flex items-center gap-2 bg-[#C29B38] hover:bg-[#A9842C] text-[#0B2545] font-bold px-6 py-3 rounded text-xs tracking-wider uppercase transition-colors shadow-lg"
               >
-                <span>Explore Quality Assurance</span>
-                <ChevronRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#download"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded text-xs tracking-wider uppercase border border-white/30 transition-colors"
-              >
-                <Download className="w-4 h-4 text-[#C29B38]" />
-                <span>Download 2026 Policy</span>
+                <Download className="w-4 h-4 text-[#0B2545]" />
+                <span>Download 2026 Policy (PDF)</span>
               </a>
             </div>
           </div>
