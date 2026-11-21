@@ -29,13 +29,11 @@ import {
   Target,
   ClipboardCheck,
   Search,
-  X,
   Shield,
   FileBadge,
   Info,
   MapPin,
   Globe,
-  Maximize2,
   ArrowUpRight
 } from "lucide-react";
 
@@ -397,7 +395,6 @@ export default function QualityAssurance() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCycleStep, setActiveCycleStep] = useState(1);
   const [activeLevelTab, setActiveLevelTab] = useState<1 | 2 | 3>(1);
-  const [isOrganogramModalOpen, setIsOrganogramModalOpen] = useState(false);
   const [activeTocAccordion, setActiveTocAccordion] = useState<number | null>(0);
 
   useEffect(() => {
@@ -976,26 +973,6 @@ export default function QualityAssurance() {
               })}
             </div>
           </div>
-
-          {/* Part C: Organogram Preview Block */}
-          <div className="bg-[#0B2545] text-white p-6 sm:p-7 rounded border border-[#1E3A63] flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center md:text-left">
-              <span className="text-xs font-bold text-[#C29B38] uppercase tracking-wider block">
-                Statutory Reporting Line
-              </span>
-              <h4 className="font-bold text-base sm:text-lg">Institutional Quality Assurance Organogram</h4>
-              <p className="text-xs text-slate-300 max-w-xl">
-                The official governance chart connecting the Governing Council, Provost, Academic Board, QA Directorate, and School Committees.
-              </p>
-            </div>
-            <button
-              onClick={() => setIsOrganogramModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#C29B38] hover:bg-[#A9842C] text-[#0B2545] font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>View Full Organogram Diagram</span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -1565,51 +1542,6 @@ export default function QualityAssurance() {
           </div>
         </div>
       </footer>
-
-      {/* ---------------- ORGANOGRAM MODAL (ACCESSIBLE & CLEAN) ---------------- */}
-      {isOrganogramModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-          <div className="bg-white rounded max-w-4xl w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto relative border border-slate-300">
-            <button
-              onClick={() => setIsOrganogramModalOpen(false)}
-              className="absolute top-4 right-4 p-1.5 text-slate-500 hover:text-slate-900 rounded hover:bg-slate-100"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="mb-4 pb-3 border-b border-slate-200 pr-8">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Institutional Governance
-              </span>
-              <h3 className="text-lg font-bold text-[#0B2545]">
-                ASCETA Institutional Quality Assurance Organogram
-              </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
-                Official governance and reporting hierarchy approved in the 2026 Policy Document.
-              </p>
-            </div>
-
-            <div className="border border-slate-200 bg-slate-50 p-3 rounded flex items-center justify-center overflow-x-auto">
-              <img
-                src="/images/asceta-qa-organogram.png"
-                alt="Institutional Quality Assurance Organogram"
-                className="max-w-full h-auto"
-              />
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
-              <span>Coordinated by: Office of the Director, Quality Assurance Unit</span>
-              <button
-                onClick={() => setIsOrganogramModalOpen(false)}
-                className="px-4 py-1.5 bg-[#0B2545] text-white font-semibold rounded hover:bg-[#133763] transition-colors"
-              >
-                Close Diagram
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
