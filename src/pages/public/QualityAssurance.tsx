@@ -31,7 +31,6 @@ import {
   Search,
   Shield,
   FileBadge,
-  Info,
   MapPin,
   Globe,
   ArrowUpRight,
@@ -1442,22 +1441,6 @@ export default function QualityAssurance() {
                   );
                 })}
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- 12. PRIVACY AND CONFIDENTIALITY NOTICE ---------------- */}
-      <section className="py-8 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="border border-slate-200 p-4 rounded bg-[#F8F9FA] flex items-start gap-3">
-            <Info className="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" />
-            <div className="text-xs text-slate-600 leading-relaxed">
-              <strong className="text-slate-800 block mb-0.5">Privacy and Public Information Directive:</strong>
-              This institutional portal publishes approved policy frameworks and regulatory standards for public
-              guidance and accreditation reference. In strict compliance with privacy standards, private personnel
-              files, individual student records, private signatures, and internal correspondence are strictly protected
-              from public disclosure.
             </div>
           </div>
         </div>
