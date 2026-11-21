@@ -1163,26 +1163,34 @@ export default function QualityAssurance() {
           </div>
 
           {/* Provost's Official Excerpt */}
-          <div className="max-w-3xl mx-auto border border-slate-200 bg-[#F8F9FA] p-6 rounded shadow-sm">
-            <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-              <img
-                src="/images/provost_idowu.png"
-                alt="Prof. Idowu O. Eluwa, Provost"
-                className="w-16 h-16 rounded border border-slate-300 object-cover bg-white flex-shrink-0"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/provost.png";
-                }}
-              />
-              <div className="space-y-1">
-                <p className="italic text-slate-700 text-xs sm:text-sm leading-relaxed font-serif">
-                  "Quality assurance is the shared responsibility of every faculty member, administrator, and student.
-                  Abia State College of Education (Technical), Arochukwu, remains steadfast in fulfilling its mandate of
-                  Knowledge, Service and Utility."
-                </p>
-                <div className="pt-1">
-                  <span className="font-bold text-xs text-[#0B2545] block">Prof. Idowu O. Eluwa</span>
-                  <span className="text-[11px] text-slate-500">
-                    Provost, Abia State College of Education (Technical), Arochukwu
+          <div className="max-w-4xl mx-auto border border-slate-300 bg-[#F8F9FA] rounded-2xl shadow-sm overflow-hidden">
+            <div className="flex flex-col md:flex-row items-center md:items-stretch">
+              <div className="w-full md:w-72 lg:w-80 flex-shrink-0 bg-slate-200/70 flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-slate-200">
+                <img
+                  src="/images/provost_idowu.png"
+                  alt="Prof. Idowu O. Eluwa, Provost"
+                  className="w-full h-72 md:h-full min-h-[280px] object-cover object-center"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "/images/provost.png";
+                  }}
+                />
+              </div>
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-4 flex-1 text-center md:text-left">
+                <span className="text-xs font-bold text-[#C29B38] uppercase tracking-wider block">
+                  Executive Endorsement
+                </span>
+                <blockquote className="italic text-slate-800 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed font-serif">
+                  “Quality assurance is the shared responsibility of every faculty member, administrator, and student. Abia State College of Education (Technical), Arochukwu, remains steadfast in fulfilling its mandate of Knowledge, Service and Utility.”
+                </blockquote>
+                <div className="pt-3 border-t border-slate-200 space-y-0.5">
+                  <span className="font-bold text-lg sm:text-xl text-[#0B2545] block">
+                    Prof. Idowu O. Eluwa
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#C29B38] uppercase tracking-wider block">
+                    Provost & Chief Executive
+                  </span>
+                  <span className="text-xs sm:text-sm text-slate-600 block">
+                    Abia State College of Education (Technical), Arochukwu
                   </span>
                 </div>
               </div>
