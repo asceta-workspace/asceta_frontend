@@ -490,17 +490,20 @@ export default function QualityAssurance() {
       </nav>
 
       {/* ---------------- 3. HERO SECTION (AUTHORITATIVE & EDITORIAL) ---------------- */}
-      <section id="hero" className="relative bg-[#0B2545] text-white border-b-4 border-[#C29B38]">
-        {/* Subtle authentic campus background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+      <section id="hero" className="relative bg-[#0B2545] text-white border-b-4 border-[#C29B38] overflow-hidden">
+        {/* Authentic vibrant campus background */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img
             src="/images/slide_gate.jpg"
             alt="ASCETA College Campus"
-            className="w-full h-full object-cover object-center filter grayscale contrast-125"
+            className="w-full h-full object-cover object-center saturate-125 contrast-105 brightness-95 scale-105 transition-transform duration-700"
             onError={(e) => {
               (e.target as HTMLImageElement).src = "/images/citadel-building.png";
             }}
           />
+          {/* Rich institutional gradient overlay allowing vivid campus colors to shine through with crisp typography */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545] via-[#0B2545]/85 to-[#0B2545]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545] via-transparent to-[#0B2545]/30" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
@@ -1216,26 +1219,6 @@ export default function QualityAssurance() {
                 Arochukwu. The document outlines the institution's quality standards, responsibilities, monitoring
                 procedures and continuous improvement framework."
               </p>
-            </div>
-
-            {/* Official Metadata Grid */}
-            <div className="py-6 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-              <div>
-                <span className="text-slate-400 uppercase text-[10px] font-semibold block">Document</span>
-                <span className="font-bold text-slate-800">Quality Assurance Policy</span>
-              </div>
-              <div>
-                <span className="text-slate-400 uppercase text-[10px] font-semibold block">Institution</span>
-                <span className="font-bold text-slate-800">ASCETA Arochukwu</span>
-              </div>
-              <div>
-                <span className="text-slate-400 uppercase text-[10px] font-semibold block">Edition</span>
-                <span className="font-bold text-[#C29B38]">2026 Edition</span>
-              </div>
-              <div>
-                <span className="text-slate-400 uppercase text-[10px] font-semibold block">Format & Size</span>
-                <span className="font-bold text-slate-800">PDF • 34 Pages (190 KB)</span>
-              </div>
             </div>
 
             {/* Action Buttons */}
