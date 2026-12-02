@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Briefcase,
   GraduationCap,
   Users,
   Calendar,
   AlertCircle,
   CheckCircle2,
   Search,
-  FileCheck2,
   ClipboardList,
-  ExternalLink,
-  Award,
   Building2,
   ArrowRight,
 } from "lucide-react";
@@ -32,7 +28,7 @@ export default function Recruitment() {
     if (metaDescription) {
       metaDescription.setAttribute(
         "content",
-        "Internal Advert for Supplementary Recruitment at Abia State College of Education (Technical), Arochukwu (ASCETA). Academic (CONPCASS) and Non-Teaching (CONTEDISS) positions, qualifications, and application procedure."
+        "Supplementary Staff Recruitment at Abia State College of Education (Technical), Arochukwu (ASCETA). Academic (CONPCASS) and Non-Teaching (CONTEDISS) positions, qualifications, and application procedure."
       );
     }
   }, []);
@@ -70,10 +66,6 @@ export default function Recruitment() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 text-[#C29B38] text-xs font-bold tracking-wider uppercase mb-4 rounded-sm">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Internal Advert for Supplementary Recruitment</span>
-              </div>
               <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                 Abia State College of Education (Technical), Arochukwu
               </h1>
@@ -109,7 +101,7 @@ export default function Recruitment() {
         {/* Key Overview Strip */}
         <div className="bg-[#071B33] border-t border-[#1E3A63] text-xs text-slate-300">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-3.5">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Section A</span>
                 <span className="font-semibold text-white">4 Academic Positions (CONPCASS)</span>
@@ -121,10 +113,6 @@ export default function Recruitment() {
               <div>
                 <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Age Limit</span>
                 <span className="font-semibold text-white">Not above 50 yrs (as at 30 Nov 2026)</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block text-[11px] uppercase tracking-wider">Signatory</span>
-                <span className="font-semibold text-[#C29B38]">Dr. Ndidi Anyatonwu (Registrar)</span>
               </div>
             </div>
           </div>
@@ -430,52 +418,8 @@ export default function Recruitment() {
               ))}
             </ol>
 
-            {/* Application Link & Deadline Box */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-              <div className="border border-slate-200 rounded p-5 bg-[#F8F9FA] space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider">
-                  <ExternalLink className="w-4 h-4 text-[#C29B38]" />
-                  <span>Online Application Portal</span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  Select your desired position above or proceed directly to the online recruitment application form to
-                  submit your credentials.
-                </p>
-                <div className="pt-1">
-                  <Link
-                    to="/recruitment/apply"
-                    className="inline-flex items-center gap-2 bg-[#C29B38] hover:bg-[#A9842C] text-[#0B2545] font-bold px-5 py-2.5 rounded text-xs uppercase tracking-wider transition-colors"
-                  >
-                    <span>Open Recruitment Application Form</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="border border-slate-200 rounded p-5 bg-[#F8F9FA] space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0B2545] uppercase tracking-wider">
-                  <FileCheck2 className="w-4 h-4 text-[#C29B38]" />
-                  <span>Registration Deadline & Inquiries</span>
-                </div>
-                <p className="text-base font-bold text-[#0B2545]">17th December 2026</p>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  For further administrative inquiries regarding this recruitment notice, contact the Office of the
-                  Registrar or visit the College contact desk.
-                </p>
-                <div className="pt-1">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B2545] hover:underline"
-                  >
-                    <span>Contact Registry Desk</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Official Notice & Signatory */}
-            <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            {/* Official Advisory Notice */}
+            <div className="border-t border-slate-200 pt-6">
               <div className="space-y-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
                 <p>
                   All interested applicants are advised to take note of the requirements and comply strictly with the
@@ -486,15 +430,6 @@ export default function Recruitment() {
                   regulations.
                 </p>
                 <p className="font-semibold text-slate-800 pt-1">Management wishes all applicants success.</p>
-              </div>
-
-              <div className="border-l-2 border-[#C29B38] pl-4 flex-shrink-0">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                  <Award className="w-3.5 h-3.5 text-[#C29B38]" />
-                  <span>Signed</span>
-                </div>
-                <p className="font-bold text-sm text-[#0B2545]">Dr. Ndidi Anyatonwu</p>
-                <p className="text-xs italic text-slate-600">Registrar</p>
               </div>
             </div>
           </div>
