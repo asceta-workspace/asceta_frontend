@@ -240,6 +240,11 @@ const Footer = () => {
                   Contact Helpdesk
                 </Link>
               </li>
+              <li>
+                <Link to="/recruitment" className="text-amber-400 font-semibold hover:text-amber-300 transition-colors">
+                  Recruitment
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -305,6 +310,7 @@ const Footer = () => {
           <div className="flex gap-6 text-xs text-slate-500">
             <Link to="/about" className="hover:underline">About College</Link>
             <Link to="/leadership" className="hover:underline">Principal Officers</Link>
+            <Link to="/recruitment" className="hover:underline">Recruitment</Link>
             <Link to="/achc" className="hover:underline">ACHC</Link>
           </div>
         </div>

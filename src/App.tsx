@@ -31,6 +31,8 @@ import AdmissionLetter from "./pages/public/AdmissionLetter";
 import ApplicationStatus from "./pages/public/ApplicationStatus";
 import CheckStatus from "./pages/public/CheckStatus";
 import QualityAssurance from "./pages/public/QualityAssurance";
+import Recruitment from "./pages/public/Recruitment";
+import RecruitmentApply from "./pages/public/RecruitmentApply";
 
 // Calendar pages
 import AcademicCalendar from "./pages/public/Calendars/AcademicCalendar";
@@ -95,6 +97,8 @@ function App() {
             <Route path="/qa" element={<QualityAssurance />} />
             <Route path="/institutional-quality-assurance" element={<QualityAssurance />} />
             <Route path="/quality-assurance-policy" element={<QualityAssurance />} />
+            <Route path="/recruitment" element={<Recruitment />} />
+            <Route path="/recruitment/apply" element={<RecruitmentApply />} />
             <Route path="/ascetanews" element={<ASCETANews />} />
             <Route path="/achc" element={<ACHC />} />
             <Route path="/admission-letter/:applicationId" element={<AdmissionLetter />} />
