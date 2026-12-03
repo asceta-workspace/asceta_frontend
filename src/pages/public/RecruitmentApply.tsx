@@ -470,7 +470,7 @@ export default function RecruitmentApply() {
                 Online Staff Application Form
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                Abia State College of Education (Technical), Arochukwu • Deadline: 17th December 2026
+                Abia State College of Education (Technical), Arochukwu • Deadline: 18th December, 2026
               </p>
             </div>
 
@@ -1250,7 +1250,7 @@ export default function RecruitmentApply() {
                 • Applicant must not be above 50 years of age as at 30th November 2026.
               </p>
               <p className="text-slate-200 leading-relaxed">
-                • Registration closes on <strong>17th December 2026</strong>.
+                • Registration closes on <strong>18th December, 2026</strong>.
               </p>
               <p className="text-slate-200 leading-relaxed">
                 • All applicants will be required to take an online assessment test prior to shortlisting.

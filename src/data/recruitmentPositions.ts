@@ -69,7 +69,7 @@ export const ACADEMIC_POSITIONS: AcademicPosition[] = [
     specializations: [
       "Music",
       "Physics Education",
-      "Home Economics",
+      "Home Economics Education",
       "Computer Science Education",
       "Industrial Technology Education (Electrical/Electronics)",
     ],

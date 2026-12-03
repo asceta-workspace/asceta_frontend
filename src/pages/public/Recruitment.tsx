@@ -62,28 +62,39 @@ export default function Recruitment() {
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-slate-800 pb-16">
       {/* Official Institutional Recruitment Header */}
-      <section className="bg-[#0B2545] text-white border-b-4 border-[#C29B38]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16">
+      <section className="relative bg-[#0B2545] text-white border-b-4 border-[#C29B38] overflow-hidden">
+        {/* Recruitment Hero Image */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img
+            src="/images/recruitment-hero.jpg"
+            alt="ASCETA Staff Recruitment Interview"
+            className="w-full h-full object-cover object-center brightness-95 saturate-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/95 via-[#0B2545]/80 to-[#0B2545]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/80 via-transparent to-[#0B2545]/30" />
+        </div>
+
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-12 sm:py-16">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-3xl">
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight drop-shadow-sm">
                 Abia State College of Education (Technical), Arochukwu
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300 font-semibold tracking-wider uppercase mt-1.5">
+              <p className="text-xs sm:text-sm text-slate-200 font-semibold tracking-wider uppercase mt-1.5">
                 P. M. B. 1000, Arochukwu, Abia State – Nigeria
               </p>
-              <p className="text-sm sm:text-base text-slate-200 mt-4 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-100 mt-4 leading-relaxed max-w-2xl">
                 Applications are invited from suitably qualified candidates to fill the vacant Academic (CONPCASS)
                 and Non-Teaching (CONTEDISS) staff positions listed below.
               </p>
             </div>
 
-            <div className="bg-[#071B33] border border-[#1E3A63] rounded p-5 md:w-72 flex-shrink-0 space-y-3">
+            <div className="bg-[#071B33]/90 backdrop-blur-sm border border-[#1E3A63] rounded p-5 md:w-72 flex-shrink-0 space-y-3 shadow-lg">
               <div className="flex items-center gap-2 text-[#C29B38] text-xs font-bold uppercase tracking-wider">
                 <Calendar className="w-4 h-4" />
                 <span>Registration Deadline</span>
               </div>
-              <p className="text-xl font-bold text-white">17th December 2026</p>
+              <p className="text-xl font-bold text-white">18th December, 2026</p>
               <p className="text-xs text-slate-300 leading-relaxed">
                 All candidates must complete online registration and submit verifiable documents on or before the deadline.
               </p>
@@ -99,7 +110,7 @@ export default function Recruitment() {
         </div>
 
         {/* Key Overview Strip */}
-        <div className="bg-[#071B33] border-t border-[#1E3A63] text-xs text-slate-300">
+        <div className="relative z-10 bg-[#071B33]/95 border-t border-[#1E3A63] text-xs text-slate-300">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
@@ -270,7 +281,7 @@ export default function Recruitment() {
 
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                       <span className="text-[11px] text-slate-500 font-medium">
-                        Deadline: 17 Dec 2026
+                        Deadline: 18th December, 2026
                       </span>
                       <Link
                         to={`/recruitment/apply?position=${encodeURIComponent(pos.id)}`}
@@ -365,7 +376,7 @@ export default function Recruitment() {
 
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                       <span className="text-[11px] text-slate-500 font-medium">
-                        Deadline: 17 Dec 2026
+                        Deadline: 18th December, 2026
                       </span>
                       <Link
                         to={`/recruitment/apply?position=${encodeURIComponent(pos.id)}`}
@@ -399,7 +410,7 @@ export default function Recruitment() {
             </div>
             <span className="inline-flex items-center gap-1.5 bg-[#071B33] border border-[#1E3A63] px-3 py-1.5 rounded text-xs font-semibold text-[#C29B38]">
               <Calendar className="w-3.5 h-3.5" />
-              <span>Deadline: 17th December 2026</span>
+              <span>Deadline: 18th December, 2026</span>
             </span>
           </div>
 
