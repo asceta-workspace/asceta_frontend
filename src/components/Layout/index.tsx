@@ -12,7 +12,7 @@ const PortalHeader = () => {
     if (isAdmin) {
       sessionStorage.removeItem("asceta_ad_authenticated");
       sessionStorage.removeItem("asceta_ad_role");
-      window.location.href = "/admin/ad-control";
+      window.location.href = "/admin";
     } else {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
@@ -24,7 +24,7 @@ const PortalHeader = () => {
     <header className="bg-[#1e326b] text-white shadow-md border-b border-white/10 no-print relative z-20">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-          <a href={isAdmin ? "/admin/ad-control" : "/student/dashboard"} className="flex items-center gap-3">
+          <a href={isAdmin ? "/admin" : "/student/dashboard"} className="flex items-center gap-3">
             <img
               src="/images/logo.png"
               alt="ASCETA Logo"
@@ -37,7 +37,7 @@ const PortalHeader = () => {
               <h1 className="text-sm sm:text-base font-extrabold text-white tracking-wide uppercase leading-tight">
                 Abia State College of Education
                 <span className="block text-[9px] sm:text-xs text-asceta-gold font-bold">
-                  (Technical) Arochukwu • {isAdmin ? "AD Control Panel" : "Student Portal"}
+                  (Technical) Arochukwu • {isAdmin ? "Recruitment & Admin Portal" : "Student Portal"}
                 </span>
               </h1>
             </div>

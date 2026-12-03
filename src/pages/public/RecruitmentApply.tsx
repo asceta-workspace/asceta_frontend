@@ -13,6 +13,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import api from "../../services/api";
+import { saveLocalApplication } from "../../utils/recruitmentStore";
 import {
   ACADEMIC_POSITIONS,
   NON_TEACHING_POSITIONS,
@@ -323,20 +324,43 @@ export default function RecruitmentApply() {
       }
     } catch {
       savedLocallyOnly = true;
-      const existing = localStorage.getItem("asceta_recruitment_applications");
-      const list = existing ? JSON.parse(existing) : [];
-      list.push({
-        referenceId: finalReferenceId,
-        positionId: selectedPosition.id,
-        positionTitle: selectedPosition.title,
-        salaryScale: selectedPosition.scale,
-        specialization,
-        fullName: applicantFullName,
-        email: email.trim(),
-        phoneNumber: phoneNumber.trim(),
-        submittedAt: new Date().toISOString(),
-      });
-      localStorage.setItem("asceta_recruitment_applications", JSON.stringify(list));
+      await saveLocalApplication(
+        {
+          referenceId: finalReferenceId,
+          positionId: selectedPosition.id,
+          positionTitle: selectedPosition.title,
+          salaryScale: selectedPosition.scale,
+          cadre: selectedPosition.category,
+          specialization,
+          surname: surname.trim(),
+          firstName: firstName.trim(),
+          otherNames: otherNames.trim(),
+          fullName: applicantFullName,
+          email: email.trim(),
+          phoneNumber: phoneNumber.trim(),
+          dateOfBirth,
+          gender,
+          maritalStatus,
+          stateOfOrigin,
+          lga: lga.trim(),
+          residentialAddress: residentialAddress.trim(),
+          highestQualification,
+          institutionAttended: institutionAttended.trim(),
+          graduationYear,
+          educationQualification: educationQualification.trim(),
+          nyscStatus,
+          nyscCertificateNo: nyscCertificateNo.trim(),
+          yearsOfExperience,
+          professionalBodyDetails: professionalBodyDetails.trim(),
+          publicationsSummary: publicationsSummary.trim(),
+          submittedAt: new Date().toISOString(),
+        },
+        {
+          cvFile,
+          credentialsFile,
+          passportFile,
+        }
+      );
     } finally {
       setSubmitting(false);
     }
