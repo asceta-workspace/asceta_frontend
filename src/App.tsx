@@ -28,6 +28,7 @@ import CareerFuture from "./pages/public/CareerFuture";
 import ASCETANews from "./pages/public/ASCETANews";
 import ACHC from "./pages/public/ACHC";
 import PDE from "./pages/public/PDE";
+import PDEApply from "./pages/public/PDEApply";
 import AdmissionLetter from "./pages/public/AdmissionLetter";
 import ApplicationStatus from "./pages/public/ApplicationStatus";
 import CheckStatus from "./pages/public/CheckStatus";
@@ -103,6 +104,7 @@ function App() {
             <Route path="/ascetanews" element={<ASCETANews />} />
             <Route path="/achc" element={<ACHC />} />
             <Route path="/pde" element={<PDE />} />
+            <Route path="/pde/apply" element={<PDEApply />} />
             <Route path="/admission-letter/:applicationId" element={<AdmissionLetter />} />
             <Route path="/application-status/:applicationId" element={<ApplicationStatus />} />
             <Route path="/check-status" element={<CheckStatus />} />

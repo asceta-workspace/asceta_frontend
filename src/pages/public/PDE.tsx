@@ -183,7 +183,7 @@ const PDE = () => {
           </p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
             <Link
-              to="/admission/apply"
+              to="/pde/apply"
               className="bg-asceta-gold hover:bg-asceta-gold-dark text-white font-semibold px-7 py-3 rounded-lg transition-colors"
             >
               Apply Now
@@ -305,7 +305,7 @@ const PDE = () => {
           </div>
           <div className="mt-8 text-center">
             <Link
-              to="/admission/apply"
+              to="/pde/apply"
               className="inline-block bg-asceta-gold hover:bg-asceta-gold-dark text-white font-semibold px-8 py-3 rounded-lg transition-colors"
             >
               Start Your Application
@@ -365,7 +365,7 @@ const PDE = () => {
             </p>
             <div className="mt-6 flex flex-wrap gap-3 justify-center">
               <Link
-                to="/admission/apply"
+                to="/pde/apply"
                 className="bg-white text-asceta-gold-dark font-semibold px-7 py-3 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 Apply Now
