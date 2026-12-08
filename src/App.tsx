@@ -51,7 +51,7 @@ import Counselling from "./pages/public/HealthSafety/Counselling";
 import Login from "./pages/student/Login";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
-import RecruitmentAdmin from "./pages/admin/RecruitmentAdmin";
+import AdminRedirect from "./pages/admin/AdminRedirect";
 
 // ACCADD pages
 import ACCADDLanding from "./pages/public/ACCADD/Landing";
@@ -127,7 +127,7 @@ function App() {
             <Route path="/csitm/form" element={<CSITMForm />} />
             <Route path="/admission/payment" element={<PaymentPage formType="admission" title="Admission Application Payment" backUrl="/admission/apply" />} />
             <Route path="/student/login" element={<Login />} />
-            <Route path="/admin" element={<RecruitmentAdmin />} />
+            <Route path="/admin/*" element={<AdminRedirect />} />
             <Route
               path="/student/dashboard"
               element={
