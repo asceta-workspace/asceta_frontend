@@ -488,6 +488,12 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                     >
                       Gallery
                     </Link>
+                    <Link
+                      to="/recruitment/apply"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 hover:text-asceta-blue"
+                    >
+                      Recruitment
+                    </Link>
                   </div>
                 )}
               </div>
@@ -702,6 +708,13 @@ const Header = ({ isAccaddRoute }: { isAccaddRoute: boolean }) => {
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         Gallery
+                      </Link>
+                      <Link
+                        to="/recruitment/apply"
+                        className="text-gray-600 hover:text-asceta-blue hover:underline"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Recruitment
                       </Link>
                     </div>
                   )}

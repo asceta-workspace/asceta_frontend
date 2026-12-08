@@ -42,12 +42,18 @@ const CareerFuture = () => {
                             Together, let's build a brighter tomorrow through knowledge and innovation. Discover ASCETA today and redefine your future!
                         </p>
 
-                        <div className="pt-8 text-center">
+                        <div className="pt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
                             <Link
                                 to="/academics"
                                 className="inline-block bg-asceta-blue text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                             >
                                 Explore Undergraduate Programmes
+                            </Link>
+                            <Link
+                                to="/recruitment/apply"
+                                className="inline-block bg-white text-asceta-blue border-2 border-asceta-blue px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                            >
+                                Apply for a Staff Position
                             </Link>
                         </div>
                     </div>

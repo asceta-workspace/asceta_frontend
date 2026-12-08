@@ -22,6 +22,7 @@ import AnnualIntervention from "./pages/public/AnnualIntervention";
 import SpecialIntervention from "./pages/public/SpecialIntervention";
 import ICTDirectorate from "./pages/public/ICTDirectorate";
 import CareerFuture from "./pages/public/CareerFuture";
+import RecruitmentApply from "./pages/public/RecruitmentApply";
 import ASCETANews from "./pages/public/ASCETANews";
 import ACHC from "./pages/public/ACHC";
 import AdmissionLetter from "./pages/public/AdmissionLetter";
@@ -84,6 +85,7 @@ function App() {
             <Route path="/tetfund/special-intervention" element={<SpecialIntervention />} />
             <Route path="/ict-directorate" element={<ICTDirectorate />} />
             <Route path="/career-future" element={<CareerFuture />} />
+            <Route path="/recruitment/apply" element={<RecruitmentApply />} />
             <Route path="/ascetanews" element={<ASCETANews />} />
             <Route path="/achc" element={<ACHC />} />
             <Route path="/admission-letter/:applicationId" element={<AdmissionLetter />} />
