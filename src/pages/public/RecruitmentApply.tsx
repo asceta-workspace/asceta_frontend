@@ -62,6 +62,29 @@ export default function RecruitmentApply() {
   const initialPositionId = searchParams.get("position") || ALL_RECRUITMENT_POSITIONS[0].id;
 
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const [recruitmentOpen, setRecruitmentOpen] = useState<boolean | null>(null);
+  const [closedMessage, setClosedMessage] = useState<string>("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    api
+      .get("/recruitment/status")
+      .then(({ data }) => {
+        if (cancelled) return;
+        setRecruitmentOpen(Boolean(data?.open));
+        setClosedMessage(data?.message || "");
+      })
+      .catch(() => {
+        // If the status check fails, let the form through — the submit
+        // endpoint enforces the same rule server-side.
+        if (!cancelled) setRecruitmentOpen(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [selectedPositionId, setSelectedPositionId] = useState<string>(() => {
     const exists = ALL_RECRUITMENT_POSITIONS.some((p) => p.id === initialPositionId);
     return exists ? initialPositionId : ALL_RECRUITMENT_POSITIONS[0].id;
@@ -378,6 +401,34 @@ export default function RecruitmentApply() {
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (recruitmentOpen === false) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] py-16 px-4">
+        <div className="max-w-2xl mx-auto bg-white border border-slate-300 rounded shadow-sm overflow-hidden">
+          <div className="bg-[#0B2545] text-white px-6 py-6 border-b-4 border-[#C29B38] text-center">
+            <AlertTriangle className="w-10 h-10 text-[#C29B38] mx-auto mb-2" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C29B38] block">
+              Supplementary Staff Recruitment – 2026
+            </span>
+            <h1 className="text-2xl font-bold mt-1">Recruitment Closed</h1>
+          </div>
+          <div className="p-6 sm:p-8 text-center space-y-6">
+            <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+              {closedMessage || "Applications for this recruitment cycle are currently closed."}
+            </p>
+            <Link
+              to="/recruitment"
+              className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#123a63] text-white px-6 py-3 rounded font-bold text-sm transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to recruitment
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (receipt) {
     return (
