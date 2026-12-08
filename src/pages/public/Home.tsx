@@ -354,10 +354,8 @@ const Home = () => {
             </Link>
 
             {/* Professional Diploma in Education Card */}
-            <a
-              href="https://bit.ly/4rhcCDn"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/pde"
               className="bg-white border border-slate-200/50 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col h-full hover:-translate-y-1"
             >
               <div className="h-48 bg-gradient-to-br from-asceta-blue to-asceta-dark-blue flex items-center justify-center relative overflow-hidden">
@@ -378,7 +376,7 @@ const Home = () => {
                   Register Online →
                 </span>
               </div>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
