@@ -77,11 +77,8 @@ const Home = () => {
           api.get('/news?limit=3')
         ]);
         const allEvents: Event[] = eventsRes.data || [];
-        // Sort ascending by date and take closest 3 upcoming events
-        const sorted = [...allEvents].sort(
-          (a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime()
-        );
-        setEvents(sorted.slice(0, 3));
+        // API returns newest-added events first; show the latest 3 on the homepage.
+        setEvents(allEvents.slice(0, 3));
         setNews(newsRes.data || []);
       } catch (error) {
         console.error("Error fetching data:", error);
