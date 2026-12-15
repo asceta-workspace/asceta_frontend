@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { useAdControlSync } from "../../utils/adControlSync";
 import api from "../../services/api";
 
-// A tiny valid 1-page PDF fallback to ensure mock newsletters download a real PDF file
-const MOCK_PDF_BASE64 = "data:application/pdf;base64,JVBERi0xLjQKJcFSX2VvZiAKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nIC9QYWdlcyAyIDAgUiA+PiBlbmRvYgoyIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFsgMyAwIFIgXSAvQ291bnQgMSA+PiBlbmRvYgozIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1IDg0MiBdIC9SZXNvdXJjZXMgPDwgPj4gL0NvbnRlbnRzIDQgMCBSID4+IGVuZG9iCjQgMCBvYmoKICA8PCAvTGVuZ3RoIDU4ID4+IHN0cmVhbQogIDkgMCAwIDkgNTAgNzAwIFRtCiAgL0YxIDEyIFRmCiAgKGFzY2V0YSBuZXdzbGV0dGVyIGRvY3VtZW50KSBUagogIEVUCmVuZHN0cmVhbQplbmRvYgp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTkgMDAwMDAgbiAKMDAwMDAwMDA2OSAwMDAwMCBuIAowMDAwMDAwMTI3IDAwMDAwIGYgCjAwMDAwMDAyMzEgMDAwMDAgbiAKdHJhaWxlcgogIDw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjM0MAolJUVPRg==";
 
 interface Publication {
   id: string;
@@ -64,46 +62,8 @@ const ASCETANews = () => {
       console.error("Error loading newsletters:", err);
     }
 
-    // Fallback: previously saved local data, then built-in defaults
-    const savedNewsletters = localStorage.getItem("asceta_newsletters");
-    if (savedNewsletters) {
-      setNewsletters(JSON.parse(savedNewsletters));
-      return;
-    }
-
-    const defaultNewsletters: Publication[] = [
-      {
-        id: "mock-news-1",
-        title: "ASCETA Academic Bulletin Vol. 4",
-        category: "Newsletter",
-        publishDate: "2026-06-15",
-        summary: "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
-        coverImage: "/images/News Image 20.png",
-        pdfUrl: "",
-        pdfFileName: "academic_bulletin_vol4.pdf"
-      },
-      {
-        id: "mock-news-2",
-        title: "Governor Alex Otti Inspects Digital Laboratory Facility",
-        category: "Campus News",
-        publishDate: "2026-05-20",
-        summary: "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
-        coverImage: "/images/News Image 22.png",
-        pdfUrl: "",
-        pdfFileName: "governor_visit.pdf"
-      },
-      {
-        id: "mock-news-3",
-        title: "Matriculation Ceremony Guidelines & Parking Rules",
-        category: "Announcement",
-        publishDate: "2026-06-01",
-        summary: "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
-        coverImage: "/images/News Image 25.png",
-        pdfUrl: "",
-        pdfFileName: "matriculation_guidelines.pdf"
-      }
-    ];
-    setNewsletters(defaultNewsletters);
+    // No demo data: show only what the admin has uploaded.
+    setNewsletters([]);
   }, []);
 
   useAdControlSync(loadNewsletters);
@@ -297,16 +257,18 @@ const ASCETANews = () => {
                       Read Summary
                     </button>
                     
-                    <a
-                      href={item.pdfUrl || MOCK_PDF_BASE64}
-                      download={item.pdfFileName || `${item.title.replace(/\s+/g, "_").toLowerCase()}.pdf`}
-                      className="bg-[#1e326b]/10 hover:bg-[#1e326b]/20 text-[#1e326b] font-bold text-xs p-2.5 rounded-xl transition-all flex items-center justify-center"
-                      title="Download PDF Bulletin"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2-8H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V9z" />
-                      </svg>
-                    </a>
+                    {item.pdfUrl && (
+                      <a
+                        href={item.pdfUrl}
+                        download={item.pdfFileName || `${item.title.replace(/\s+/g, "_").toLowerCase()}.pdf`}
+                        className="bg-[#1e326b]/10 hover:bg-[#1e326b]/20 text-[#1e326b] font-bold text-xs p-2.5 rounded-xl transition-all flex items-center justify-center"
+                        title="Download PDF Bulletin"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2-8H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V9z" />
+                        </svg>
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -419,7 +381,7 @@ const ASCETANews = () => {
                 </p>
               </div>
 
-              {selectedNews.pdfFileName && (
+              {selectedNews.pdfUrl && (
                 <div className="bg-blue-50/50 border border-blue-150 rounded-xl p-4 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <span className="text-[9px] font-bold text-blue-900/60 uppercase tracking-wider block mb-0.5">
@@ -430,7 +392,7 @@ const ASCETANews = () => {
                     </span>
                   </div>
                   <a
-                    href={selectedNews.pdfUrl || MOCK_PDF_BASE64}
+                    href={selectedNews.pdfUrl}
                     download={selectedNews.pdfFileName}
                     className="bg-[#1e326b] hover:bg-blue-900 text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-sm shrink-0 flex items-center gap-1.5 transition-colors"
                   >
