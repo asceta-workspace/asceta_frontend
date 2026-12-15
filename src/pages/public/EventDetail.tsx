@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../../services/api';
+import { descriptionParagraphs } from '../../utils/htmlText';
 
 interface Event {
   id: string;
@@ -163,10 +164,11 @@ const EventDetail = () => {
                 <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">
                   About This Event
                 </h2>
-                <div
-                  className="text-gray-700 leading-relaxed prose prose-sm max-w-none"
-                  dangerouslySetInnerHTML={{ __html: event.description }}
-                />
+                <div className="space-y-4 text-gray-700 leading-relaxed">
+                  {descriptionParagraphs(event.description).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
             )}
 

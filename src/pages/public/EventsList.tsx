@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../services/api';
+import { htmlToPlainText } from '../../utils/htmlText';
 
 interface Event {
   id: string;
@@ -98,7 +99,7 @@ const EventsList = () => {
                     {event.title}
                   </h3>
                   {event.description && (
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-3">{event.description}</p>
+                    <p className="text-sm text-gray-600 mb-4 line-clamp-3">{htmlToPlainText(event.description)}</p>
                   )}
                   <div className="flex flex-col gap-1 text-sm text-gray-500 border-t pt-3">
                     <div className="flex items-center gap-2">

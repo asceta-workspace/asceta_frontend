@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import api from "../../services/api";
+import { htmlToPlainText } from "../../utils/htmlText";
 import WelcomeModal from "../../components/WelcomeModal";
 import { useAdControlSync } from "../../utils/adControlSync";
 
@@ -668,7 +669,7 @@ const Home = () => {
                       </h3>
                       {event.description && (
                         <p className="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed">
-                          {event.description}
+                          {htmlToPlainText(event.description)}
                         </p>
                       )}
                     </div>
