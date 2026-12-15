@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useAdControlSync } from "../../utils/adControlSync";
+import api from "../../services/api";
 
 // A tiny valid 1-page PDF fallback to ensure mock newsletters download a real PDF file
 const MOCK_PDF_BASE64 = "data:application/pdf;base64,JVBERi0xLjQKJcFSX2VvZiAKMSAwIG9iagogIDw8IC9UeXBlIC9DYXRhbG9nIC9QYWdlcyAyIDAgUiA+PiBlbmRvYgoyIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFsgMyAwIFIgXSAvQ291bnQgMSA+PiBlbmRvYgozIDAgb2JqCiAgPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1IDg0MiBdIC9SZXNvdXJjZXMgPDwgPj4gL0NvbnRlbnRzIDQgMCBSID4+IGVuZG9iCjQgMCBvYmoKICA8PCAvTGVuZ3RoIDU4ID4+IHN0cmVhbQogIDkgMCAwIDkgNTAgNzAwIFRtCiAgL0YxIDEyIFRmCiAgKGFzY2V0YSBuZXdzbGV0dGVyIGRvY3VtZW50KSBUagogIEVUCmVuZHN0cmVhbQplbmRvYgp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTkgMDAwMDAgbiAKMDAwMDAwMDA2OSAwMDAwMCBuIAowMDAwMDAwMTI3IDAwMDAwIGYgCjAwMDAwMDAyMzEgMDAwMDAgbiAKdHJhaWxlcgogIDw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjM0MAolJUVPRg==";
@@ -25,49 +26,84 @@ const ASCETANews = () => {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<string | null>(null);
 
-  // Load newsletters from localStorage or initialize defaults
-  const loadNewsletters = useCallback((key?: string) => {
-    if (!key || key === 'asceta_newsletters') {
-      const savedNewsletters = localStorage.getItem("asceta_newsletters");
-      if (savedNewsletters) {
-        setNewsletters(JSON.parse(savedNewsletters));
-      } else {
-        const defaultNewsletters: Publication[] = [
-          {
-            id: "mock-news-1",
-            title: "ASCETA Academic Bulletin Vol. 4",
+  // Load newsletters from the backend (admin uploads), falling back to defaults
+  const loadNewsletters = useCallback(async () => {
+    try {
+      const response = await api.get("/newsletter-publications");
+      const rows: Array<{
+        id: string;
+        title: string;
+        description?: string | null;
+        published_at?: string | null;
+        created_at?: string | null;
+        image_url?: string | null;
+        pdf_url?: string | null;
+      }> = response.data || [];
+
+      if (rows.length > 0) {
+        setNewsletters(
+          rows.map((row) => ({
+            id: row.id,
+            title: row.title,
             category: "Newsletter",
-            publishDate: "2026-06-15",
-            summary: "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
-            coverImage: "/images/News Image 20.png",
-            pdfUrl: "",
-            pdfFileName: "academic_bulletin_vol4.pdf"
-          },
-          {
-            id: "mock-news-2",
-            title: "Governor Alex Otti Inspects Digital Laboratory Facility",
-            category: "Campus News",
-            publishDate: "2026-05-20",
-            summary: "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
-            coverImage: "/images/News Image 22.png",
-            pdfUrl: "",
-            pdfFileName: "governor_visit.pdf"
-          },
-          {
-            id: "mock-news-3",
-            title: "Matriculation Ceremony Guidelines & Parking Rules",
-            category: "Announcement",
-            publishDate: "2026-06-01",
-            summary: "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
-            coverImage: "/images/News Image 25.png",
-            pdfUrl: "",
-            pdfFileName: "matriculation_guidelines.pdf"
-          }
-        ];
-        setNewsletters(defaultNewsletters);
-        localStorage.setItem("asceta_newsletters", JSON.stringify(defaultNewsletters));
+            publishDate: new Date(row.published_at || row.created_at || Date.now()).toLocaleDateString(
+              "en-US",
+              { year: "numeric", month: "long", day: "numeric" }
+            ),
+            summary: row.description || "",
+            coverImage: row.image_url || "/images/school_image.png",
+            pdfUrl: row.pdf_url || "",
+            pdfFileName: row.pdf_url
+              ? row.pdf_url.split("/").pop()
+              : `${row.title.replace(/\s+/g, "_").toLowerCase()}.pdf`,
+          }))
+        );
+        return;
       }
+    } catch (err) {
+      console.error("Error loading newsletters:", err);
     }
+
+    // Fallback: previously saved local data, then built-in defaults
+    const savedNewsletters = localStorage.getItem("asceta_newsletters");
+    if (savedNewsletters) {
+      setNewsletters(JSON.parse(savedNewsletters));
+      return;
+    }
+
+    const defaultNewsletters: Publication[] = [
+      {
+        id: "mock-news-1",
+        title: "ASCETA Academic Bulletin Vol. 4",
+        category: "Newsletter",
+        publishDate: "2026-06-15",
+        summary: "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
+        coverImage: "/images/News Image 20.png",
+        pdfUrl: "",
+        pdfFileName: "academic_bulletin_vol4.pdf"
+      },
+      {
+        id: "mock-news-2",
+        title: "Governor Alex Otti Inspects Digital Laboratory Facility",
+        category: "Campus News",
+        publishDate: "2026-05-20",
+        summary: "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
+        coverImage: "/images/News Image 22.png",
+        pdfUrl: "",
+        pdfFileName: "governor_visit.pdf"
+      },
+      {
+        id: "mock-news-3",
+        title: "Matriculation Ceremony Guidelines & Parking Rules",
+        category: "Announcement",
+        publishDate: "2026-06-01",
+        summary: "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
+        coverImage: "/images/News Image 25.png",
+        pdfUrl: "",
+        pdfFileName: "matriculation_guidelines.pdf"
+      }
+    ];
+    setNewsletters(defaultNewsletters);
   }, []);
 
   useAdControlSync(loadNewsletters);
