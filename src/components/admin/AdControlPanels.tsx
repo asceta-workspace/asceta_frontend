@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { notifyAdControlUpdate } from "../../utils/adControlSync";
+import api from "../../services/api";
 
 export type AdControlTab = "slideshow" | "media" | "newsletter" | "admission" | "sug";
 
@@ -36,41 +37,7 @@ const DEFAULT_SUG_MEMBERS = [
   },
 ];
 
-const DEFAULT_NEWSLETTERS = [
-  {
-    id: "mock-news-1",
-    title: "ASCETA Academic Bulletin Vol. 4",
-    category: "Newsletter",
-    publishDate: "2026-06-15",
-    summary:
-      "Comprehensive update on the 2025/2026 academic session, infrastructure developments, and upcoming research colloquium.",
-    coverImage: "/images/News Image 20.png",
-    pdfUrl: "",
-    pdfFileName: "academic_bulletin_vol4.pdf",
-  },
-  {
-    id: "mock-news-2",
-    title: "Governor Alex Otti Inspects Digital Laboratory Facility",
-    category: "Campus News",
-    publishDate: "2026-05-20",
-    summary:
-      "His Excellency, Governor Alex Otti, inspected our state-of-the-art digital lab and commended the Provost's visionary leadership.",
-    coverImage: "/images/News Image 22.png",
-    pdfUrl: "",
-    pdfFileName: "governor_visit.pdf",
-  },
-  {
-    id: "mock-news-3",
-    title: "Matriculation Ceremony Guidelines & Parking Rules",
-    category: "Announcement",
-    publishDate: "2026-06-01",
-    summary:
-      "Important information for all newly matriculated students, parents, and vehicles accessing campus during the event.",
-    coverImage: "/images/News Image 25.png",
-    pdfUrl: "",
-    pdfFileName: "matriculation_guidelines.pdf",
-  },
-];
+
 
 export const compressImage = (
   base64Str: string,
@@ -166,13 +133,34 @@ export default function AdControlPanels({ activeTab }: { activeTab: AdControlTab
     const savedUploads = localStorage.getItem("asceta_uploaded_images");
     setUploadedImages(savedUploads ? JSON.parse(savedUploads) : []);
 
-    const savedNewsletters = localStorage.getItem("asceta_newsletters");
-    if (savedNewsletters) {
-      setNewsletters(JSON.parse(savedNewsletters));
-    } else {
-      setNewsletters(DEFAULT_NEWSLETTERS);
-      localStorage.setItem("asceta_newsletters", JSON.stringify(DEFAULT_NEWSLETTERS));
-    }
+    // Newsletters come from the backend (admin uploads); no demo data.
+    api
+      .get("/newsletter-publications")
+      .then((response) => {
+        const rows = response.data || [];
+        setNewsletters(
+          rows.map((row: any) => ({
+            id: row.id,
+            title: row.title,
+            category: "Newsletter",
+            publishDate: row.published_at
+              ? new Date(row.published_at).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })
+              : "",
+            summary: row.description || "",
+            coverImage: row.image_url || "/images/school_image.png",
+            pdfUrl: row.pdf_url || "",
+            pdfFileName: row.pdf_url ? row.pdf_url.split("/").pop() : "",
+          }))
+        );
+      })
+      .catch((err) => {
+        console.error("Error loading newsletters:", err);
+        setNewsletters([]);
+      });
   }, []);
 
   const handleDeleteSlide = (index: number) => {
@@ -344,43 +332,81 @@ export default function AdControlPanels({ activeTab }: { activeTab: AdControlTab
     reader.readAsDataURL(file);
   };
 
-  const handleAddNewsletter = (e: React.FormEvent) => {
+  const handleAddNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newNewsTitle.trim() || !newNewsSummary.trim() || !newNewsDate) {
       alert("Please fill in the title, summary, and date fields.");
       return;
     }
-    const newPublication = {
-      id: Date.now().toString(),
-      title: newNewsTitle.trim(),
-      category: newNewsCategory,
-      publishDate: newNewsDate,
-      summary: newNewsSummary.trim(),
-      coverImage: newNewsCover || "/images/school_image.png",
-      pdfUrl: newNewsPdf,
-      pdfFileName: newNewsPdfName || "document.pdf",
-    };
-    const updated = [newPublication, ...newsletters];
-    setNewsletters(updated);
-    localStorage.setItem("asceta_newsletters", JSON.stringify(updated));
-    notifyAdControlUpdate("asceta_newsletters");
 
-    setNewNewsTitle("");
-    setNewNewsCategory("Newsletter");
-    setNewNewsDate("");
-    setNewNewsSummary("");
-    setNewNewsCover("");
-    setNewNewsPdf("");
-    setNewNewsPdfName("");
-    alert("New publication added successfully! It is now live on the Newsletter page.");
+    const dataUrlToFile = (dataUrl: string, fallbackName: string): File | null => {
+      if (!dataUrl || !dataUrl.startsWith("data:")) return null;
+      const [meta, base64] = dataUrl.split(",");
+      const mime = meta.match(/data:([^;]+)/)?.[1] || "application/octet-stream";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new File([bytes], fallbackName, { type: mime });
+    };
+
+    const formData = new FormData();
+    formData.append("title", newNewsTitle.trim());
+    formData.append("description", newNewsSummary.trim());
+    formData.append("status", "published");
+    formData.append("published_at", newNewsDate);
+
+    const pdfFile = dataUrlToFile(newNewsPdf, newNewsPdfName || "document.pdf");
+    if (pdfFile) formData.append("pdf", pdfFile);
+
+    const imageFile = dataUrlToFile(newNewsCover, "cover.jpg");
+    if (imageFile) formData.append("image", imageFile);
+
+    try {
+      const response = await api.post("/newsletter-publications", formData);
+      const row = response.data;
+      setNewsletters((prev) => [
+        {
+          id: row.id,
+          title: row.title,
+          category: "Newsletter",
+          publishDate: row.published_at
+            ? new Date(row.published_at).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })
+            : "",
+          summary: row.description || "",
+          coverImage: row.image_url || "/images/school_image.png",
+          pdfUrl: row.pdf_url || "",
+          pdfFileName: row.pdf_url ? row.pdf_url.split("/").pop() : "",
+        },
+        ...prev,
+      ]);
+
+      setNewNewsTitle("");
+      setNewNewsCategory("Newsletter");
+      setNewNewsDate("");
+      setNewNewsSummary("");
+      setNewNewsCover("");
+      setNewNewsPdf("");
+      setNewNewsPdfName("");
+      alert("New publication added successfully! It is now live on the Newsletter page.");
+    } catch (err) {
+      console.error("Error adding newsletter:", err);
+      alert("Could not publish the newsletter. Please make sure you are signed in as an admin.");
+    }
   };
 
-  const handleDeleteNewsletter = (id: string) => {
-    if (window.confirm("Are you sure you want to delete this publication?")) {
-      const updated = newsletters.filter((item) => item.id !== id);
-      setNewsletters(updated);
-      localStorage.setItem("asceta_newsletters", JSON.stringify(updated));
-      notifyAdControlUpdate("asceta_newsletters");
+  const handleDeleteNewsletter = async (id: string) => {
+    if (!window.confirm("Are you sure you want to delete this publication?")) return;
+
+    try {
+      await api.delete(`/newsletter-publications/${id}`);
+      setNewsletters((prev) => prev.filter((item) => item.id !== id));
+    } catch (err) {
+      console.error("Error deleting newsletter:", err);
+      alert("Could not delete the newsletter. Please make sure you are signed in as an admin.");
     }
   };
 
