@@ -15,6 +15,7 @@ const AdmissionApply = () => {
   const [formStatus, setFormStatus] = useState(() => {
     return localStorage.getItem("asceta_application_form_status") || "open";
   });
+  const [closedMessage, setClosedMessage] = useState("");
 
   const syncFormStatus = useCallback((key?: string) => {
     if (!key || key === 'asceta_application_form_status') {
@@ -24,6 +25,20 @@ const AdmissionApply = () => {
   }, []);
 
   useAdControlSync(syncFormStatus);
+
+  useEffect(() => {
+    let cancelled = false;
+    api.get('/admission/status')
+      .then((res) => {
+        if (cancelled) return;
+        setFormStatus(res.data?.open ? 'open' : 'closed');
+        setClosedMessage(res.data?.message || '');
+      })
+      .catch(() => {
+        // Fall back to the local status if the API is unreachable.
+      });
+    return () => { cancelled = true; };
+  }, []);
   const [activeTab, setActiveTab] = useState<Tab>('new');
   const [viewState, setViewState] = useState<ViewState>('form');
 
@@ -474,7 +489,7 @@ const AdmissionApply = () => {
               </div>
               <h2 className="text-2xl font-bold text-slate-800 uppercase tracking-tight">Admissions Closed</h2>
               <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
-                The NCE Admission Application Portal is currently closed for administrative updates. Please contact the ICT Directorate or the college admissions office for information regarding the next enrollment cycle.
+                {closedMessage || "The NCE Admission Application Portal is currently closed for administrative updates. Please contact the ICT Directorate or the college admissions office for information regarding the next enrollment cycle."}
               </p>
               <div className="pt-4">
                 <button

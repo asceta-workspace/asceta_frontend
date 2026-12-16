@@ -53,6 +53,26 @@ const Home = () => {
   });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  // Slides managed from the admin System Control page (fall back to local/default images).
+  useEffect(() => {
+    let cancelled = false;
+    api.get('/slides')
+      .then((res) => {
+        if (cancelled) return;
+        const urls = (res.data || [])
+          .map((slide: { image_url?: string }) => slide.image_url)
+          .filter((url: string | undefined): url is string => Boolean(url));
+        if (urls.length > 0) {
+          setCarouselImages(urls);
+          setCurrentImageIndex(0);
+        }
+      })
+      .catch(() => {
+        // Keep the local/default slides if the API is unreachable.
+      });
+    return () => { cancelled = true; };
+  }, []);
+
   const syncAdControlData = useCallback((key?: string) => {
     if (!key || key === 'asceta_carousel_images') {
       const saved = localStorage.getItem("asceta_carousel_images");
