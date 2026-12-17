@@ -13,7 +13,6 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import api from "../../services/api";
-import { saveLocalApplication } from "../../utils/recruitmentStore";
 import {
   ACADEMIC_POSITIONS,
   NON_TEACHING_POSITIONS,
@@ -54,7 +53,6 @@ interface SubmissionReceipt {
   email: string;
   phoneNumber: string;
   submittedAt: string;
-  savedLocallyOnly: boolean;
 }
 
 export default function RecruitmentApply() {
@@ -337,7 +335,6 @@ export default function RecruitmentApply() {
     if (cvFile) formData.append("cvDocument", cvFile);
     if (credentialsFile) formData.append("credentialsDocument", credentialsFile);
 
-    let savedLocallyOnly = false;
     let finalReferenceId = generatedRef;
 
     try {
@@ -345,49 +342,22 @@ export default function RecruitmentApply() {
       if (response.data?.referenceId) {
         finalReferenceId = response.data.referenceId;
       }
-    } catch {
-      savedLocallyOnly = true;
-      await saveLocalApplication(
-        {
-          referenceId: finalReferenceId,
-          positionId: selectedPosition.id,
-          positionTitle: selectedPosition.title,
-          salaryScale: selectedPosition.scale,
-          cadre: selectedPosition.category,
-          specialization,
-          surname: surname.trim(),
-          firstName: firstName.trim(),
-          otherNames: otherNames.trim(),
-          fullName: applicantFullName,
-          email: email.trim(),
-          phoneNumber: phoneNumber.trim(),
-          dateOfBirth,
-          gender,
-          maritalStatus,
-          stateOfOrigin,
-          lga: lga.trim(),
-          residentialAddress: residentialAddress.trim(),
-          highestQualification,
-          institutionAttended: institutionAttended.trim(),
-          graduationYear,
-          educationQualification: educationQualification.trim(),
-          nyscStatus,
-          nyscCertificateNo: nyscCertificateNo.trim(),
-          yearsOfExperience,
-          professionalBodyDetails: professionalBodyDetails.trim(),
-          publicationsSummary: publicationsSummary.trim(),
-          submittedAt: new Date().toISOString(),
-        },
-        {
-          cvFile,
-          credentialsFile,
-          passportFile,
-        }
+    } catch (err: any) {
+      // Applications are never kept only on this device: show the server's
+      // reason (duplicate email, closed, missing field, network) and keep the
+      // form filled so the applicant can fix it and retry.
+      const data = err?.response?.data;
+      const fieldError = data?.errors ? Object.values(data.errors).flat()[0] : null;
+      setError(
+        [data?.error, data?.message, fieldError].filter(Boolean).join(" — ") ||
+          "We could not reach the recruitment server. Please check your connection and try again."
       );
-    } finally {
       setSubmitting(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
 
+    setSubmitting(false);
     setReceipt({
       referenceId: finalReferenceId,
       positionTitle: selectedPosition.title,
@@ -397,7 +367,6 @@ export default function RecruitmentApply() {
       email: email.trim(),
       phoneNumber: phoneNumber.trim(),
       submittedAt: new Date().toLocaleString(),
-      savedLocallyOnly,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -451,18 +420,11 @@ export default function RecruitmentApply() {
                 <span className="text-lg font-mono font-bold text-[#0B2545]">{receipt.referenceId}</span>
               </div>
               <span className="inline-block px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded uppercase tracking-wider">
-                {receipt.savedLocallyOnly ? "Recorded (Local Portal Draft)" : "Submitted Successfully"}
+                Submitted Successfully
               </span>
             </div>
 
-            {receipt.savedLocallyOnly && (
-              <div className="p-3.5 bg-amber-50 border-l-4 border-[#C29B38] text-xs text-slate-700 leading-relaxed">
-                <strong>Notice:</strong> Your application summary has been recorded on this device while the central
-                recruitment API endpoint is offline/pending activation. Keep your Reference ID and uploaded credentials
-                ready for online portal synchronization or verification by the Office of the Registrar.
-              </div>
-            )}
-
+        
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm border-y border-slate-200 py-5">
               <div>
                 <span className="text-xs text-slate-500 uppercase font-semibold block">Applicant Name</span>
